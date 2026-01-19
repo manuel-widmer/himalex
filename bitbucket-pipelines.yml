@@ -1,0 +1,43 @@
+image: node:20
+
+definitions:
+  caches:
+    pnpm: $BITBUCKET_CLONE_DIR/.pnpm-store
+
+pipelines:
+  default:
+    - parallel:
+        - step:
+            name: Build & Test
+            caches:
+              - pnpm
+            script:
+              - corepack enable
+              - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
+              - pnpm install --frozen-lockfile
+              - pnpm test
+              - pnpm build
+            artifacts:
+              - dist/**
+              - .output/**
+              - coverage/**
+
+        - step:
+            name: Lint / Format check
+            caches:
+              - pnpm
+            script:
+              - corepack enable
+              - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
+              - pnpm install --frozen-lockfile
+              - pnpm run check
+
+        - step:
+            name: Security scan (basic)
+            caches:
+              - pnpm
+            script:
+              - corepack enable
+              - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
+              - pnpm install --frozen-lockfile
+              - pnpm audit --audit-level=high
