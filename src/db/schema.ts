@@ -1,13 +1,20 @@
 import {
-  pgTable,
   boolean,
   foreignKey,
-  serial,
-  text,
   integer,
   pgEnum,
+  pgTable,
+  serial,
+  text,
   timestamp,
+  unique,
 } from 'drizzle-orm/pg-core'
+
+export const todos = pgTable('todos', {
+  id: serial().primaryKey(),
+  title: text().notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+})
 
 export const languageLevel = pgEnum('language_level', [
   'family',
@@ -16,10 +23,7 @@ export const languageLevel = pgEnum('language_level', [
   'dialect',
 ])
 
-export const reconstructionType = pgEnum('reconstruction_type', [
-  'allofam',
-  'primary',
-])
+export const etymonType = pgEnum('etymon_type', ['allofam', 'primary'])
 
 export const morphType = pgEnum('morph_type', ['compound', 'simplex'])
 
@@ -29,6 +33,7 @@ export const relationType = pgEnum('relation_type', [
   'tentative',
 ])
 
+// records languages
 export const languages = pgTable(
   'languages',
   {
@@ -55,26 +60,29 @@ export const languages = pgTable(
   ],
 )
 
-export const etyma = pgTable('etyma', {
+// records concepts, i.e. reconstructed semantics of an etymon (needs to be kept separate from etyma / reconstructed forms to avoid multiple listings of the same form in the context of compoumds, e.g. PST *mik > PWH *mik and PWH *miktsam)
+export const concepts = pgTable('concepts', {
   id: serial('id').primaryKey(),
   protoLanguageId: integer('proto_language_id')
     .notNull()
     .references(() => languages.id, { onDelete: 'restrict' }),
   gloss: text('gloss').notNull(),
-  partOfSpeech: text('partOfSpeech'),
+  partOfSpeech: text('part_of_speech'),
   notes: text('notes'),
 })
 
-export const attestations = pgTable('attestation', {
+// records attestations of an etymon in a language
+export const attestations = pgTable('attestations', {
   id: serial('id').primaryKey(),
-  etymonId: integer('etymon_id')
+  conceptId: integer('concept_id')
     .notNull()
-    .references(() => reconstructions.id, { onDelete: 'restrict' }),
+    .references(() => concepts.id, { onDelete: 'restrict' }),
   languageId: integer('language_id')
     .notNull()
     .references(() => languages.id, { onDelete: 'restrict' }),
   form: text('form').notNull(),
-  sourceId: text('source_id')
+  gloss: text('gloss').notNull(),
+  sourceId: integer('source_id')
     .notNull()
     .references(() => sources.id, { onDelete: 'restrict' }),
   uncertain: boolean('uncertain').notNull().default(false),
@@ -83,27 +91,38 @@ export const attestations = pgTable('attestation', {
   notes: text('notes'),
 })
 
-export const attestationSegments = pgTable('attestation_segments', {
-  id: serial('id').primaryKey(),
-  attestationId: integer('attestation_id')
-    .notNull()
-    .references(() => attestations.id, { onDelete: 'restrict' }),
-  index: integer('index').notNull(),
-  segmentForm: text('segment_form'),
-  etymonId: integer('etymon_id')
-    .notNull()
-    .references(() => etyma.id, { onDelete: 'restrict' }),
-})
+// records segments of attested forms for compounds
+export const attestationSegments = pgTable(
+  'attestation_segments',
+  {
+    id: serial('id').primaryKey(),
+    attestationId: integer('attestation_id')
+      .notNull()
+      .references(() => attestations.id, { onDelete: 'restrict' }),
+    index: integer('index').notNull(),
+    segmentForm: text('segment_form'),
+    conceptId: integer('concept_id')
+      .notNull()
+      .references(() => concepts.id, { onDelete: 'restrict' }),
+  },
+  (t) => [
+    unique('attestation_segments_attestation_id_index_unique').on(
+      t.attestationId,
+      t.index,
+    ),
+  ],
+)
 
-export const reconstructions = pgTable('reconstructions', {
+// records etyma, i.e. reconstructed forms (needs to be kept separate from conceptual semantics to avoid multiple listings of the same form in the context of compoumds, e.g. PST *mik > PWH *mik and PWH *miktsam)
+export const etyma = pgTable('etyma', {
   id: serial('id').primaryKey(),
-  etymonId: integer('etymon_id')
+  conceptId: integer('concept_id')
     .notNull()
-    .references(() => etyma.id, { onDelete: 'restrict' }),
-  lemma: text('lemma'),
-  lemmaNormalized: text('lemma_normalized'),
-  type: reconstructionType('type').notNull(),
-  sourceId: text('source_id')
+    .references(() => concepts.id, { onDelete: 'restrict' }),
+  lemma: text('lemma').notNull(),
+  lemmaNormalized: text('lemma_normalized').notNull(),
+  type: etymonType('type').notNull(),
+  sourceId: integer('source_id')
     .notNull()
     .references(() => sources.id, { onDelete: 'restrict' }),
   uncertain: boolean('uncertain').notNull().default(false),
@@ -112,28 +131,41 @@ export const reconstructions = pgTable('reconstructions', {
   notes: text('notes'),
 })
 
-export const reconstructionSegments = pgTable('reconstruction_segments', {
-  id: serial('id').primaryKey(),
-  reconstructionId: integer('reconstruction_id')
-    .notNull()
-    .references(() => reconstructions.id, { onDelete: 'restrict' }),
-  index: integer('index').notNull(),
-  segmentForm: text('segment_form'),
-  etymonId: integer('etymon_id')
-    .notNull()
-    .references(() => etyma.id, { onDelete: 'restrict' }),
-})
+// records segments of reconstructed forms for compounds
+export const etymaSegments = pgTable(
+  'etyma_segments',
+  {
+    id: serial('id').primaryKey(),
+    etymonId: integer('etymon_id')
+      .notNull()
+      .references(() => etyma.id, { onDelete: 'restrict' }),
+    index: integer('index').notNull(),
+    segmentForm: text('segment_form'),
+    conceptId: integer('concept_id')
+      .notNull()
+      .references(() => concepts.id, { onDelete: 'restrict' }),
+  },
+  (t) => [
+    unique('etyma_segments_etymon_id_index_unique').on(t.etymonId, t.index),
+  ],
+)
 
-export const cognateLinks = pgTable('cognate_links', {
+// records links between concepts
+export const conceptLinks = pgTable('concept_links', {
   id: serial('id').primaryKey(),
-  sourceForm: text('source_form').notNull(),
-  reflexForm: text('reflex_form').notNull(),
+  sourceConcept: integer('source_concept')
+    .notNull()
+    .references(() => concepts.id, { onDelete: 'restrict' }),
+  reflexConcept: integer('reflex_concept')
+    .notNull()
+    .references(() => concepts.id, { onDelete: 'restrict' }),
   morphType: morphType('morph_type').notNull(),
   relationType: relationType('relation_type').notNull(),
   position: integer(),
   notes: text(),
 })
 
+// records sources
 export const sources = pgTable('sources', {
   id: serial('id').primaryKey(),
   bibkey: text('bibkey').notNull(),
