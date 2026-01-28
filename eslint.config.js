@@ -8,9 +8,7 @@ export default [
   {
     plugins: { 'simple-import-sort': simpleImportSort },
     rules: {
-      'sort-imports': 'off',
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
+      'sort-imports': 'on',
     },
   },
 ]
