@@ -1,0 +1,561 @@
+{
+  "sources": [
+    {
+      "id": 1,
+      "bibkey": "widmer2017bunan"
+    },
+    {
+      "id": 2,
+      "bibkey": "sharma-manchad"
+    },
+    {
+      "id": 3,
+      "bibkey": "bailey1909kanauri"
+    },
+    {
+      "id": 4,
+      "bibkey": "saxena2022linguistc"
+    },
+    {
+      "id": 5,
+      "bibkey": "matisoff2015sino-tibetan"
+    }
+  ],
+  "languages": [
+    {
+      "id": 1,
+      "name": "Sino-Tibetan",
+      "glottocode": "sino1245",
+      "iso_639_3": null,
+      "abbreviation": "ST",
+      "level": "family",
+      "parentId": null
+    },
+    {
+      "id": 2,
+      "name": "Proto-West Himalayish",
+      "glottocode": "tibe1275",
+      "iso_639_3": null,
+      "abbreviation": "PWH",
+      "level": "meso",
+      "parentId": 1
+    },
+    {
+      "id": 3,
+      "name": "Proto-Eastern West Himalayish",
+      "glottocode": "east2777",
+      "iso_639_3": null,
+      "abbreviation": "PEWH",
+      "level": "meso",
+      "parentId": 2
+    },
+    {
+      "id": 4,
+      "name": "Proto-Western West Himalayish",
+      "glottocode": "west2868",
+      "iso_639_3": null,
+      "abbreviation": "PWWH",
+      "level": "meso",
+      "parentId": 2
+    },
+    {
+      "id": 5,
+      "name": "Bunan",
+      "glottocode": "gahr1239",
+      "iso_639_3": "bfu",
+      "abbreviation": "Bun",
+      "level": "language",
+      "parentId": 3
+    },
+    {
+      "id": 6,
+      "name": "Manchad",
+      "glottocode": "patt1248",
+      "iso_639_3": "lae",
+      "abbreviation": "Man",
+      "level": "language",
+      "parentId": 4
+    },
+    {
+      "id": 7,
+      "name": "Standard Kinnauri",
+      "glottocode": "kinn1249",
+      "iso_639_3": "Kfz",
+      "abbreviation": "SKin",
+      "level": "language",
+      "parentId": 4
+    }
+  ],
+  "concepts": [
+    {
+      "id": 1,
+      "protoLanguageId": 1,
+      "gloss": "EYE",
+      "partOfSpeech": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "protoLanguageId": 1,
+      "gloss": "HAIR (HEAD)",
+      "partOfSpeech": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "protoLanguageId": 2,
+      "gloss": "eye",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 4,
+      "protoLanguageId": 2,
+      "gloss": "wool",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 5,
+      "protoLanguageId": 2,
+      "gloss": "eyebrows",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 6,
+      "protoLanguageId": 3,
+      "gloss": "eye",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 7,
+      "protoLanguageId": 3,
+      "gloss": "wool",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 8,
+      "protoLanguageId": 3,
+      "gloss": "eyebrows",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 9,
+      "protoLanguageId": 4,
+      "gloss": "eye",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 10,
+      "protoLanguageId": 4,
+      "gloss": "wool",
+      "partOfSpeech": "noun",
+      "notes": null
+    },
+    {
+      "id": 11,
+      "protoLanguageId": 4,
+      "gloss": "eyebrows",
+      "partOfSpeech": "noun",
+      "notes": null
+    }
+  ],
+  "etyma": [
+    {
+      "id": 1,
+      "conceptId": 1,
+      "lemma": "*myak",
+      "lemmaNormalized": "myak",
+      "type": "allofam",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "conceptId": 1,
+      "lemma": "*mik",
+      "lemmaNormalized": "mik",
+      "type": "allofam",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "conceptId": 2,
+      "lemma": "*(t)sam",
+      "lemmaNormalized": "(t)sam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "conceptId": 3,
+      "lemma": "*mik",
+      "lemmaNormalized": "mik",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "conceptId": 4,
+      "lemma": "*tsam",
+      "lemmaNormalized": "tsam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "conceptId": 5,
+      "lemma": "*miktsam",
+      "lemmaNormalized": "miktsam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 7,
+      "conceptId": 6,
+      "lemma": "*mik",
+      "lemmaNormalized": "mik",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 8,
+      "conceptId": 7,
+      "lemma": "*tsʰam",
+      "lemmaNormalized": "tsʰam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 9,
+      "conceptId": 8,
+      "lemma": "*miktsʰam",
+      "lemmaNormalized": "miktsʰam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 10,
+      "conceptId": 9,
+      "lemma": "*mik",
+      "lemmaNormalized": "mik",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 11,
+      "conceptId": 10,
+      "lemma": "*tsam",
+      "lemmaNormalized": "tsam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 12,
+      "conceptId": 11,
+      "lemma": "*miktsam",
+      "lemmaNormalized": "miktsam",
+      "type": "primary",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    }
+  ],
+  "attestations": [
+    {
+      "id": 1,
+      "conceptId": 6,
+      "languageId": 5,
+      "form": "mik",
+      "gloss": "eye",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 2,
+      "conceptId": 7,
+      "languageId": 7,
+      "form": "mig",
+      "gloss": "eye",
+      "sourceId": 3,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 3,
+      "conceptId": 8,
+      "languageId": 5,
+      "form": "tsʰam",
+      "gloss": "wool",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 4,
+      "conceptId": 9,
+      "languageId": 7,
+      "form": "tsam",
+      "gloss": "wool",
+      "sourceId": 3,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 5,
+      "conceptId": 10,
+      "languageId": 5,
+      "form": "mikrutsʰam",
+      "gloss": "eyebrows",
+      "sourceId": 1,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    },
+    {
+      "id": 6,
+      "conceptId": 11,
+      "languageId": 7,
+      "form": "migtsăm",
+      "gloss": "eyebrows",
+      "sourceId": 4,
+      "uncertain": false,
+      "loan": false,
+      "loanSource": null,
+      "notes": null
+    }
+  ],
+  "attestationSegments": [
+    {
+      "id": 1,
+      "attestationId": 5,
+      "index": 1,
+      "segmentForm": "mik",
+      "conceptId": 3
+    },
+    {
+      "id": 2,
+      "attestationId": 5,
+      "index": 2,
+      "segmentForm": "ru",
+      "conceptId": 10
+    },
+    {
+      "id": 3,
+      "attestationId": 5,
+      "index": 3,
+      "segmentForm": "tsʰam",
+      "conceptId": 4
+    },
+    {
+      "id": 4,
+      "attestationId": 6,
+      "index": 1,
+      "segmentForm": "mig",
+      "conceptId": 3
+    },
+    {
+      "id": 5,
+      "attestationId": 6,
+      "index": 2,
+      "segmentForm": "tsăm",
+      "conceptId": 4
+    }
+  ],
+  "etymaSegments": [
+    {
+      "id": 1,
+      "etymonId": 6,
+      "index": 1,
+      "segmentForm": "mik",
+      "conceptId": 3
+    },
+    {
+      "id": 2,
+      "etymonId": 6,
+      "index": 2,
+      "segmentForm": "tsam",
+      "conceptId": 4
+    },
+    {
+      "id": 3,
+      "etymonId": 9,
+      "index": 1,
+      "segmentForm": "mik",
+      "conceptId": 6
+    },
+    {
+      "id": 4,
+      "etymonId": 9,
+      "index": 2,
+      "segmentForm": "tsʰam",
+      "conceptId": 7
+    },
+    {
+      "id": 5,
+      "etymonId": 12,
+      "index": 1,
+      "segmentForm": "mik",
+      "conceptId": 9
+    },
+    {
+      "id": 6,
+      "etymonId": 12,
+      "index": 2,
+      "segmentForm": "tsam",
+      "conceptId": 10
+    }
+  ],
+  "conceptLinks": [
+    {
+      "id": 1,
+      "sourceConceptId": 1,
+      "reflexConceptId": 3,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PST *mik > PWH *mik"
+    },
+    {
+      "id": 2,
+      "sourceConceptId": 2,
+      "reflexConceptId": 4,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PST *(t)sam > PWH *tsam"
+    },
+    {
+      "id": 3,
+      "sourceConceptId": 1,
+      "reflexConceptId": 5,
+      "morphType": "compound",
+      "relationType": "accepted",
+      "position": 1,
+      "notes": "PST *mik > PWH *MIKtsam"
+    },
+    {
+      "id": 4,
+      "sourceConceptId": 2,
+      "reflexConceptId": 5,
+      "morphType": "compound",
+      "relationType": "accepted",
+      "position": 2,
+      "notes": "PST *(t)sam > PWH *mikTSAM"
+    },
+    {
+      "id": 5,
+      "sourceConceptId": 3,
+      "reflexConceptId": 6,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *mik > PEWH *mik"
+    },
+    {
+      "id": 6,
+      "sourceConceptId": 4,
+      "reflexConceptId": 7,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *tsam > PEWH *tsʰam"
+    },
+    {
+      "id": 7,
+      "sourceConceptId": 5,
+      "reflexConceptId": 8,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *miktsam > PEWH *miktsʰam"
+    },
+    {
+      "id": 8,
+      "sourceConceptId": 3,
+      "reflexConceptId": 9,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *mik > PWWH *mik"
+    },
+    {
+      "id": 9,
+      "sourceConceptId": 4,
+      "reflexConceptId": 10,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *tsam > PWWH *tsam"
+    },
+    {
+      "id": 10,
+      "sourceConceptId": 5,
+      "reflexConceptId": 11,
+      "morphType": "simplex",
+      "relationType": "accepted",
+      "position": null,
+      "notes": "PWH *miktsam > PWWH *miktsam"
+    }
+  ]
+}

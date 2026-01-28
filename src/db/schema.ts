@@ -18,7 +18,7 @@ export const todos = pgTable('todos', {
 
 export const languageLevel = pgEnum('language_level', [
   'family',
-  'subfamily',
+  'meso',
   'language',
   'dialect',
 ])
@@ -153,10 +153,10 @@ export const etymaSegments = pgTable(
 // records links between concepts
 export const conceptLinks = pgTable('concept_links', {
   id: serial('id').primaryKey(),
-  sourceConcept: integer('source_concept')
+  sourceConceptId: integer('source_concept')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
-  reflexConcept: integer('reflex_concept')
+  reflexConceptId: integer('reflex_concept')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
   morphType: morphType('morph_type').notNull(),
