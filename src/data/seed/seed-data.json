@@ -315,6 +315,7 @@
     {
       "id": 1,
       "conceptId": 6,
+      "etymonId": 7,
       "languageId": 5,
       "form": "mik",
       "gloss": "eye",
@@ -326,7 +327,8 @@
     },
     {
       "id": 2,
-      "conceptId": 7,
+      "conceptId": 9,
+      "etymonId": 10,
       "languageId": 7,
       "form": "mig",
       "gloss": "eye",
@@ -338,7 +340,8 @@
     },
     {
       "id": 3,
-      "conceptId": 8,
+      "conceptId": 7,
+      "etymonId": 8,
       "languageId": 5,
       "form": "tsʰam",
       "gloss": "wool",
@@ -350,7 +353,8 @@
     },
     {
       "id": 4,
-      "conceptId": 9,
+      "conceptId": 10,
+      "etymonId": 11,
       "languageId": 7,
       "form": "tsam",
       "gloss": "wool",
@@ -362,7 +366,8 @@
     },
     {
       "id": 5,
-      "conceptId": 10,
+      "conceptId": 8,
+      "etymonId": 9,
       "languageId": 5,
       "form": "mikrutsʰam",
       "gloss": "eyebrows",
@@ -375,6 +380,7 @@
     {
       "id": 6,
       "conceptId": 11,
+      "etymonId": 12,
       "languageId": 7,
       "form": "migtsăm",
       "gloss": "eyebrows",
@@ -469,8 +475,8 @@
   "conceptLinks": [
     {
       "id": 1,
-      "sourceConceptId": 1,
-      "reflexConceptId": 3,
+      "ancestorConceptId": 1,
+      "descendantConceptId": 3,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -478,8 +484,8 @@
     },
     {
       "id": 2,
-      "sourceConceptId": 2,
-      "reflexConceptId": 4,
+      "ancestorConceptId": 2,
+      "descendantConceptId": 4,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -487,8 +493,8 @@
     },
     {
       "id": 3,
-      "sourceConceptId": 1,
-      "reflexConceptId": 5,
+      "ancestorConceptId": 1,
+      "descendantConceptId": 5,
       "morphType": "compound",
       "relationType": "accepted",
       "position": 1,
@@ -496,8 +502,8 @@
     },
     {
       "id": 4,
-      "sourceConceptId": 2,
-      "reflexConceptId": 5,
+      "ancestorConceptId": 2,
+      "descendantConceptId": 5,
       "morphType": "compound",
       "relationType": "accepted",
       "position": 2,
@@ -505,8 +511,8 @@
     },
     {
       "id": 5,
-      "sourceConceptId": 3,
-      "reflexConceptId": 6,
+      "ancestorConceptId": 3,
+      "descendantConceptId": 6,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -514,8 +520,8 @@
     },
     {
       "id": 6,
-      "sourceConceptId": 4,
-      "reflexConceptId": 7,
+      "ancestorConceptId": 4,
+      "descendantConceptId": 7,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -523,8 +529,8 @@
     },
     {
       "id": 7,
-      "sourceConceptId": 5,
-      "reflexConceptId": 8,
+      "ancestorConceptId": 5,
+      "descendantConceptId": 8,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -532,8 +538,8 @@
     },
     {
       "id": 8,
-      "sourceConceptId": 3,
-      "reflexConceptId": 9,
+      "ancestorConceptId": 3,
+      "descendantConceptId": 9,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -541,8 +547,8 @@
     },
     {
       "id": 9,
-      "sourceConceptId": 4,
-      "reflexConceptId": 10,
+      "ancestorConceptId": 4,
+      "descendantConceptId": 10,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
@@ -550,12 +556,37 @@
     },
     {
       "id": 10,
-      "sourceConceptId": 5,
-      "reflexConceptId": 11,
+      "ancestorConceptId": 5,
+      "descendantConceptId": 11,
       "morphType": "simplex",
       "relationType": "accepted",
       "position": null,
       "notes": "PWH *miktsam > PWWH *miktsam"
     }
+  ],
+  "cognateSets": [
+    { "id": 1, "label": "EYE (*mik)", "notes": null, "status": "accepted" },
+    { "id": 2, "label": "WOOL (*(t)sam)", "notes": null, "status": "accepted" },
+    {
+      "id": 3,
+      "label": "EYEBROWS (*miktsam)",
+      "notes": null,
+      "status": "accepted"
+    }
+  ],
+  "cognateSetMembers": [
+    { "id": 1, "cognateSetId": 1, "conceptId": 1 },
+    { "id": 2, "cognateSetId": 1, "conceptId": 3 },
+    { "id": 3, "cognateSetId": 1, "conceptId": 6 },
+    { "id": 4, "cognateSetId": 1, "conceptId": 9 },
+
+    { "id": 5, "cognateSetId": 2, "conceptId": 2 },
+    { "id": 6, "cognateSetId": 2, "conceptId": 4 },
+    { "id": 7, "cognateSetId": 2, "conceptId": 7 },
+    { "id": 8, "cognateSetId": 2, "conceptId": 10 },
+
+    { "id": 9, "cognateSetId": 3, "conceptId": 5 },
+    { "id": 10, "cognateSetId": 3, "conceptId": 8 },
+    { "id": 11, "cognateSetId": 3, "conceptId": 11 }
   ]
 }

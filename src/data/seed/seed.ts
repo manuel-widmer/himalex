@@ -16,6 +16,8 @@ import {
   etymaSegments,
   languages,
   sources,
+  cognateSets,
+  cognateSetMembers,
 } from 'src/db/schema'
 
 const { Pool } = pg
@@ -27,14 +29,16 @@ const SEED_FILE =
   process.env.SEED_JSON_PATH ?? path.join(__dirname, 'seed-data.json')
 
 type SeedData = {
-  sources: Array<any>
-  languages: Array<any>
-  concepts: Array<any>
-  etyma: Array<any>
-  attestations: Array<any>
-  attestationSegments: Array<any>
-  etymaSegments: Array<any>
-  conceptLinks: Array<any>
+  sources: any[]
+  languages: any[]
+  concepts: any[]
+  etyma: any[]
+  attestations: any[]
+  attestationSegments: any[]
+  etymaSegments: any[]
+  conceptLinks: any[]
+  cognateSets: any[]
+  cognateSetMembers: any[]
 }
 
 async function resetSerial(
@@ -60,6 +64,8 @@ async function main() {
   const raw = fs.readFileSync(SEED_FILE, 'utf8')
   const data = JSON.parse(raw) as SeedData
 
+  await db.delete(cognateSetMembers)
+  await db.delete(cognateSets)
   await db.delete(conceptLinks)
   await db.delete(attestationSegments)
   await db.delete(etymaSegments)
@@ -85,6 +91,14 @@ async function main() {
     await db.insert(etyma).values(data.etyma)
   }
 
+  if (data.cognateSets.length) {
+    await db.insert(cognateSets).values(data.cognateSets)
+  }
+
+  if (data.cognateSetMembers.length) {
+    await db.insert(cognateSetMembers).values(data.cognateSetMembers)
+  }
+
   if (data.attestations.length) {
     await db.insert(attestations).values(data.attestations)
   }
@@ -105,6 +119,8 @@ async function main() {
   await resetSerial(db, 'languages')
   await resetSerial(db, 'concepts')
   await resetSerial(db, 'etyma')
+  await resetSerial(db, 'cognate_sets')
+  await resetSerial(db, 'cognate_set_members')
   await resetSerial(db, 'attestations')
   await resetSerial(db, 'attestation_segments')
   await resetSerial(db, 'etyma_segments')

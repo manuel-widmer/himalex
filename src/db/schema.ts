@@ -33,6 +33,12 @@ export const relationType = pgEnum('relation_type', [
   'tentative',
 ])
 
+export const cognateSetStatus = pgEnum('relation_type', [
+  'accepted',
+  'speculative',
+  'tentative',
+])
+
 // records languages
 export const languages = pgTable(
   'languages',
@@ -77,6 +83,9 @@ export const attestations = pgTable('attestations', {
   conceptId: integer('concept_id')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
+  etymonId: integer('etymon_id')
+    .notNull()
+    .references(() => etyma.id, { onDelete: 'restrict' }),
   languageId: integer('language_id')
     .notNull()
     .references(() => languages.id, { onDelete: 'restrict' }),
@@ -153,14 +162,14 @@ export const etymaSegments = pgTable(
 // records links between concepts
 export const conceptLinks = pgTable('concept_links', {
   id: serial('id').primaryKey(),
-  sourceConceptId: integer('source_concept')
+  ancestorConceptId: integer('ancestor_concept_id')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
-  reflexConceptId: integer('reflex_concept')
+  descendantConceptId: integer('descendant_concept_id')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
   morphType: morphType('morph_type').notNull(),
-  relationType: relationType('relation_type').notNull(),
+  relationType: relationType('relation_type').notNull().default('accepted'),
   position: integer(),
   notes: text(),
 })
@@ -170,3 +179,41 @@ export const sources = pgTable('sources', {
   id: serial('id').primaryKey(),
   bibkey: text('bibkey').notNull(),
 })
+
+// records sets of related concepts
+export const cognateSets = pgTable('cognate_sets', {
+  id: serial('id').primaryKey(),
+  label: text('label'),
+  notes: text('notes'),
+  status: cognateSetStatus('status').notNull().default('accepted'),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+})
+
+// records members of cognate sets
+export const cognateSetMembers = pgTable(
+  'cognate_set_members',
+  {
+    id: serial('id').primaryKey(),
+    cognateSetId: integer('cognate_set_id')
+      .notNull()
+      .references(() => cognateSets.id, { onDelete: 'cascade' }),
+
+    conceptId: integer('concept_id')
+      .notNull()
+      .references(() => concepts.id, { onDelete: 'restrict' }),
+  },
+  (t) => [
+    // no duplicate membership rows
+    unique('cognate_set_members_cognate_set_concept_unique').on(
+      t.cognateSetId,
+      t.conceptId,
+    ),
+    // one concept belongs to exactly one cognate set
+    unique('cognate_set_members_concept_unique').on(t.conceptId),
+  ],
+)
