@@ -1,25 +1,10 @@
 {
   "sources": [
-    {
-      "id": 1,
-      "bibkey": "widmer2017bunan"
-    },
-    {
-      "id": 2,
-      "bibkey": "sharma-manchad"
-    },
-    {
-      "id": 3,
-      "bibkey": "bailey1909kanauri"
-    },
-    {
-      "id": 4,
-      "bibkey": "saxena2022linguistc"
-    },
-    {
-      "id": 5,
-      "bibkey": "matisoff2015sino-tibetan"
-    }
+    { "id": 1, "bibkey": "widmer2017bunan" },
+    { "id": 2, "bibkey": "bailey1909kanauri" },
+    { "id": 3, "bibkey": "saxena2022linguistc" },
+    { "id": 4, "bibkey": "matisoff2015sino-tibetan" },
+    { "id": 5, "bibkey": "widmer----comparative" }
   ],
   "languages": [
     {
@@ -29,6 +14,8 @@
       "iso_639_3": null,
       "abbreviation": "ST",
       "level": "family",
+      "clade": null,
+      "subclade": null,
       "parentId": null
     },
     {
@@ -38,6 +25,8 @@
       "iso_639_3": null,
       "abbreviation": "PWH",
       "level": "meso",
+      "clade": null,
+      "subclade": null,
       "parentId": 1
     },
     {
@@ -47,6 +36,8 @@
       "iso_639_3": null,
       "abbreviation": "PEWH",
       "level": "meso",
+      "clade": null,
+      "subclade": null,
       "parentId": 2
     },
     {
@@ -56,6 +47,8 @@
       "iso_639_3": null,
       "abbreviation": "PWWH",
       "level": "meso",
+      "clade": null,
+      "subclade": null,
       "parentId": 2
     },
     {
@@ -65,528 +58,526 @@
       "iso_639_3": "bfu",
       "abbreviation": "Bun",
       "level": "language",
+      "clade": null,
+      "subclade": null,
       "parentId": 3
     },
     {
       "id": 6,
-      "name": "Manchad",
-      "glottocode": "patt1248",
-      "iso_639_3": "lae",
-      "abbreviation": "Man",
-      "level": "language",
-      "parentId": 4
-    },
-    {
-      "id": 7,
       "name": "Standard Kinnauri",
       "glottocode": "kinn1249",
       "iso_639_3": "Kfz",
       "abbreviation": "SKin",
       "level": "language",
+      "clade": null,
+      "subclade": null,
       "parentId": 4
     }
   ],
   "concepts": [
-    {
-      "id": 1,
-      "protoLanguageId": 1,
-      "gloss": "EYE",
-      "partOfSpeech": null,
-      "notes": null
-    },
-    {
-      "id": 2,
-      "protoLanguageId": 1,
-      "gloss": "HAIR (HEAD)",
-      "partOfSpeech": null,
-      "notes": null
-    },
-    {
-      "id": 3,
-      "protoLanguageId": 2,
-      "gloss": "eye",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 4,
-      "protoLanguageId": 2,
-      "gloss": "wool",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 5,
-      "protoLanguageId": 2,
-      "gloss": "eyebrows",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 6,
-      "protoLanguageId": 3,
-      "gloss": "eye",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 7,
-      "protoLanguageId": 3,
-      "gloss": "wool",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 8,
-      "protoLanguageId": 3,
-      "gloss": "eyebrows",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 9,
-      "protoLanguageId": 4,
-      "gloss": "eye",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 10,
-      "protoLanguageId": 4,
-      "gloss": "wool",
-      "partOfSpeech": "noun",
-      "notes": null
-    },
-    {
-      "id": 11,
-      "protoLanguageId": 4,
-      "gloss": "eyebrows",
-      "partOfSpeech": "noun",
-      "notes": null
-    }
+    { "id": 1, "concept": "eye", "notes": null },
+    { "id": 2, "concept": "hair of head", "notes": null },
+    { "id": 3, "concept": "wool", "notes": null },
+    { "id": 4, "concept": "eyebrows", "notes": null }
   ],
-  "etyma": [
+  "meanings": [
+    { "id": 1, "meaning": "EYE", "conceptsId": 1, "notes": null },
+    { "id": 2, "meaning": "HAIR (HEAD)", "conceptsId": 2, "notes": null },
+    { "id": 3, "meaning": "eye", "conceptsId": 1, "notes": null },
+    { "id": 4, "meaning": "wool", "conceptsId": 3, "notes": null },
+    { "id": 5, "meaning": "eyebrows", "conceptsId": 4, "notes": null }
+  ],
+  "forms": [
+    { "id": 1, "form": "*mik" },
+    { "id": 2, "form": "*myak" },
+    { "id": 3, "form": "*(t)sam" },
+    { "id": 4, "form": "*tsam" },
+    { "id": 5, "form": "*miktsam" },
+    { "id": 6, "form": "*tsʰam" },
+    { "id": 7, "form": "*miktsʰam" },
+    { "id": 8, "form": "mik" },
+    { "id": 9, "form": "tsʰam" },
+    { "id": 10, "form": "mikrutsʰam" },
+    { "id": 11, "form": "mig" },
+    { "id": 12, "form": "tsam" },
+    { "id": 13, "form": "migtsăm" }
+  ],
+  "lexicalItems": [
     {
       "id": 1,
-      "conceptId": 1,
-      "lemma": "*myak",
-      "lemmaNormalized": "myak",
-      "type": "allofam",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 1,
+      "lemma": "*mik",
+      "partOfSpeech": null,
+      "notes": "PST *mik ~ *myak",
+      "sourceId": 5
     },
     {
       "id": 2,
-      "conceptId": 1,
-      "lemma": "*mik",
-      "lemmaNormalized": "mik",
-      "type": "allofam",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 1,
+      "lemma": "*(t)sam",
+      "partOfSpeech": null,
+      "notes": "PST *(t)sam",
+      "sourceId": 5
     },
     {
       "id": 3,
-      "conceptId": 2,
-      "lemma": "*(t)sam",
-      "lemmaNormalized": "(t)sam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 2,
+      "lemma": "*mik",
+      "partOfSpeech": "noun",
+      "notes": "PWH *mik",
+      "sourceId": 5
     },
     {
       "id": 4,
-      "conceptId": 3,
-      "lemma": "*mik",
-      "lemmaNormalized": "mik",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 2,
+      "lemma": "*tsam",
+      "partOfSpeech": "noun",
+      "notes": "PWH *tsam",
+      "sourceId": 5
     },
     {
       "id": 5,
-      "conceptId": 4,
-      "lemma": "*tsam",
-      "lemmaNormalized": "tsam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 2,
+      "lemma": "*miktsam",
+      "partOfSpeech": "noun",
+      "notes": "PWH *miktsam",
+      "sourceId": 5
     },
     {
       "id": 6,
-      "conceptId": 5,
-      "lemma": "*miktsam",
-      "lemmaNormalized": "miktsam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 3,
+      "lemma": "*mik",
+      "partOfSpeech": "noun",
+      "notes": "PEWH *mik",
+      "sourceId": 5
     },
     {
       "id": 7,
-      "conceptId": 6,
-      "lemma": "*mik",
-      "lemmaNormalized": "mik",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 3,
+      "lemma": "*tsʰam",
+      "partOfSpeech": "noun",
+      "notes": "PEWH *tsʰam",
+      "sourceId": 5
     },
     {
       "id": 8,
-      "conceptId": 7,
-      "lemma": "*tsʰam",
-      "lemmaNormalized": "tsʰam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 3,
+      "lemma": "*miktsʰam",
+      "partOfSpeech": "noun",
+      "notes": "PEWH *miktsʰam",
+      "sourceId": 5
     },
     {
       "id": 9,
-      "conceptId": 8,
-      "lemma": "*miktsʰam",
-      "lemmaNormalized": "miktsʰam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 4,
+      "lemma": "*mik",
+      "partOfSpeech": "noun",
+      "notes": "PWWH *mik",
+      "sourceId": 5
     },
     {
       "id": 10,
-      "conceptId": 9,
-      "lemma": "*mik",
-      "lemmaNormalized": "mik",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 4,
+      "lemma": "*tsam",
+      "partOfSpeech": "noun",
+      "notes": "PWWH *tsam",
+      "sourceId": 5
     },
     {
       "id": 11,
-      "conceptId": 10,
-      "lemma": "*tsam",
-      "lemmaNormalized": "tsam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 4,
+      "lemma": "*miktsam",
+      "partOfSpeech": "noun",
+      "notes": "PWWH *miktsam",
+      "sourceId": 5
     },
     {
       "id": 12,
-      "conceptId": 11,
-      "lemma": "*miktsam",
-      "lemmaNormalized": "miktsam",
-      "type": "primary",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "languagesId": 5,
+      "lemma": "mik",
+      "partOfSpeech": "noun",
+      "notes": "Bunan mik",
+      "sourceId": 1
+    },
+    {
+      "id": 13,
+      "languagesId": 5,
+      "lemma": "tsʰam",
+      "partOfSpeech": "noun",
+      "notes": "Bunan tsʰam",
+      "sourceId": 1
+    },
+    {
+      "id": 14,
+      "languagesId": 5,
+      "lemma": "mikrutsʰam",
+      "partOfSpeech": "noun",
+      "notes": "Bunan mikrutsʰam",
+      "sourceId": 1
+    },
+    {
+      "id": 15,
+      "languagesId": 6,
+      "lemma": "mig",
+      "partOfSpeech": "noun",
+      "notes": "Standard Kinnauri mig",
+      "sourceId": 2
+    },
+    {
+      "id": 16,
+      "languagesId": 6,
+      "lemma": "tsam",
+      "partOfSpeech": "noun",
+      "notes": "Standard Kinnauri tsam",
+      "sourceId": 2
+    },
+    {
+      "id": 17,
+      "languagesId": 6,
+      "lemma": "migtsăm",
+      "partOfSpeech": "noun",
+      "notes": "Standard Kinnauri migtsăm",
+      "sourceId": 2
     }
   ],
-  "attestations": [
+  "formMeaningPairings": [
     {
       "id": 1,
-      "conceptId": 6,
-      "etymonId": 7,
-      "languageId": 5,
-      "form": "mik",
-      "gloss": "eye",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "formsId": 1,
+      "meaningsId": 1,
+      "lexicalItemsId": 1,
+      "formStatus": "accepted",
+      "notes": "PST *mik ~ *myak"
     },
     {
       "id": 2,
-      "conceptId": 9,
-      "etymonId": 10,
-      "languageId": 7,
-      "form": "mig",
-      "gloss": "eye",
-      "sourceId": 3,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "formsId": 2,
+      "meaningsId": 1,
+      "lexicalItemsId": 1,
+      "formStatus": "accepted",
+      "notes": "PST *mik ~ *myak"
     },
     {
       "id": 3,
-      "conceptId": 7,
-      "etymonId": 8,
-      "languageId": 5,
-      "form": "tsʰam",
-      "gloss": "wool",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "formsId": 3,
+      "meaningsId": 2,
+      "lexicalItemsId": 2,
+      "formStatus": "accepted",
+      "notes": "PST *(t)sam"
     },
     {
       "id": 4,
-      "conceptId": 10,
-      "etymonId": 11,
-      "languageId": 7,
-      "form": "tsam",
-      "gloss": "wool",
-      "sourceId": 3,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "formsId": 1,
+      "meaningsId": 3,
+      "lexicalItemsId": 3,
+      "formStatus": "accepted",
+      "notes": "PWH *mik"
     },
     {
       "id": 5,
-      "conceptId": 8,
-      "etymonId": 9,
-      "languageId": 5,
-      "form": "mikrutsʰam",
-      "gloss": "eyebrows",
-      "sourceId": 1,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
+      "formsId": 4,
+      "meaningsId": 4,
+      "lexicalItemsId": 4,
+      "formStatus": "accepted",
+      "notes": "PWH *tsam"
     },
     {
       "id": 6,
-      "conceptId": 11,
-      "etymonId": 12,
-      "languageId": 7,
-      "form": "migtsăm",
-      "gloss": "eyebrows",
-      "sourceId": 4,
-      "uncertain": false,
-      "loan": false,
-      "loanSource": null,
-      "notes": null
-    }
-  ],
-  "attestationSegments": [
-    {
-      "id": 1,
-      "attestationId": 5,
-      "index": 1,
-      "segmentForm": "mik",
-      "conceptId": 3
-    },
-    {
-      "id": 2,
-      "attestationId": 5,
-      "index": 2,
-      "segmentForm": "ru",
-      "conceptId": 10
-    },
-    {
-      "id": 3,
-      "attestationId": 5,
-      "index": 3,
-      "segmentForm": "tsʰam",
-      "conceptId": 4
-    },
-    {
-      "id": 4,
-      "attestationId": 6,
-      "index": 1,
-      "segmentForm": "mig",
-      "conceptId": 3
-    },
-    {
-      "id": 5,
-      "attestationId": 6,
-      "index": 2,
-      "segmentForm": "tsăm",
-      "conceptId": 4
-    }
-  ],
-  "etymaSegments": [
-    {
-      "id": 1,
-      "etymonId": 6,
-      "index": 1,
-      "segmentForm": "mik",
-      "conceptId": 3
-    },
-    {
-      "id": 2,
-      "etymonId": 6,
-      "index": 2,
-      "segmentForm": "tsam",
-      "conceptId": 4
-    },
-    {
-      "id": 3,
-      "etymonId": 9,
-      "index": 1,
-      "segmentForm": "mik",
-      "conceptId": 6
-    },
-    {
-      "id": 4,
-      "etymonId": 9,
-      "index": 2,
-      "segmentForm": "tsʰam",
-      "conceptId": 7
-    },
-    {
-      "id": 5,
-      "etymonId": 12,
-      "index": 1,
-      "segmentForm": "mik",
-      "conceptId": 9
-    },
-    {
-      "id": 6,
-      "etymonId": 12,
-      "index": 2,
-      "segmentForm": "tsam",
-      "conceptId": 10
-    }
-  ],
-  "conceptLinks": [
-    {
-      "id": 1,
-      "ancestorConceptId": 1,
-      "descendantConceptId": 3,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PST *mik > PWH *mik"
-    },
-    {
-      "id": 2,
-      "ancestorConceptId": 2,
-      "descendantConceptId": 4,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PST *(t)sam > PWH *tsam"
-    },
-    {
-      "id": 3,
-      "ancestorConceptId": 1,
-      "descendantConceptId": 5,
-      "morphType": "compound",
-      "relationType": "accepted",
-      "position": 1,
-      "notes": "PST *mik > PWH *MIKtsam"
-    },
-    {
-      "id": 4,
-      "ancestorConceptId": 2,
-      "descendantConceptId": 5,
-      "morphType": "compound",
-      "relationType": "accepted",
-      "position": 2,
-      "notes": "PST *(t)sam > PWH *mikTSAM"
-    },
-    {
-      "id": 5,
-      "ancestorConceptId": 3,
-      "descendantConceptId": 6,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *mik > PEWH *mik"
-    },
-    {
-      "id": 6,
-      "ancestorConceptId": 4,
-      "descendantConceptId": 7,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *tsam > PEWH *tsʰam"
+      "formsId": 5,
+      "meaningsId": 5,
+      "lexicalItemsId": 5,
+      "formStatus": "accepted",
+      "notes": "PWH *miktsam"
     },
     {
       "id": 7,
-      "ancestorConceptId": 5,
-      "descendantConceptId": 8,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *miktsam > PEWH *miktsʰam"
+      "formsId": 1,
+      "meaningsId": 3,
+      "lexicalItemsId": 6,
+      "formStatus": "accepted",
+      "notes": "PEWH *mik"
     },
     {
       "id": 8,
-      "ancestorConceptId": 3,
-      "descendantConceptId": 9,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *mik > PWWH *mik"
+      "formsId": 6,
+      "meaningsId": 4,
+      "lexicalItemsId": 7,
+      "formStatus": "accepted",
+      "notes": "PEWH *tsʰam"
     },
     {
       "id": 9,
-      "ancestorConceptId": 4,
-      "descendantConceptId": 10,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *tsam > PWWH *tsam"
+      "formsId": 7,
+      "meaningsId": 5,
+      "lexicalItemsId": 8,
+      "formStatus": "accepted",
+      "notes": "PEWH *miktsʰam"
     },
     {
       "id": 10,
-      "ancestorConceptId": 5,
-      "descendantConceptId": 11,
-      "morphType": "simplex",
-      "relationType": "accepted",
-      "position": null,
-      "notes": "PWH *miktsam > PWWH *miktsam"
+      "formsId": 1,
+      "meaningsId": 3,
+      "lexicalItemsId": 9,
+      "formStatus": "accepted",
+      "notes": "PWWH *mik"
+    },
+    {
+      "id": 11,
+      "formsId": 4,
+      "meaningsId": 4,
+      "lexicalItemsId": 10,
+      "formStatus": "accepted",
+      "notes": "PWWH *tsam"
+    },
+    {
+      "id": 12,
+      "formsId": 5,
+      "meaningsId": 5,
+      "lexicalItemsId": 11,
+      "formStatus": "accepted",
+      "notes": "PWWH *miktsam"
+    },
+    {
+      "id": 13,
+      "formsId": 8,
+      "meaningsId": 3,
+      "lexicalItemsId": 12,
+      "formStatus": "accepted",
+      "notes": "Bunan mik"
+    },
+    {
+      "id": 14,
+      "formsId": 9,
+      "meaningsId": 4,
+      "lexicalItemsId": 13,
+      "formStatus": "accepted",
+      "notes": "Bunan tsʰam"
+    },
+    {
+      "id": 15,
+      "formsId": 10,
+      "meaningsId": 5,
+      "lexicalItemsId": 14,
+      "formStatus": "accepted",
+      "notes": "Bunan mikrutsʰam"
+    },
+    {
+      "id": 16,
+      "formsId": 11,
+      "meaningsId": 3,
+      "lexicalItemsId": 15,
+      "formStatus": "accepted",
+      "notes": "Standard Kinnauri mig"
+    },
+    {
+      "id": 17,
+      "formsId": 12,
+      "meaningsId": 4,
+      "lexicalItemsId": 16,
+      "formStatus": "accepted",
+      "notes": "Standard Kinnauri tsam"
+    },
+    {
+      "id": 18,
+      "formsId": 13,
+      "meaningsId": 5,
+      "lexicalItemsId": 17,
+      "formStatus": "accepted",
+      "notes": "Standard Kinnauri migtsăm"
+    }
+  ],
+  "lexicalItemsSegments": [
+    {
+      "id": 1,
+      "compoundLexicalItemsId": 5,
+      "componentLexicalItemsId": 3,
+      "index": 1,
+      "segmentForm": "mik"
+    },
+    {
+      "id": 2,
+      "compoundLexicalItemsId": 5,
+      "componentLexicalItemsId": 4,
+      "index": 2,
+      "segmentForm": "tsam"
+    },
+    {
+      "id": 3,
+      "compoundLexicalItemsId": 14,
+      "componentLexicalItemsId": 12,
+      "index": 1,
+      "segmentForm": "mik"
+    },
+    {
+      "id": 4,
+      "compoundLexicalItemsId": 14,
+      "componentLexicalItemsId": null,
+      "index": 2,
+      "segmentForm": "ru"
+    },
+    {
+      "id": 5,
+      "compoundLexicalItemsId": 14,
+      "componentLexicalItemsId": 13,
+      "index": 3,
+      "segmentForm": "tsʰam"
+    },
+    {
+      "id": 6,
+      "compoundLexicalItemsId": 17,
+      "componentLexicalItemsId": 15,
+      "index": 1,
+      "segmentForm": "mig"
+    },
+    {
+      "id": 7,
+      "compoundLexicalItemsId": 17,
+      "componentLexicalItemsId": 16,
+      "index": 2,
+      "segmentForm": "tsăm"
     }
   ],
   "cognateSets": [
-    { "id": 1, "label": "EYE (*mik)", "notes": null, "status": "accepted" },
-    { "id": 2, "label": "WOOL (*(t)sam)", "notes": null, "status": "accepted" },
-    {
-      "id": 3,
-      "label": "EYEBROWS (*miktsam)",
-      "notes": null,
-      "status": "accepted"
-    }
+    { "id": 1, "himalexId": null, "stedtId": null, "notes": null },
+    { "id": 2, "himalexId": null, "stedtId": null, "notes": null },
+    { "id": 3, "himalexId": null, "stedtId": null, "notes": null }
   ],
   "cognateSetMembers": [
-    { "id": 1, "cognateSetId": 1, "conceptId": 1 },
-    { "id": 2, "cognateSetId": 1, "conceptId": 3 },
-    { "id": 3, "cognateSetId": 1, "conceptId": 6 },
-    { "id": 4, "cognateSetId": 1, "conceptId": 9 },
-
-    { "id": 5, "cognateSetId": 2, "conceptId": 2 },
-    { "id": 6, "cognateSetId": 2, "conceptId": 4 },
-    { "id": 7, "cognateSetId": 2, "conceptId": 7 },
-    { "id": 8, "cognateSetId": 2, "conceptId": 10 },
-
-    { "id": 9, "cognateSetId": 3, "conceptId": 5 },
-    { "id": 10, "cognateSetId": 3, "conceptId": 8 },
-    { "id": 11, "cognateSetId": 3, "conceptId": 11 }
+    {
+      "id": 1,
+      "lexicalItemsId": 1,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 2,
+      "lexicalItemsId": 3,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 3,
+      "lexicalItemsId": 6,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 4,
+      "lexicalItemsId": 9,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 5,
+      "lexicalItemsId": 12,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 6,
+      "lexicalItemsId": 15,
+      "cognateSetsId": 1,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 7,
+      "lexicalItemsId": 2,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 8,
+      "lexicalItemsId": 4,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 9,
+      "lexicalItemsId": 7,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 10,
+      "lexicalItemsId": 10,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 11,
+      "lexicalItemsId": 13,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 12,
+      "lexicalItemsId": 16,
+      "cognateSetsId": 2,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 13,
+      "lexicalItemsId": 5,
+      "cognateSetsId": 3,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 14,
+      "lexicalItemsId": 8,
+      "cognateSetsId": 3,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 15,
+      "lexicalItemsId": 11,
+      "cognateSetsId": 3,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 16,
+      "lexicalItemsId": 14,
+      "cognateSetsId": 3,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    },
+    {
+      "id": 17,
+      "lexicalItemsId": 17,
+      "cognateSetsId": 3,
+      "membershipStatus": "accepted",
+      "notes": null,
+      "sourceId": null
+    }
   ]
 }

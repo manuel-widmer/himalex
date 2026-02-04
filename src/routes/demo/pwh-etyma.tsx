@@ -8,10 +8,7 @@ export const Route = createFileRoute('/demo/pwh-etyma')({
 type Etymon = {
   id: number
   lemma: string | null
-  lemmaNormalized: string | null
-  type: 'primary' | 'allofam'
   gloss: string
-  language: string
 }
 
 function RouteComponent() {
@@ -31,6 +28,8 @@ function RouteComponent() {
 
   if (isLoading) return <div>Loading PWH etyma…</div>
   if (error) return <div>Failed to load etyma</div>
+
+  console.log('DATA:', data)
 
   return (
     <div className="p-6 space-y-4">

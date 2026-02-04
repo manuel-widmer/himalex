@@ -1,22 +1,26 @@
 import { desc, eq } from 'drizzle-orm'
+import { db } from '@/db/index'
+import {
+  languages,
+  lexicalItems,
+  formMeaningPairings,
+  meanings,
+} from '@/db/schema'
 
-import { concepts, etyma, languages } from '../schema'
-import { db } from '@/db/index.ts'
-
-export async function getPwhEtyma() {
+export async function getPhwEtyma() {
   return db
     .select({
-      id: etyma.id,
-      lemma: etyma.lemma,
-      lemmaNormalized: etyma.lemmaNormalized,
-      type: etyma.type,
-      conceptId: concepts.id,
-      gloss: concepts.gloss,
-      language: languages.abbreviation,
+      id: lexicalItems.id,
+      lemma: lexicalItems.lemma,
+      gloss: meanings.meaning,
     })
-    .from(etyma)
-    .innerJoin(concepts, eq(etyma.conceptId, concepts.id))
-    .innerJoin(languages, eq(concepts.protoLanguageId, languages.id))
+    .from(lexicalItems)
+    .innerJoin(languages, eq(lexicalItems.languagesId, languages.id))
+    .innerJoin(
+      formMeaningPairings,
+      eq(formMeaningPairings.lexicalItemsId, lexicalItems.id),
+    )
+    .innerJoin(meanings, eq(formMeaningPairings.meaningsId, meanings.id))
     .where(eq(languages.abbreviation, 'PWH'))
-    .orderBy(desc(etyma.lemma))
+    .orderBy(desc(lexicalItems.lemma))
 }

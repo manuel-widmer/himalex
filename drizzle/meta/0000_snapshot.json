@@ -1,11 +1,11 @@
 {
-  "id": "d59c681c-da8f-4e52-8fc3-3919f71b3941",
+  "id": "8eb83f1b-b5e0-4a33-a325-64010f96834b",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.attestation_segments": {
-      "name": "attestation_segments",
+    "public.cognate_set_members": {
+      "name": "cognate_set_members",
       "schema": "",
       "columns": {
         "id": {
@@ -14,132 +14,29 @@
           "primaryKey": true,
           "notNull": true
         },
-        "attestation_id": {
-          "name": "attestation_id",
+        "lexical_items_id": {
+          "name": "lexical_items_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "index": {
-          "name": "index",
+        "cognate_sets_id": {
+          "name": "cognate_sets_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "segment_form": {
-          "name": "segment_form",
-          "type": "text",
+        "membership_status": {
+          "name": "membership_status",
+          "type": "membershipStatus",
+          "typeSchema": "public",
           "primaryKey": false,
-          "notNull": false
-        },
-        "concept_id": {
-          "name": "concept_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "attestation_segments_attestation_id_attestations_id_fk": {
-          "name": "attestation_segments_attestation_id_attestations_id_fk",
-          "tableFrom": "attestation_segments",
-          "tableTo": "attestations",
-          "columnsFrom": [
-            "attestation_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "attestation_segments_concept_id_concepts_id_fk": {
-          "name": "attestation_segments_concept_id_concepts_id_fk",
-          "tableFrom": "attestation_segments",
-          "tableTo": "concepts",
-          "columnsFrom": [
-            "concept_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "attestation_segments_attestation_id_index_unique": {
-          "name": "attestation_segments_attestation_id_index_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "attestation_id",
-            "index"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.attestations": {
-      "name": "attestations",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "concept_id": {
-          "name": "concept_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "language_id": {
-          "name": "language_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "form": {
-          "name": "form",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "gloss": {
-          "name": "gloss",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
+          "notNull": true,
+          "default": "'accepted'"
         },
         "source_id": {
           "name": "source_id",
           "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "uncertain": {
-          "name": "uncertain",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "loan": {
-          "name": "loan",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "loan_source": {
-          "name": "loan_source",
-          "type": "text",
           "primaryKey": false,
           "notNull": false
         },
@@ -152,12 +49,12 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "attestations_concept_id_concepts_id_fk": {
-          "name": "attestations_concept_id_concepts_id_fk",
-          "tableFrom": "attestations",
-          "tableTo": "concepts",
+        "cognate_set_members_lexical_items_id_lexical_items_id_fk": {
+          "name": "cognate_set_members_lexical_items_id_lexical_items_id_fk",
+          "tableFrom": "cognate_set_members",
+          "tableTo": "lexical_items",
           "columnsFrom": [
-            "concept_id"
+            "lexical_items_id"
           ],
           "columnsTo": [
             "id"
@@ -165,12 +62,12 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "attestations_language_id_languages_id_fk": {
-          "name": "attestations_language_id_languages_id_fk",
-          "tableFrom": "attestations",
-          "tableTo": "languages",
+        "cognate_set_members_cognate_sets_id_cognate_sets_id_fk": {
+          "name": "cognate_set_members_cognate_sets_id_cognate_sets_id_fk",
+          "tableFrom": "cognate_set_members",
+          "tableTo": "cognate_sets",
           "columnsFrom": [
-            "language_id"
+            "cognate_sets_id"
           ],
           "columnsTo": [
             "id"
@@ -178,9 +75,9 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "attestations_source_id_sources_id_fk": {
-          "name": "attestations_source_id_sources_id_fk",
-          "tableFrom": "attestations",
+        "cognate_set_members_source_id_sources_id_fk": {
+          "name": "cognate_set_members_source_id_sources_id_fk",
+          "tableFrom": "cognate_set_members",
           "tableTo": "sources",
           "columnsFrom": [
             "source_id"
@@ -193,13 +90,22 @@
         }
       },
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "csm_item_set_unique": {
+          "name": "csm_item_set_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "lexical_items_id",
+            "cognate_sets_id"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.concept_links": {
-      "name": "concept_links",
+    "public.cognate_sets": {
+      "name": "cognate_sets",
       "schema": "",
       "columns": {
         "id": {
@@ -208,35 +114,9 @@
           "primaryKey": true,
           "notNull": true
         },
-        "source_concept": {
-          "name": "source_concept",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reflex_concept": {
-          "name": "reflex_concept",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "morph_type": {
-          "name": "morph_type",
-          "type": "morph_type",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "relation_type": {
-          "name": "relation_type",
-          "type": "relation_type",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "position": {
-          "name": "position",
-          "type": "integer",
+        "himalex_id": {
+          "name": "himalex_id",
+          "type": "text",
           "primaryKey": false,
           "notNull": false
         },
@@ -245,37 +125,30 @@
           "type": "text",
           "primaryKey": false,
           "notNull": false
+        },
+        "stedt_id": {
+          "name": "stedt_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "concept_links_source_concept_concepts_id_fk": {
-          "name": "concept_links_source_concept_concepts_id_fk",
-          "tableFrom": "concept_links",
-          "tableTo": "concepts",
-          "columnsFrom": [
-            "source_concept"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "concept_links_reflex_concept_concepts_id_fk": {
-          "name": "concept_links_reflex_concept_concepts_id_fk",
-          "tableFrom": "concept_links",
-          "tableTo": "concepts",
-          "columnsFrom": [
-            "reflex_concept"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -292,23 +165,11 @@
           "primaryKey": true,
           "notNull": true
         },
-        "proto_language_id": {
-          "name": "proto_language_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "gloss": {
-          "name": "gloss",
+        "concept": {
+          "name": "concept",
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "part_of_speech": {
-          "name": "part_of_speech",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         },
         "notes": {
           "name": "notes",
@@ -318,29 +179,15 @@
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "concepts_proto_language_id_languages_id_fk": {
-          "name": "concepts_proto_language_id_languages_id_fk",
-          "tableFrom": "concepts",
-          "tableTo": "languages",
-          "columnsFrom": [
-            "proto_language_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.etyma": {
-      "name": "etyma",
+    "public.form_meaning_pairings": {
+      "name": "form_meaning_pairings",
       "schema": "",
       "columns": {
         "id": {
@@ -349,72 +196,40 @@
           "primaryKey": true,
           "notNull": true
         },
-        "concept_id": {
-          "name": "concept_id",
+        "forms_id": {
+          "name": "forms_id",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "lemma": {
-          "name": "lemma",
-          "type": "text",
+        "meanings_id": {
+          "name": "meanings_id",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "lemma_normalized": {
-          "name": "lemma_normalized",
-          "type": "text",
+        "lexical_items_id": {
+          "name": "lexical_items_id",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
-        "type": {
-          "name": "type",
-          "type": "etymon_type",
+        "form_status": {
+          "name": "form_status",
+          "type": "formStatus",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
-        },
-        "source_id": {
-          "name": "source_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "uncertain": {
-          "name": "uncertain",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "loan": {
-          "name": "loan",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "loan_source": {
-          "name": "loan_source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "notes": {
-          "name": "notes",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {},
       "foreignKeys": {
-        "etyma_concept_id_concepts_id_fk": {
-          "name": "etyma_concept_id_concepts_id_fk",
-          "tableFrom": "etyma",
-          "tableTo": "concepts",
+        "form_meaning_pairings_forms_id_forms_id_fk": {
+          "name": "form_meaning_pairings_forms_id_forms_id_fk",
+          "tableFrom": "form_meaning_pairings",
+          "tableTo": "forms",
           "columnsFrom": [
-            "concept_id"
+            "forms_id"
           ],
           "columnsTo": [
             "id"
@@ -422,12 +237,25 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "etyma_source_id_sources_id_fk": {
-          "name": "etyma_source_id_sources_id_fk",
-          "tableFrom": "etyma",
-          "tableTo": "sources",
+        "form_meaning_pairings_meanings_id_meanings_id_fk": {
+          "name": "form_meaning_pairings_meanings_id_meanings_id_fk",
+          "tableFrom": "form_meaning_pairings",
+          "tableTo": "meanings",
           "columnsFrom": [
-            "source_id"
+            "meanings_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "form_meaning_pairings_lexical_items_id_lexical_items_id_fk": {
+          "name": "form_meaning_pairings_lexical_items_id_lexical_items_id_fk",
+          "tableFrom": "form_meaning_pairings",
+          "tableTo": "lexical_items",
+          "columnsFrom": [
+            "lexical_items_id"
           ],
           "columnsTo": [
             "id"
@@ -442,8 +270,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.etyma_segments": {
-      "name": "etyma_segments",
+    "public.forms": {
+      "name": "forms",
       "schema": "",
       "columns": {
         "id": {
@@ -452,71 +280,17 @@
           "primaryKey": true,
           "notNull": true
         },
-        "etymon_id": {
-          "name": "etymon_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "index": {
-          "name": "index",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "segment_form": {
-          "name": "segment_form",
+        "form": {
+          "name": "form",
           "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "concept_id": {
-          "name": "concept_id",
-          "type": "integer",
           "primaryKey": false,
           "notNull": true
         }
       },
       "indexes": {},
-      "foreignKeys": {
-        "etyma_segments_etymon_id_etyma_id_fk": {
-          "name": "etyma_segments_etymon_id_etyma_id_fk",
-          "tableFrom": "etyma_segments",
-          "tableTo": "etyma",
-          "columnsFrom": [
-            "etymon_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "etyma_segments_concept_id_concepts_id_fk": {
-          "name": "etyma_segments_concept_id_concepts_id_fk",
-          "tableFrom": "etyma_segments",
-          "tableTo": "concepts",
-          "columnsFrom": [
-            "concept_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "etyma_segments_etymon_id_index_unique": {
-          "name": "etyma_segments_etymon_id_index_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "etymon_id",
-            "index"
-          ]
-        }
-      },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -561,6 +335,18 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
+        },
+        "clade": {
+          "name": "clade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "subclade": {
+          "name": "subclade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "parent_id": {
           "name": "parent_id",
@@ -616,6 +402,198 @@
           ]
         }
       },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.lexical_items": {
+      "name": "lexical_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "languages_id": {
+          "name": "languages_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lemma": {
+          "name": "lemma",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "partOfSpeech": {
+          "name": "partOfSpeech",
+          "type": "part_of_speech",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lexical_items_languages_id_languages_id_fk": {
+          "name": "lexical_items_languages_id_languages_id_fk",
+          "tableFrom": "lexical_items",
+          "tableTo": "languages",
+          "columnsFrom": [
+            "languages_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "lexical_items_source_id_sources_id_fk": {
+          "name": "lexical_items_source_id_sources_id_fk",
+          "tableFrom": "lexical_items",
+          "tableTo": "sources",
+          "columnsFrom": [
+            "source_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.lexical_items_segments": {
+      "name": "lexical_items_segments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "compound_lexical_items_id": {
+          "name": "compound_lexical_items_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "component_lexical_items_id": {
+          "name": "component_lexical_items_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "index": {
+          "name": "index",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "segment_form": {
+          "name": "segment_form",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lexical_items_segments_compound_lexical_items_id_lexical_items_id_fk": {
+          "name": "lexical_items_segments_compound_lexical_items_id_lexical_items_id_fk",
+          "tableFrom": "lexical_items_segments",
+          "tableTo": "lexical_items",
+          "columnsFrom": [
+            "compound_lexical_items_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "lexical_items_segments_component_lexical_items_id_lexical_items_id_fk": {
+          "name": "lexical_items_segments_component_lexical_items_id_lexical_items_id_fk",
+          "tableFrom": "lexical_items_segments",
+          "tableTo": "lexical_items",
+          "columnsFrom": [
+            "component_lexical_items_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.meanings": {
+      "name": "meanings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "gloss": {
+          "name": "gloss",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "concepts_id": {
+          "name": "concepts_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "meanings_concepts_id_concepts_id_fk": {
+          "name": "meanings_concepts_id_concepts_id_fk",
+          "tableFrom": "meanings",
+          "tableTo": "concepts",
+          "columnsFrom": [
+            "concepts_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -679,12 +657,13 @@
     }
   },
   "enums": {
-    "public.etymon_type": {
-      "name": "etymon_type",
+    "public.formStatus": {
+      "name": "formStatus",
       "schema": "public",
       "values": [
-        "allofam",
-        "primary"
+        "accepted",
+        "speculative",
+        "tentative"
       ]
     },
     "public.language_level": {
@@ -697,21 +676,22 @@
         "dialect"
       ]
     },
-    "public.morph_type": {
-      "name": "morph_type",
-      "schema": "public",
-      "values": [
-        "compound",
-        "simplex"
-      ]
-    },
-    "public.relation_type": {
-      "name": "relation_type",
+    "public.membershipStatus": {
+      "name": "membershipStatus",
       "schema": "public",
       "values": [
         "accepted",
         "speculative",
         "tentative"
+      ]
+    },
+    "public.part_of_speech": {
+      "name": "part_of_speech",
+      "schema": "public",
+      "values": [
+        "adjective",
+        "noun",
+        "verb"
       ]
     }
   },

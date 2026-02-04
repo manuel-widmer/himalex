@@ -7,20 +7,26 @@ import { fileURLToPath } from 'node:url'
 import { sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import pg from 'pg'
+
+import { config } from 'dotenv'
+
 import {
-  attestations,
-  attestationSegments,
-  conceptLinks,
-  concepts,
-  etyma,
-  etymaSegments,
-  languages,
   sources,
+  languages,
+  concepts,
+  meanings,
+  forms,
+  lexicalItems,
+  formMeaningPairings,
+  lexicalItemsSegments,
   cognateSets,
   cognateSetMembers,
 } from 'src/db/schema'
 
 const { Pool } = pg
+
+config({ path: ['.env.local', '.env'] })
+console.log('Seeding DATABASE_URL:', process.env.DATABASE_URL)
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -32,11 +38,11 @@ type SeedData = {
   sources: any[]
   languages: any[]
   concepts: any[]
-  etyma: any[]
-  attestations: any[]
-  attestationSegments: any[]
-  etymaSegments: any[]
-  conceptLinks: any[]
+  meanings: any[]
+  forms: any[]
+  lexicalItems: any[]
+  formMeaningPairings: any[]
+  lexicalItemsSegments: any[]
   cognateSets: any[]
   cognateSetMembers: any[]
 }
@@ -64,67 +70,51 @@ async function main() {
   const raw = fs.readFileSync(SEED_FILE, 'utf8')
   const data = JSON.parse(raw) as SeedData
 
+  // DELETE in FK-safe order (children -> parents)
   await db.delete(cognateSetMembers)
+  await db.delete(lexicalItemsSegments)
+  await db.delete(formMeaningPairings)
   await db.delete(cognateSets)
-  await db.delete(conceptLinks)
-  await db.delete(attestationSegments)
-  await db.delete(etymaSegments)
-  await db.delete(attestations)
-  await db.delete(etyma)
+  await db.delete(lexicalItems)
+  await db.delete(meanings)
+  await db.delete(forms)
   await db.delete(concepts)
   await db.delete(languages)
   await db.delete(sources)
 
-  if (data.sources.length) {
-    await db.insert(sources).values(data.sources)
-  }
+  // INSERT in dependency order (parents -> children)
+  if (data.sources?.length) await db.insert(sources).values(data.sources)
+  if (data.languages?.length) await db.insert(languages).values(data.languages)
+  if (data.concepts?.length) await db.insert(concepts).values(data.concepts)
+  if (data.meanings?.length) await db.insert(meanings).values(data.meanings)
+  if (data.forms?.length) await db.insert(forms).values(data.forms)
 
-  if (data.languages.length) {
-    await db.insert(languages).values(data.languages)
-  }
+  if (data.lexicalItems?.length)
+    await db.insert(lexicalItems).values(data.lexicalItems)
 
-  if (data.concepts.length) {
-    await db.insert(concepts).values(data.concepts)
-  }
+  if (data.formMeaningPairings?.length)
+    await db.insert(formMeaningPairings).values(data.formMeaningPairings)
 
-  if (data.etyma.length) {
-    await db.insert(etyma).values(data.etyma)
-  }
+  if (data.lexicalItemsSegments?.length)
+    await db.insert(lexicalItemsSegments).values(data.lexicalItemsSegments)
 
-  if (data.cognateSets.length) {
+  if (data.cognateSets?.length)
     await db.insert(cognateSets).values(data.cognateSets)
-  }
 
-  if (data.cognateSetMembers.length) {
+  if (data.cognateSetMembers?.length)
     await db.insert(cognateSetMembers).values(data.cognateSetMembers)
-  }
 
-  if (data.attestations.length) {
-    await db.insert(attestations).values(data.attestations)
-  }
-
-  if (data.attestationSegments.length) {
-    await db.insert(attestationSegments).values(data.attestationSegments)
-  }
-
-  if (data.etymaSegments.length) {
-    await db.insert(etymaSegments).values(data.etymaSegments)
-  }
-
-  if (data.conceptLinks.length) {
-    await db.insert(conceptLinks).values(data.conceptLinks)
-  }
-
+  // Reset sequences
   await resetSerial(db, 'sources')
   await resetSerial(db, 'languages')
   await resetSerial(db, 'concepts')
-  await resetSerial(db, 'etyma')
+  await resetSerial(db, 'meanings')
+  await resetSerial(db, 'forms')
+  await resetSerial(db, 'lexical_items')
+  await resetSerial(db, 'form_meaning_pairings')
+  await resetSerial(db, 'lexical_items_segments')
   await resetSerial(db, 'cognate_sets')
   await resetSerial(db, 'cognate_set_members')
-  await resetSerial(db, 'attestations')
-  await resetSerial(db, 'attestation_segments')
-  await resetSerial(db, 'etyma_segments')
-  await resetSerial(db, 'concept_links')
 
   await pool.end()
   console.log('✅ Database seeded successfully')
