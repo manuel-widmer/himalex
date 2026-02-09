@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoPwhEtymaRouteImport } from './routes/demo/pwh-etyma'
+import { Route as DemoPstEtymaRouteImport } from './routes/demo/pst-etyma'
 import { Route as DemoLanguagesRouteImport } from './routes/demo/languages'
 import { Route as DemoDrizzleRouteImport } from './routes/demo/drizzle'
 import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
@@ -40,6 +41,11 @@ const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
 const DemoPwhEtymaRoute = DemoPwhEtymaRouteImport.update({
   id: '/demo/pwh-etyma',
   path: '/demo/pwh-etyma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoPstEtymaRoute = DemoPstEtymaRouteImport.update({
+  id: '/demo/pst-etyma',
+  path: '/demo/pst-etyma',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoLanguagesRoute = DemoLanguagesRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/languages': typeof DemoLanguagesRoute
+  '/demo/pst-etyma': typeof DemoPstEtymaRoute
   '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/languages': typeof DemoLanguagesRoute
+  '/demo/pst-etyma': typeof DemoPstEtymaRoute
   '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/languages': typeof DemoLanguagesRoute
+  '/demo/pst-etyma': typeof DemoPstEtymaRoute
   '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo/drizzle'
     | '/demo/languages'
+    | '/demo/pst-etyma'
     | '/demo/pwh-etyma'
     | '/demo/tanstack-query'
     | '/demo/api/get-languages'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo/drizzle'
     | '/demo/languages'
+    | '/demo/pst-etyma'
     | '/demo/pwh-etyma'
     | '/demo/tanstack-query'
     | '/demo/api/get-languages'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo/drizzle'
     | '/demo/languages'
+    | '/demo/pst-etyma'
     | '/demo/pwh-etyma'
     | '/demo/tanstack-query'
     | '/demo/api/get-languages'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemoDrizzleRoute: typeof DemoDrizzleRoute
   DemoLanguagesRoute: typeof DemoLanguagesRoute
+  DemoPstEtymaRoute: typeof DemoPstEtymaRoute
   DemoPwhEtymaRoute: typeof DemoPwhEtymaRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoApiGetLanguagesRoute: typeof DemoApiGetLanguagesRoute
@@ -274,6 +287,13 @@ declare module '@tanstack/react-router' {
       path: '/demo/pwh-etyma'
       fullPath: '/demo/pwh-etyma'
       preLoaderRoute: typeof DemoPwhEtymaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/pst-etyma': {
+      id: '/demo/pst-etyma'
+      path: '/demo/pst-etyma'
+      fullPath: '/demo/pst-etyma'
+      preLoaderRoute: typeof DemoPstEtymaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/languages': {
@@ -381,6 +401,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemoDrizzleRoute: DemoDrizzleRoute,
   DemoLanguagesRoute: DemoLanguagesRoute,
+  DemoPstEtymaRoute: DemoPstEtymaRoute,
   DemoPwhEtymaRoute: DemoPwhEtymaRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoApiGetLanguagesRoute: DemoApiGetLanguagesRoute,

@@ -1,4 +1,3 @@
-import * as React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
@@ -20,7 +19,7 @@ type Member = {
   id: number
   lexicalItemId: number
   lemma: string
-  meaningGlosses: string[] // ✅ added
+  meaningGlosses: string[]
 
   membershipStatus: 'accepted' | 'speculative' | 'tentative'
   memberNotes: string | null
