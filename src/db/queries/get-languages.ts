@@ -11,7 +11,10 @@ export async function getLanguages() {
       isocode: languages.iso_639_3,
       glottocode: languages.glottocode,
       level: languages.level,
+      parentId: languages.parentId,
     })
     .from(languages)
     .orderBy(asc(languages.id))
 }
+
+export type LanguageInfo = Awaited<ReturnType<typeof getLanguages>>[number]

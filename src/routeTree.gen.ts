@@ -10,260 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
-import { Route as DemoPwhEtymaRouteImport } from './routes/demo/pwh-etyma'
-import { Route as DemoPstEtymaRouteImport } from './routes/demo/pst-etyma'
-import { Route as DemoLanguagesRouteImport } from './routes/demo/languages'
-import { Route as DemoDrizzleRouteImport } from './routes/demo/drizzle'
-import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
-import { Route as DemoStartApiRequestRouteImport } from './routes/demo/start.api-request'
-import { Route as DemoCognateSetMembersCognateSetIdRouteImport } from './routes/demo/cognate-set-members.$cognateSetId'
-import { Route as DemoApiTqTodosRouteImport } from './routes/demo/api.tq-todos'
-import { Route as DemoApiPwhEtymaRouteImport } from './routes/demo/api.pwh-etyma'
-import { Route as DemoApiNamesRouteImport } from './routes/demo/api.names'
-import { Route as DemoApiGetLanguagesRouteImport } from './routes/demo/api.get-languages'
-import { Route as DemoStartSsrIndexRouteImport } from './routes/demo/start.ssr.index'
-import { Route as DemoStartSsrSpaModeRouteImport } from './routes/demo/start.ssr.spa-mode'
-import { Route as DemoStartSsrFullSsrRouteImport } from './routes/demo/start.ssr.full-ssr'
-import { Route as DemoStartSsrDataOnlyRouteImport } from './routes/demo/start.ssr.data-only'
-import { Route as DemoApiGetCognateSetMembersCognateSetIdRouteImport } from './routes/demo/api.get-cognate-set-members.$cognateSetId'
+import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
+import { Route as EtymaIndexRouteImport } from './routes/etyma/index'
+import { Route as ConceptsIndexRouteImport } from './routes/concepts/index'
+import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
+import { Route as EtymaLanguageIdRouteImport } from './routes/etyma/$languageId'
+import { Route as ConceptsConceptIdRouteImport } from './routes/concepts/$conceptId'
+import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
-  id: '/demo/tanstack-query',
-  path: '/demo/tanstack-query',
+const LanguagesIndexRoute = LanguagesIndexRouteImport.update({
+  id: '/languages/',
+  path: '/languages/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoPwhEtymaRoute = DemoPwhEtymaRouteImport.update({
-  id: '/demo/pwh-etyma',
-  path: '/demo/pwh-etyma',
+const EtymaIndexRoute = EtymaIndexRouteImport.update({
+  id: '/etyma/',
+  path: '/etyma/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoPstEtymaRoute = DemoPstEtymaRouteImport.update({
-  id: '/demo/pst-etyma',
-  path: '/demo/pst-etyma',
+const ConceptsIndexRoute = ConceptsIndexRouteImport.update({
+  id: '/concepts/',
+  path: '/concepts/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoLanguagesRoute = DemoLanguagesRouteImport.update({
-  id: '/demo/languages',
-  path: '/demo/languages',
+const CognateSetsIndexRoute = CognateSetsIndexRouteImport.update({
+  id: '/cognate-sets/',
+  path: '/cognate-sets/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoDrizzleRoute = DemoDrizzleRouteImport.update({
-  id: '/demo/drizzle',
-  path: '/demo/drizzle',
+const EtymaLanguageIdRoute = EtymaLanguageIdRouteImport.update({
+  id: '/etyma/$languageId',
+  path: '/etyma/$languageId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartServerFuncsRoute = DemoStartServerFuncsRouteImport.update({
-  id: '/demo/start/server-funcs',
-  path: '/demo/start/server-funcs',
+const ConceptsConceptIdRoute = ConceptsConceptIdRouteImport.update({
+  id: '/concepts/$conceptId',
+  path: '/concepts/$conceptId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoStartApiRequestRoute = DemoStartApiRequestRouteImport.update({
-  id: '/demo/start/api-request',
-  path: '/demo/start/api-request',
+const CognateSetsCognateSetIdRoute = CognateSetsCognateSetIdRouteImport.update({
+  id: '/cognate-sets/$cognateSetId',
+  path: '/cognate-sets/$cognateSetId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemoCognateSetMembersCognateSetIdRoute =
-  DemoCognateSetMembersCognateSetIdRouteImport.update({
-    id: '/demo/cognate-set-members/$cognateSetId',
-    path: '/demo/cognate-set-members/$cognateSetId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const DemoApiTqTodosRoute = DemoApiTqTodosRouteImport.update({
-  id: '/demo/api/tq-todos',
-  path: '/demo/api/tq-todos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiPwhEtymaRoute = DemoApiPwhEtymaRouteImport.update({
-  id: '/demo/api/pwh-etyma',
-  path: '/demo/api/pwh-etyma',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiNamesRoute = DemoApiNamesRouteImport.update({
-  id: '/demo/api/names',
-  path: '/demo/api/names',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiGetLanguagesRoute = DemoApiGetLanguagesRouteImport.update({
-  id: '/demo/api/get-languages',
-  path: '/demo/api/get-languages',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrIndexRoute = DemoStartSsrIndexRouteImport.update({
-  id: '/demo/start/ssr/',
-  path: '/demo/start/ssr/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrSpaModeRoute = DemoStartSsrSpaModeRouteImport.update({
-  id: '/demo/start/ssr/spa-mode',
-  path: '/demo/start/ssr/spa-mode',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrFullSsrRoute = DemoStartSsrFullSsrRouteImport.update({
-  id: '/demo/start/ssr/full-ssr',
-  path: '/demo/start/ssr/full-ssr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoStartSsrDataOnlyRoute = DemoStartSsrDataOnlyRouteImport.update({
-  id: '/demo/start/ssr/data-only',
-  path: '/demo/start/ssr/data-only',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoApiGetCognateSetMembersCognateSetIdRoute =
-  DemoApiGetCognateSetMembersCognateSetIdRouteImport.update({
-    id: '/demo/api/get-cognate-set-members/$cognateSetId',
-    path: '/demo/api/get-cognate-set-members/$cognateSetId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/demo/drizzle': typeof DemoDrizzleRoute
-  '/demo/languages': typeof DemoLanguagesRoute
-  '/demo/pst-etyma': typeof DemoPstEtymaRoute
-  '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/pwh-etyma': typeof DemoApiPwhEtymaRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/cognate-set-members/$cognateSetId': typeof DemoCognateSetMembersCognateSetIdRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/api/get-cognate-set-members/$cognateSetId': typeof DemoApiGetCognateSetMembersCognateSetIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
+  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
+  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/cognate-sets': typeof CognateSetsIndexRoute
+  '/concepts': typeof ConceptsIndexRoute
+  '/etyma': typeof EtymaIndexRoute
+  '/languages': typeof LanguagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/demo/drizzle': typeof DemoDrizzleRoute
-  '/demo/languages': typeof DemoLanguagesRoute
-  '/demo/pst-etyma': typeof DemoPstEtymaRoute
-  '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/pwh-etyma': typeof DemoApiPwhEtymaRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/cognate-set-members/$cognateSetId': typeof DemoCognateSetMembersCognateSetIdRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/api/get-cognate-set-members/$cognateSetId': typeof DemoApiGetCognateSetMembersCognateSetIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
+  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
+  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/cognate-sets': typeof CognateSetsIndexRoute
+  '/concepts': typeof ConceptsIndexRoute
+  '/etyma': typeof EtymaIndexRoute
+  '/languages': typeof LanguagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/demo/drizzle': typeof DemoDrizzleRoute
-  '/demo/languages': typeof DemoLanguagesRoute
-  '/demo/pst-etyma': typeof DemoPstEtymaRoute
-  '/demo/pwh-etyma': typeof DemoPwhEtymaRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/demo/api/get-languages': typeof DemoApiGetLanguagesRoute
-  '/demo/api/names': typeof DemoApiNamesRoute
-  '/demo/api/pwh-etyma': typeof DemoApiPwhEtymaRoute
-  '/demo/api/tq-todos': typeof DemoApiTqTodosRoute
-  '/demo/cognate-set-members/$cognateSetId': typeof DemoCognateSetMembersCognateSetIdRoute
-  '/demo/start/api-request': typeof DemoStartApiRequestRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
-  '/demo/api/get-cognate-set-members/$cognateSetId': typeof DemoApiGetCognateSetMembersCognateSetIdRoute
-  '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
-  '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
-  '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
-  '/demo/start/ssr/': typeof DemoStartSsrIndexRoute
+  '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
+  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
+  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/cognate-sets/': typeof CognateSetsIndexRoute
+  '/concepts/': typeof ConceptsIndexRoute
+  '/etyma/': typeof EtymaIndexRoute
+  '/languages/': typeof LanguagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/demo/drizzle'
-    | '/demo/languages'
-    | '/demo/pst-etyma'
-    | '/demo/pwh-etyma'
-    | '/demo/tanstack-query'
-    | '/demo/api/get-languages'
-    | '/demo/api/names'
-    | '/demo/api/pwh-etyma'
-    | '/demo/api/tq-todos'
-    | '/demo/cognate-set-members/$cognateSetId'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/api/get-cognate-set-members/$cognateSetId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
+    | '/cognate-sets/$cognateSetId'
+    | '/concepts/$conceptId'
+    | '/etyma/$languageId'
+    | '/cognate-sets'
+    | '/concepts'
+    | '/etyma'
+    | '/languages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/demo/drizzle'
-    | '/demo/languages'
-    | '/demo/pst-etyma'
-    | '/demo/pwh-etyma'
-    | '/demo/tanstack-query'
-    | '/demo/api/get-languages'
-    | '/demo/api/names'
-    | '/demo/api/pwh-etyma'
-    | '/demo/api/tq-todos'
-    | '/demo/cognate-set-members/$cognateSetId'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/api/get-cognate-set-members/$cognateSetId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr'
+    | '/cognate-sets/$cognateSetId'
+    | '/concepts/$conceptId'
+    | '/etyma/$languageId'
+    | '/cognate-sets'
+    | '/concepts'
+    | '/etyma'
+    | '/languages'
   id:
     | '__root__'
     | '/'
-    | '/demo/drizzle'
-    | '/demo/languages'
-    | '/demo/pst-etyma'
-    | '/demo/pwh-etyma'
-    | '/demo/tanstack-query'
-    | '/demo/api/get-languages'
-    | '/demo/api/names'
-    | '/demo/api/pwh-etyma'
-    | '/demo/api/tq-todos'
-    | '/demo/cognate-set-members/$cognateSetId'
-    | '/demo/start/api-request'
-    | '/demo/start/server-funcs'
-    | '/demo/api/get-cognate-set-members/$cognateSetId'
-    | '/demo/start/ssr/data-only'
-    | '/demo/start/ssr/full-ssr'
-    | '/demo/start/ssr/spa-mode'
-    | '/demo/start/ssr/'
+    | '/cognate-sets/$cognateSetId'
+    | '/concepts/$conceptId'
+    | '/etyma/$languageId'
+    | '/cognate-sets/'
+    | '/concepts/'
+    | '/etyma/'
+    | '/languages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DemoDrizzleRoute: typeof DemoDrizzleRoute
-  DemoLanguagesRoute: typeof DemoLanguagesRoute
-  DemoPstEtymaRoute: typeof DemoPstEtymaRoute
-  DemoPwhEtymaRoute: typeof DemoPwhEtymaRoute
-  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
-  DemoApiGetLanguagesRoute: typeof DemoApiGetLanguagesRoute
-  DemoApiNamesRoute: typeof DemoApiNamesRoute
-  DemoApiPwhEtymaRoute: typeof DemoApiPwhEtymaRoute
-  DemoApiTqTodosRoute: typeof DemoApiTqTodosRoute
-  DemoCognateSetMembersCognateSetIdRoute: typeof DemoCognateSetMembersCognateSetIdRoute
-  DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
-  DemoStartServerFuncsRoute: typeof DemoStartServerFuncsRoute
-  DemoApiGetCognateSetMembersCognateSetIdRoute: typeof DemoApiGetCognateSetMembersCognateSetIdRoute
-  DemoStartSsrDataOnlyRoute: typeof DemoStartSsrDataOnlyRoute
-  DemoStartSsrFullSsrRoute: typeof DemoStartSsrFullSsrRoute
-  DemoStartSsrSpaModeRoute: typeof DemoStartSsrSpaModeRoute
-  DemoStartSsrIndexRoute: typeof DemoStartSsrIndexRoute
+  CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
+  ConceptsConceptIdRoute: typeof ConceptsConceptIdRoute
+  EtymaLanguageIdRoute: typeof EtymaLanguageIdRoute
+  CognateSetsIndexRoute: typeof CognateSetsIndexRoute
+  ConceptsIndexRoute: typeof ConceptsIndexRoute
+  EtymaIndexRoute: typeof EtymaIndexRoute
+  LanguagesIndexRoute: typeof LanguagesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -275,123 +143,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/tanstack-query': {
-      id: '/demo/tanstack-query'
-      path: '/demo/tanstack-query'
-      fullPath: '/demo/tanstack-query'
-      preLoaderRoute: typeof DemoTanstackQueryRouteImport
+    '/languages/': {
+      id: '/languages/'
+      path: '/languages'
+      fullPath: '/languages'
+      preLoaderRoute: typeof LanguagesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/pwh-etyma': {
-      id: '/demo/pwh-etyma'
-      path: '/demo/pwh-etyma'
-      fullPath: '/demo/pwh-etyma'
-      preLoaderRoute: typeof DemoPwhEtymaRouteImport
+    '/etyma/': {
+      id: '/etyma/'
+      path: '/etyma'
+      fullPath: '/etyma'
+      preLoaderRoute: typeof EtymaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/pst-etyma': {
-      id: '/demo/pst-etyma'
-      path: '/demo/pst-etyma'
-      fullPath: '/demo/pst-etyma'
-      preLoaderRoute: typeof DemoPstEtymaRouteImport
+    '/concepts/': {
+      id: '/concepts/'
+      path: '/concepts'
+      fullPath: '/concepts'
+      preLoaderRoute: typeof ConceptsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/languages': {
-      id: '/demo/languages'
-      path: '/demo/languages'
-      fullPath: '/demo/languages'
-      preLoaderRoute: typeof DemoLanguagesRouteImport
+    '/cognate-sets/': {
+      id: '/cognate-sets/'
+      path: '/cognate-sets'
+      fullPath: '/cognate-sets'
+      preLoaderRoute: typeof CognateSetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/drizzle': {
-      id: '/demo/drizzle'
-      path: '/demo/drizzle'
-      fullPath: '/demo/drizzle'
-      preLoaderRoute: typeof DemoDrizzleRouteImport
+    '/etyma/$languageId': {
+      id: '/etyma/$languageId'
+      path: '/etyma/$languageId'
+      fullPath: '/etyma/$languageId'
+      preLoaderRoute: typeof EtymaLanguageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/server-funcs': {
-      id: '/demo/start/server-funcs'
-      path: '/demo/start/server-funcs'
-      fullPath: '/demo/start/server-funcs'
-      preLoaderRoute: typeof DemoStartServerFuncsRouteImport
+    '/concepts/$conceptId': {
+      id: '/concepts/$conceptId'
+      path: '/concepts/$conceptId'
+      fullPath: '/concepts/$conceptId'
+      preLoaderRoute: typeof ConceptsConceptIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/api-request': {
-      id: '/demo/start/api-request'
-      path: '/demo/start/api-request'
-      fullPath: '/demo/start/api-request'
-      preLoaderRoute: typeof DemoStartApiRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/cognate-set-members/$cognateSetId': {
-      id: '/demo/cognate-set-members/$cognateSetId'
-      path: '/demo/cognate-set-members/$cognateSetId'
-      fullPath: '/demo/cognate-set-members/$cognateSetId'
-      preLoaderRoute: typeof DemoCognateSetMembersCognateSetIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/tq-todos': {
-      id: '/demo/api/tq-todos'
-      path: '/demo/api/tq-todos'
-      fullPath: '/demo/api/tq-todos'
-      preLoaderRoute: typeof DemoApiTqTodosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/pwh-etyma': {
-      id: '/demo/api/pwh-etyma'
-      path: '/demo/api/pwh-etyma'
-      fullPath: '/demo/api/pwh-etyma'
-      preLoaderRoute: typeof DemoApiPwhEtymaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/names': {
-      id: '/demo/api/names'
-      path: '/demo/api/names'
-      fullPath: '/demo/api/names'
-      preLoaderRoute: typeof DemoApiNamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/get-languages': {
-      id: '/demo/api/get-languages'
-      path: '/demo/api/get-languages'
-      fullPath: '/demo/api/get-languages'
-      preLoaderRoute: typeof DemoApiGetLanguagesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/': {
-      id: '/demo/start/ssr/'
-      path: '/demo/start/ssr'
-      fullPath: '/demo/start/ssr'
-      preLoaderRoute: typeof DemoStartSsrIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/spa-mode': {
-      id: '/demo/start/ssr/spa-mode'
-      path: '/demo/start/ssr/spa-mode'
-      fullPath: '/demo/start/ssr/spa-mode'
-      preLoaderRoute: typeof DemoStartSsrSpaModeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/full-ssr': {
-      id: '/demo/start/ssr/full-ssr'
-      path: '/demo/start/ssr/full-ssr'
-      fullPath: '/demo/start/ssr/full-ssr'
-      preLoaderRoute: typeof DemoStartSsrFullSsrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/start/ssr/data-only': {
-      id: '/demo/start/ssr/data-only'
-      path: '/demo/start/ssr/data-only'
-      fullPath: '/demo/start/ssr/data-only'
-      preLoaderRoute: typeof DemoStartSsrDataOnlyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/api/get-cognate-set-members/$cognateSetId': {
-      id: '/demo/api/get-cognate-set-members/$cognateSetId'
-      path: '/demo/api/get-cognate-set-members/$cognateSetId'
-      fullPath: '/demo/api/get-cognate-set-members/$cognateSetId'
-      preLoaderRoute: typeof DemoApiGetCognateSetMembersCognateSetIdRouteImport
+    '/cognate-sets/$cognateSetId': {
+      id: '/cognate-sets/$cognateSetId'
+      path: '/cognate-sets/$cognateSetId'
+      fullPath: '/cognate-sets/$cognateSetId'
+      preLoaderRoute: typeof CognateSetsCognateSetIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -399,25 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DemoDrizzleRoute: DemoDrizzleRoute,
-  DemoLanguagesRoute: DemoLanguagesRoute,
-  DemoPstEtymaRoute: DemoPstEtymaRoute,
-  DemoPwhEtymaRoute: DemoPwhEtymaRoute,
-  DemoTanstackQueryRoute: DemoTanstackQueryRoute,
-  DemoApiGetLanguagesRoute: DemoApiGetLanguagesRoute,
-  DemoApiNamesRoute: DemoApiNamesRoute,
-  DemoApiPwhEtymaRoute: DemoApiPwhEtymaRoute,
-  DemoApiTqTodosRoute: DemoApiTqTodosRoute,
-  DemoCognateSetMembersCognateSetIdRoute:
-    DemoCognateSetMembersCognateSetIdRoute,
-  DemoStartApiRequestRoute: DemoStartApiRequestRoute,
-  DemoStartServerFuncsRoute: DemoStartServerFuncsRoute,
-  DemoApiGetCognateSetMembersCognateSetIdRoute:
-    DemoApiGetCognateSetMembersCognateSetIdRoute,
-  DemoStartSsrDataOnlyRoute: DemoStartSsrDataOnlyRoute,
-  DemoStartSsrFullSsrRoute: DemoStartSsrFullSsrRoute,
-  DemoStartSsrSpaModeRoute: DemoStartSsrSpaModeRoute,
-  DemoStartSsrIndexRoute: DemoStartSsrIndexRoute,
+  CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
+  ConceptsConceptIdRoute: ConceptsConceptIdRoute,
+  EtymaLanguageIdRoute: EtymaLanguageIdRoute,
+  CognateSetsIndexRoute: CognateSetsIndexRoute,
+  ConceptsIndexRoute: ConceptsIndexRoute,
+  EtymaIndexRoute: EtymaIndexRoute,
+  LanguagesIndexRoute: LanguagesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

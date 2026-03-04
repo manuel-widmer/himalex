@@ -70,7 +70,6 @@ async function main() {
   const raw = fs.readFileSync(SEED_FILE, 'utf8')
   const data = JSON.parse(raw) as SeedData
 
-  // DELETE in FK-safe order (children -> parents)
   await db.delete(cognateSetMembers)
   await db.delete(lexicalItemsSegments)
   await db.delete(formMeaningPairings)
@@ -82,7 +81,6 @@ async function main() {
   await db.delete(languages)
   await db.delete(sources)
 
-  // INSERT in dependency order (parents -> children)
   if (data.sources?.length) await db.insert(sources).values(data.sources)
   if (data.languages?.length) await db.insert(languages).values(data.languages)
   if (data.concepts?.length) await db.insert(concepts).values(data.concepts)

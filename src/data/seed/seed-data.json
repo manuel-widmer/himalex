@@ -9,10 +9,10 @@
   "languages": [
     {
       "id": 1,
-      "name": "Sino-Tibetan",
+      "name": "Proto-Sino-Tibetan",
       "glottocode": "sino1245",
       "iso_639_3": null,
-      "abbreviation": "ST",
+      "abbreviation": "PST",
       "level": "family",
       "clade": null,
       "subclade": null,

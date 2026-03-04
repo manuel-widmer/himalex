@@ -1,18 +1,23 @@
 import { desc, eq } from 'drizzle-orm'
 import { db } from '@/db/index'
 import {
+  cognateSetMembers,
   languages,
   lexicalItems,
   formMeaningPairings,
+  forms,
   meanings,
 } from '@/db/schema'
 
-export async function getPstEtyma() {
+export async function getLexicalItemsByLanguageId(languageId: number) {
   return db
     .select({
       id: lexicalItems.id,
-      lemma: lexicalItems.lemma,
+      form: forms.form,
       gloss: meanings.meaning,
+      cognateSetId: cognateSetMembers.cognateSetsId,
+      languageAbbreviation: languages.abbreviation,
+      languageName: languages.name,
     })
     .from(lexicalItems)
     .innerJoin(languages, eq(lexicalItems.languagesId, languages.id))
@@ -20,7 +25,12 @@ export async function getPstEtyma() {
       formMeaningPairings,
       eq(formMeaningPairings.lexicalItemsId, lexicalItems.id),
     )
+    .innerJoin(forms, eq(formMeaningPairings.formsId, forms.id))
     .innerJoin(meanings, eq(formMeaningPairings.meaningsId, meanings.id))
-    .where(eq(languages.abbreviation, 'PST'))
+    .innerJoin(
+      cognateSetMembers,
+      eq(cognateSetMembers.lexicalItemsId, lexicalItems.id),
+    )
+    .where(eq(languages.id, languageId))
     .orderBy(desc(lexicalItems.lemma))
 }

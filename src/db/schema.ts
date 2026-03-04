@@ -106,7 +106,7 @@ export const formMeaningPairings = pgTable('form_meaning_pairings', {
   formStatus: formStatus('form_status').notNull(),
 })
 
-// assembles form-meaning pairings into lexical items
+// assembles form-meaning pairings into lexical items (because one lexical item can consist of several form-meaning pairings, e.g. PST *mik 'EYE' and PST *myak 'EYE)
 export const lexicalItems = pgTable('lexical_items', {
   id: serial('id').primaryKey(),
   languagesId: integer('languages_id')
