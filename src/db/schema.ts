@@ -9,12 +9,6 @@ import {
   unique,
 } from 'drizzle-orm/pg-core'
 
-export const todos = pgTable('todos', {
-  id: serial().primaryKey(),
-  title: text().notNull(),
-  createdAt: timestamp('created_at').defaultNow(),
-})
-
 export const languageLevel = pgEnum('language_level', [
   'family',
   'meso',
