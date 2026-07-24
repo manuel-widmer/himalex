@@ -6,49 +6,107 @@ import { fileURLToPath } from 'node:url'
 
 import { sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/node-postgres'
+import { config } from 'dotenv'
 import pg from 'pg'
 
-import { config } from 'dotenv'
-
 import {
-  sources,
-  languages,
-  concepts,
-  meanings,
-  forms,
-  lexicalItems,
-  formMeaningPairings,
-  lexicalItemsSegments,
-  cognateSets,
   cognateSetMembers,
+  cognateSets,
+  concepts,
+  formMeaningPairings,
+  forms,
+  languages,
+  lexicalItems,
+  lexicalItemsSegments,
+  meanings,
+  sources,
 } from 'src/db/schema'
 
 const { Pool } = pg
 
 config({ path: ['.env.local', '.env'] })
-console.log('Seeding DATABASE_URL:', process.env.DATABASE_URL)
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-const SEED_FILE =
-  process.env.SEED_JSON_PATH ?? path.join(__dirname, 'seed-data.json')
+const seedFile =
+  process.env.SEED_JSON_PATH ?? path.join(__dirname, 'seed-data-extended.json')
 
 type SeedData = {
-  sources: any[]
-  languages: any[]
-  concepts: any[]
-  meanings: any[]
-  forms: any[]
-  lexicalItems: any[]
-  formMeaningPairings: any[]
-  lexicalItemsSegments: any[]
-  cognateSets: any[]
-  cognateSetMembers: any[]
+  sources: Array<typeof sources.$inferInsert>
+  languages: Array<typeof languages.$inferInsert>
+  concepts: Array<typeof concepts.$inferInsert>
+  meanings: Array<typeof meanings.$inferInsert>
+  forms: Array<typeof forms.$inferInsert>
+  lexicalItems: Array<typeof lexicalItems.$inferInsert>
+  formMeaningPairings: Array<typeof formMeaningPairings.$inferInsert>
+  lexicalItemsSegments: Array<typeof lexicalItemsSegments.$inferInsert>
+  cognateSets: Array<typeof cognateSets.$inferInsert>
+  cognateSetMembers: Array<typeof cognateSetMembers.$inferInsert>
+}
+
+const requiredCollections = [
+  'sources',
+  'languages',
+  'concepts',
+  'meanings',
+  'forms',
+  'lexicalItems',
+  'formMeaningPairings',
+  'lexicalItemsSegments',
+  'cognateSets',
+  'cognateSetMembers',
+] as const satisfies ReadonlyArray<keyof SeedData>
+
+function readSeedData(filePath: string): SeedData {
+  const parsed: unknown = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new Error('Seed file must contain a JSON object')
+  }
+
+  const record = parsed as Record<string, unknown>
+
+  for (const collection of requiredCollections) {
+    if (!Array.isArray(record[collection])) {
+      throw new Error(
+        `Seed collection "${collection}" is missing or is not an array`,
+      )
+    }
+  }
+
+  return record as SeedData
+}
+
+function assertNoDuplicateIds(data: SeedData) {
+  for (const collection of requiredCollections) {
+    const seen = new Set<number>()
+
+    for (const row of data[collection] as Array<{ id?: number }>) {
+      if (row.id === undefined) continue
+      if (seen.has(row.id)) {
+        throw new Error(`Duplicate id ${row.id} in "${collection}"`)
+      }
+      seen.add(row.id)
+    }
+  }
+}
+
+function assertUniqueCognateMemberships(data: SeedData) {
+  const seen = new Set<string>()
+
+  for (const member of data.cognateSetMembers) {
+    const key = `${member.lexicalItemsId}:${member.cognateSetsId}`
+    if (seen.has(key)) {
+      throw new Error(
+        `Duplicate cognate-set membership for lexical item ${member.lexicalItemsId} and cognate set ${member.cognateSetsId}`,
+      )
+    }
+    seen.add(key)
+  }
 }
 
 async function resetSerial(
-  db: ReturnType<typeof drizzle>,
+  db: Pick<ReturnType<typeof drizzle>, 'execute'>,
   tableName: string,
   idColumn = 'id',
 ) {
@@ -57,68 +115,81 @@ async function resetSerial(
       SELECT setval(
         pg_get_serial_sequence('${tableName}', '${idColumn}'),
         COALESCE((SELECT MAX(${idColumn}) FROM ${tableName}), 1),
-        true
+        EXISTS (SELECT 1 FROM ${tableName})
       );
     `),
   )
 }
 
 async function main() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is not defined')
+  }
+
+  const data = readSeedData(seedFile)
+  assertNoDuplicateIds(data)
+  assertUniqueCognateMemberships(data)
+
   const pool = new Pool({ connectionString: process.env.DATABASE_URL })
-  const db = drizzle(pool)
 
-  const raw = fs.readFileSync(SEED_FILE, 'utf8')
-  const data = JSON.parse(raw) as SeedData
+  try {
+    const db = drizzle(pool)
 
-  await db.delete(cognateSetMembers)
-  await db.delete(lexicalItemsSegments)
-  await db.delete(formMeaningPairings)
-  await db.delete(cognateSets)
-  await db.delete(lexicalItems)
-  await db.delete(meanings)
-  await db.delete(forms)
-  await db.delete(concepts)
-  await db.delete(languages)
-  await db.delete(sources)
+    await db.transaction(async (tx) => {
+      await tx.delete(cognateSetMembers)
+      await tx.delete(lexicalItemsSegments)
+      await tx.delete(formMeaningPairings)
+      await tx.delete(cognateSets)
+      await tx.delete(lexicalItems)
+      await tx.delete(meanings)
+      await tx.delete(forms)
+      await tx.delete(concepts)
+      await tx.delete(languages)
+      await tx.delete(sources)
 
-  if (data.sources?.length) await db.insert(sources).values(data.sources)
-  if (data.languages?.length) await db.insert(languages).values(data.languages)
-  if (data.concepts?.length) await db.insert(concepts).values(data.concepts)
-  if (data.meanings?.length) await db.insert(meanings).values(data.meanings)
-  if (data.forms?.length) await db.insert(forms).values(data.forms)
+      if (data.sources.length) await tx.insert(sources).values(data.sources)
+      if (data.languages.length)
+        await tx.insert(languages).values(data.languages)
+      if (data.concepts.length) await tx.insert(concepts).values(data.concepts)
+      if (data.meanings.length) await tx.insert(meanings).values(data.meanings)
+      if (data.forms.length) await tx.insert(forms).values(data.forms)
+      if (data.lexicalItems.length)
+        await tx.insert(lexicalItems).values(data.lexicalItems)
+      if (data.formMeaningPairings.length) {
+        await tx.insert(formMeaningPairings).values(data.formMeaningPairings)
+      }
+      if (data.lexicalItemsSegments.length) {
+        await tx.insert(lexicalItemsSegments).values(data.lexicalItemsSegments)
+      }
+      if (data.cognateSets.length)
+        await tx.insert(cognateSets).values(data.cognateSets)
+      if (data.cognateSetMembers.length) {
+        await tx.insert(cognateSetMembers).values(data.cognateSetMembers)
+      }
 
-  if (data.lexicalItems?.length)
-    await db.insert(lexicalItems).values(data.lexicalItems)
+      for (const tableName of [
+        'sources',
+        'languages',
+        'concepts',
+        'meanings',
+        'forms',
+        'lexical_items',
+        'form_meaning_pairings',
+        'lexical_items_segments',
+        'cognate_sets',
+        'cognate_set_members',
+      ]) {
+        await resetSerial(tx, tableName)
+      }
+    })
 
-  if (data.formMeaningPairings?.length)
-    await db.insert(formMeaningPairings).values(data.formMeaningPairings)
-
-  if (data.lexicalItemsSegments?.length)
-    await db.insert(lexicalItemsSegments).values(data.lexicalItemsSegments)
-
-  if (data.cognateSets?.length)
-    await db.insert(cognateSets).values(data.cognateSets)
-
-  if (data.cognateSetMembers?.length)
-    await db.insert(cognateSetMembers).values(data.cognateSetMembers)
-
-  // Reset sequences
-  await resetSerial(db, 'sources')
-  await resetSerial(db, 'languages')
-  await resetSerial(db, 'concepts')
-  await resetSerial(db, 'meanings')
-  await resetSerial(db, 'forms')
-  await resetSerial(db, 'lexical_items')
-  await resetSerial(db, 'form_meaning_pairings')
-  await resetSerial(db, 'lexical_items_segments')
-  await resetSerial(db, 'cognate_sets')
-  await resetSerial(db, 'cognate_set_members')
-
-  await pool.end()
-  console.log('✅ Database seeded successfully')
+    console.log(`✅ Database seeded successfully from ${seedFile}`)
+  } finally {
+    await pool.end()
+  }
 }
 
-main().catch((err) => {
-  console.error('❌ Seeding failed:', err)
+main().catch((error: unknown) => {
+  console.error('❌ Seeding failed:', error)
   process.exit(1)
 })

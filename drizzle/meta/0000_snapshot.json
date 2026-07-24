@@ -1,5 +1,5 @@
 {
-  "id": "8eb83f1b-b5e0-4a33-a325-64010f96834b",
+  "id": "15ed8fdf-4211-4f11-a861-d706cddc17e9",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -28,7 +28,7 @@
         },
         "membership_status": {
           "name": "membership_status",
-          "type": "membershipStatus",
+          "type": "membership_status",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
@@ -216,7 +216,7 @@
         },
         "form_status": {
           "name": "form_status",
-          "type": "formStatus",
+          "type": "form_status",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
@@ -428,10 +428,16 @@
           "primaryKey": false,
           "notNull": true
         },
-        "partOfSpeech": {
-          "name": "partOfSpeech",
+        "part_of_speech": {
+          "name": "part_of_speech",
           "type": "part_of_speech",
           "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "remarks": {
+          "name": "remarks",
+          "type": "text",
           "primaryKey": false,
           "notNull": false
         },
@@ -622,43 +628,11 @@
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
-    },
-    "public.todos": {
-      "name": "todos",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": false,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
     }
   },
   "enums": {
-    "public.formStatus": {
-      "name": "formStatus",
+    "public.form_status": {
+      "name": "form_status",
       "schema": "public",
       "values": [
         "accepted",
@@ -676,8 +650,8 @@
         "dialect"
       ]
     },
-    "public.membershipStatus": {
-      "name": "membershipStatus",
+    "public.membership_status": {
+      "name": "membership_status",
       "schema": "public",
       "values": [
         "accepted",

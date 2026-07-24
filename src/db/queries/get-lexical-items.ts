@@ -35,7 +35,7 @@ export async function getLexicalItems() {
 
       meanings: sql<string[]>`
         array_remove(
-          array_agg(distinct ${meanings.meaning} order by ${meanings.meaning}),
+          array_agg(distinct ${meanings.gloss} order by ${meanings.gloss}),
           null
         )
       `,

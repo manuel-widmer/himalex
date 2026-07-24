@@ -8,7 +8,7 @@ export async function getLanguages() {
       id: languages.id,
       name: languages.name,
       abbreviation: languages.abbreviation,
-      isocode: languages.iso_639_3,
+      isocode: languages.iso6393,
       glottocode: languages.glottocode,
       level: languages.level,
       parentId: languages.parentId,

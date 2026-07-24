@@ -1,12 +1,12 @@
-CREATE TYPE "public"."formStatus" AS ENUM('accepted', 'speculative', 'tentative');--> statement-breakpoint
+CREATE TYPE "public"."form_status" AS ENUM('accepted', 'speculative', 'tentative');--> statement-breakpoint
 CREATE TYPE "public"."language_level" AS ENUM('family', 'meso', 'language', 'dialect');--> statement-breakpoint
-CREATE TYPE "public"."membershipStatus" AS ENUM('accepted', 'speculative', 'tentative');--> statement-breakpoint
+CREATE TYPE "public"."membership_status" AS ENUM('accepted', 'speculative', 'tentative');--> statement-breakpoint
 CREATE TYPE "public"."part_of_speech" AS ENUM('adjective', 'noun', 'verb');--> statement-breakpoint
 CREATE TABLE "cognate_set_members" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"lexical_items_id" integer NOT NULL,
 	"cognate_sets_id" integer NOT NULL,
-	"membership_status" "membershipStatus" DEFAULT 'accepted' NOT NULL,
+	"membership_status" "membership_status" DEFAULT 'accepted' NOT NULL,
 	"source_id" integer,
 	"notes" text,
 	CONSTRAINT "csm_item_set_unique" UNIQUE("lexical_items_id","cognate_sets_id")
@@ -32,7 +32,7 @@ CREATE TABLE "form_meaning_pairings" (
 	"forms_id" integer NOT NULL,
 	"meanings_id" integer NOT NULL,
 	"lexical_items_id" integer NOT NULL,
-	"form_status" "formStatus" NOT NULL
+	"form_status" "form_status" NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "forms" (
@@ -60,7 +60,8 @@ CREATE TABLE "lexical_items" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"languages_id" integer NOT NULL,
 	"lemma" text NOT NULL,
-	"partOfSpeech" "part_of_speech",
+	"part_of_speech" "part_of_speech",
+	"remarks" text,
 	"notes" text,
 	"source_id" integer NOT NULL
 );
@@ -82,12 +83,6 @@ CREATE TABLE "meanings" (
 CREATE TABLE "sources" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"bibkey" text NOT NULL
-);
---> statement-breakpoint
-CREATE TABLE "todos" (
-	"id" serial PRIMARY KEY NOT NULL,
-	"title" text NOT NULL,
-	"created_at" timestamp DEFAULT now()
 );
 --> statement-breakpoint
 ALTER TABLE "cognate_set_members" ADD CONSTRAINT "cognate_set_members_lexical_items_id_lexical_items_id_fk" FOREIGN KEY ("lexical_items_id") REFERENCES "public"."lexical_items"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint

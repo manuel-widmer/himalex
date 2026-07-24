@@ -14,7 +14,7 @@ export async function getLexicalItemsByLanguageId(languageId: number) {
     .select({
       id: lexicalItems.id,
       form: forms.form,
-      gloss: meanings.meaning,
+      gloss: meanings.gloss,
       cognateSetId: cognateSetMembers.cognateSetsId,
       languageAbbreviation: languages.abbreviation,
       languageName: languages.name,

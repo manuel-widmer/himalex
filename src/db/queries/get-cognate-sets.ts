@@ -18,7 +18,7 @@ export async function getCognateSets() {
         array_remove(array_agg(distinct ${forms.form}), null)
       `.as('pst_forms'),
       pstMeanings: sql<(string | null)[]>`
-        array_remove(array_agg(distinct ${meanings.meaning}), null)
+        array_remove(array_agg(distinct ${meanings.gloss}), null)
       `.as('pst_meanings'),
     })
     .from(cognateSetMembers)
@@ -44,7 +44,7 @@ export async function getCognateSets() {
         array_remove(array_agg(distinct ${forms.form}), null)
       `.as('pwh_forms'),
       pwhMeanings: sql<(string | null)[]>`
-        array_remove(array_agg(distinct ${meanings.meaning}), null)
+        array_remove(array_agg(distinct ${meanings.gloss}), null)
       `.as('pwh_meanings'),
     })
     .from(cognateSetMembers)

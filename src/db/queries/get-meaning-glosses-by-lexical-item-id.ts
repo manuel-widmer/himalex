@@ -12,7 +12,7 @@ export async function getMeaningGlossesByLexicalItemIds(
       lexicalItemId: formMeaningPairings.lexicalItemsId,
       glosses: sql<
         string[]
-      >`array_agg(distinct ${meanings.meaning} order by ${meanings.meaning})`,
+      >`array_agg(distinct ${meanings.gloss} order by ${meanings.gloss})`,
     })
     .from(formMeaningPairings)
     .innerJoin(meanings, eq(formMeaningPairings.meaningsId, meanings.id))

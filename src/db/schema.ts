@@ -16,7 +16,7 @@ export const languageLevel = pgEnum('language_level', [
   'dialect',
 ])
 
-export const formStatus = pgEnum('formStatus', [
+export const formStatus = pgEnum('form_status', [
   'accepted',
   'speculative',
   'tentative',
@@ -28,7 +28,7 @@ export const partOfSpeech = pgEnum('part_of_speech', [
   'verb',
 ])
 
-export const membershipStatus = pgEnum('membershipStatus', [
+export const membershipStatus = pgEnum('membership_status', [
   'accepted',
   'speculative',
   'tentative',
@@ -41,7 +41,7 @@ export const languages = pgTable(
     id: serial('id').primaryKey(),
     name: text('name').notNull(),
     glottocode: text('glottocode').notNull().unique(),
-    iso_639_3: text('iso_639_3').unique(),
+    iso6393: text('iso_639_3').unique(),
     abbreviation: text('abbreviation').notNull(),
     level: languageLevel('level').notNull(),
     clade: text('clade'),
@@ -66,7 +66,7 @@ export const languages = pgTable(
 // records meanings independent of form
 export const meanings = pgTable('meanings', {
   id: serial('id').primaryKey(),
-  meaning: text('gloss').notNull(),
+  gloss: text('gloss').notNull(),
   conceptsId: integer('concepts_id')
     .notNull()
     .references(() => concepts.id, { onDelete: 'restrict' }),
@@ -107,7 +107,8 @@ export const lexicalItems = pgTable('lexical_items', {
     .notNull()
     .references(() => languages.id, { onDelete: 'restrict' }),
   lemma: text('lemma').notNull(),
-  partOfSpeech: partOfSpeech('partOfSpeech'),
+  partOfSpeech: partOfSpeech('part_of_speech'),
+  remarks: text('remarks'),
   notes: text('notes'),
   sourceId: integer('source_id')
     .notNull()
@@ -145,7 +146,7 @@ export const cognateSetMembers = pgTable(
     sourceId: integer('source_id').references(() => sources.id, {
       onDelete: 'restrict',
     }),
-    notes: text(),
+    notes: text('notes'),
   },
   (t) => [
     // prevent the same lexical item from being added twice to the same cognate set

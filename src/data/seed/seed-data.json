@@ -31,49 +31,182 @@
     },
     {
       "id": 3,
-      "name": "Proto-Eastern West Himalayish",
-      "glottocode": "east2777",
-      "iso_639_3": null,
-      "abbreviation": "PEWH",
-      "level": "meso",
-      "clade": null,
-      "subclade": null,
-      "parentId": 2
-    },
-    {
-      "id": 4,
       "name": "Proto-Western West Himalayish",
       "glottocode": "west2868",
       "iso_639_3": null,
       "abbreviation": "PWWH",
       "level": "meso",
-      "clade": null,
+      "clade": "West Himalayish",
+      "subclade": null,
+      "parentId": 2
+    },
+    {
+      "id": 4,
+      "name": "Proto-Eastern West Himalayish",
+      "glottocode": "east2777",
+      "iso_639_3": null,
+      "abbreviation": "PEWH",
+      "level": "meso",
+      "clade": "West Himalayish",
       "subclade": null,
       "parentId": 2
     },
     {
       "id": 5,
+      "name": "Manchad",
+      "glottocode": "patt1248",
+      "iso_639_3": "lae",
+      "abbreviation": "Man",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Lahaul",
+      "parentId": 3
+    },
+    {
+      "id": 6,
       "name": "Bunan",
       "glottocode": "gahr1239",
       "iso_639_3": "bfu",
       "abbreviation": "Bun",
       "level": "language",
-      "clade": null,
-      "subclade": null,
+      "clade": "Eastern West Himalayish",
+      "subclade": "Central",
+      "parentId": 4
+    },
+    {
+      "id": 7,
+      "name": "Tinan",
+      "glottocode": "tina1246",
+      "iso_639_3": "lbf",
+      "abbreviation": "Tin",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Lahaul",
       "parentId": 3
     },
     {
-      "id": 6,
+      "id": 8,
+      "name": "Kanashi",
+      "glottocode": "kana1283",
+      "iso_639_3": "xns",
+      "abbreviation": "Kan",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Kinnaur",
+      "parentId": 3
+    },
+    {
+      "id": 9,
       "name": "Standard Kinnauri",
       "glottocode": "kinn1249",
-      "iso_639_3": "Kfz",
+      "iso_639_3": "kfz",
       "abbreviation": "SKin",
       "level": "language",
-      "clade": null,
-      "subclade": null,
+      "clade": "Western West Himalayish",
+      "subclade": "Kinnaur",
+      "parentId": 3
+    },
+    {
+      "id": 10,
+      "name": "Chitkhuli",
+      "glottocode": "chit1279",
+      "iso_639_3": "cik",
+      "abbreviation": "Chit",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Kinnaur",
+      "parentId": 3
+    },
+    {
+      "id": 11,
+      "name": "Jangrami",
+      "glottocode": "jang1254",
+      "iso_639_3": "jna",
+      "abbreviation": "Jang",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Kinnaur",
+      "parentId": 3
+    },
+    {
+      "id": 12,
+      "name": "Shumcho",
+      "glottocode": "shum1243",
+      "iso_639_3": "scu",
+      "abbreviation": "Shum",
+      "level": "language",
+      "clade": "Western West Himalayish",
+      "subclade": "Kinnaur",
+      "parentId": 3
+    },
+    {
+      "id": 13,
+      "name": "Sunnami",
+      "glottocode": "suna1241",
+      "iso_639_3": "ssk",
+      "abbreviation": "Sun",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Central",
+      "parentId": 4
+    },
+    {
+      "id": 14,
+      "name": "Rongpo",
+      "glottocode": "rong1264",
+      "iso_639_3": "rnp",
+      "abbreviation": "Rong",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Central",
+      "parentId": 4
+    },
+    {
+      "id": 15,
+      "name": "Rangkas",
+      "glottocode": "rang1266",
+      "iso_639_3": "rgk",
+      "abbreviation": "Rang",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Pithauragarh",
+      "parentId": 4
+    },
+    {
+      "id": 16,
+      "name": "Darma",
+      "glottocode": "darm1243",
+      "iso_639_3": "drd",
+      "abbreviation": "Dar",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Pithauragarh",
+      "parentId": 4
+    },
+    {
+      "id": 17,
+      "name": "Chaudangsi",
+      "glottocode": "chau1259",
+      "iso_639_3": "cdn",
+      "abbreviation": "Chaud",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Pithauragarh",
+      "parentId": 4
+    },
+    {
+      "id": 18,
+      "name": "Byangsi",
+      "glottocode": "byan1241",
+      "iso_639_3": "bee",
+      "abbreviation": "Byang",
+      "level": "language",
+      "clade": "Eastern West Himalayish",
+      "subclade": "Pithauragarh",
       "parentId": 4
     }
   ],
+
   "concepts": [
     { "id": 1, "concept": "eye", "notes": null },
     { "id": 2, "concept": "hair of head", "notes": null },
@@ -81,11 +214,11 @@
     { "id": 4, "concept": "eyebrows", "notes": null }
   ],
   "meanings": [
-    { "id": 1, "meaning": "EYE", "conceptsId": 1, "notes": null },
-    { "id": 2, "meaning": "HAIR (HEAD)", "conceptsId": 2, "notes": null },
-    { "id": 3, "meaning": "eye", "conceptsId": 1, "notes": null },
-    { "id": 4, "meaning": "wool", "conceptsId": 3, "notes": null },
-    { "id": 5, "meaning": "eyebrows", "conceptsId": 4, "notes": null }
+    { "id": 1, "gloss": "EYE", "conceptsId": 1 },
+    { "id": 2, "gloss": "HAIR (HEAD)", "conceptsId": 2 },
+    { "id": 3, "gloss": "eye", "conceptsId": 1 },
+    { "id": 4, "gloss": "wool", "conceptsId": 3 },
+    { "id": 5, "gloss": "eyebrows", "conceptsId": 4 }
   ],
   "forms": [
     { "id": 1, "form": "*mik" },
@@ -246,144 +379,126 @@
       "formsId": 1,
       "meaningsId": 1,
       "lexicalItemsId": 1,
-      "formStatus": "accepted",
-      "notes": "PST *mik ~ *myak"
+      "formStatus": "accepted"
     },
     {
       "id": 2,
       "formsId": 2,
       "meaningsId": 1,
       "lexicalItemsId": 1,
-      "formStatus": "accepted",
-      "notes": "PST *mik ~ *myak"
+      "formStatus": "accepted"
     },
     {
       "id": 3,
       "formsId": 3,
       "meaningsId": 2,
       "lexicalItemsId": 2,
-      "formStatus": "accepted",
-      "notes": "PST *(t)sam"
+      "formStatus": "accepted"
     },
     {
       "id": 4,
       "formsId": 1,
       "meaningsId": 3,
       "lexicalItemsId": 3,
-      "formStatus": "accepted",
-      "notes": "PWH *mik"
+      "formStatus": "accepted"
     },
     {
       "id": 5,
       "formsId": 4,
       "meaningsId": 4,
       "lexicalItemsId": 4,
-      "formStatus": "accepted",
-      "notes": "PWH *tsam"
+      "formStatus": "accepted"
     },
     {
       "id": 6,
       "formsId": 5,
       "meaningsId": 5,
       "lexicalItemsId": 5,
-      "formStatus": "accepted",
-      "notes": "PWH *miktsam"
+      "formStatus": "accepted"
     },
     {
       "id": 7,
       "formsId": 1,
       "meaningsId": 3,
       "lexicalItemsId": 6,
-      "formStatus": "accepted",
-      "notes": "PEWH *mik"
+      "formStatus": "accepted"
     },
     {
       "id": 8,
       "formsId": 6,
       "meaningsId": 4,
       "lexicalItemsId": 7,
-      "formStatus": "accepted",
-      "notes": "PEWH *tsʰam"
+      "formStatus": "accepted"
     },
     {
       "id": 9,
       "formsId": 7,
       "meaningsId": 5,
       "lexicalItemsId": 8,
-      "formStatus": "accepted",
-      "notes": "PEWH *miktsʰam"
+      "formStatus": "accepted"
     },
     {
       "id": 10,
       "formsId": 1,
       "meaningsId": 3,
       "lexicalItemsId": 9,
-      "formStatus": "accepted",
-      "notes": "PWWH *mik"
+      "formStatus": "accepted"
     },
     {
       "id": 11,
       "formsId": 4,
       "meaningsId": 4,
       "lexicalItemsId": 10,
-      "formStatus": "accepted",
-      "notes": "PWWH *tsam"
+      "formStatus": "accepted"
     },
     {
       "id": 12,
       "formsId": 5,
       "meaningsId": 5,
       "lexicalItemsId": 11,
-      "formStatus": "accepted",
-      "notes": "PWWH *miktsam"
+      "formStatus": "accepted"
     },
     {
       "id": 13,
       "formsId": 8,
       "meaningsId": 3,
       "lexicalItemsId": 12,
-      "formStatus": "accepted",
-      "notes": "Bunan mik"
+      "formStatus": "accepted"
     },
     {
       "id": 14,
       "formsId": 9,
       "meaningsId": 4,
       "lexicalItemsId": 13,
-      "formStatus": "accepted",
-      "notes": "Bunan tsʰam"
+      "formStatus": "accepted"
     },
     {
       "id": 15,
       "formsId": 10,
       "meaningsId": 5,
       "lexicalItemsId": 14,
-      "formStatus": "accepted",
-      "notes": "Bunan mikrutsʰam"
+      "formStatus": "accepted"
     },
     {
       "id": 16,
       "formsId": 11,
       "meaningsId": 3,
       "lexicalItemsId": 15,
-      "formStatus": "accepted",
-      "notes": "Standard Kinnauri mig"
+      "formStatus": "accepted"
     },
     {
       "id": 17,
       "formsId": 12,
       "meaningsId": 4,
       "lexicalItemsId": 16,
-      "formStatus": "accepted",
-      "notes": "Standard Kinnauri tsam"
+      "formStatus": "accepted"
     },
     {
       "id": 18,
       "formsId": 13,
       "meaningsId": 5,
       "lexicalItemsId": 17,
-      "formStatus": "accepted",
-      "notes": "Standard Kinnauri migtsăm"
+      "formStatus": "accepted"
     }
   ],
   "lexicalItemsSegments": [
@@ -438,9 +553,14 @@
     }
   ],
   "cognateSets": [
-    { "id": 1, "himalexId": null, "stedtId": null, "notes": null },
-    { "id": 2, "himalexId": null, "stedtId": null, "notes": null },
-    { "id": 3, "himalexId": null, "stedtId": null, "notes": null }
+    { "id": 1, "himalexId": 1, "stedtId": 681, "notes": null },
+    { "id": 2, "himalexId": 2, "stedtId": 366, "notes": null },
+    {
+      "id": 3,
+      "himalexId": 3,
+      "stedtId": null,
+      "notes": "Compound of STEDT reconstructions *mik ~ *myak (STEDT ID #681) and *(t)sam (STEDT ID #366)"
+    }
   ],
   "cognateSetMembers": [
     {
