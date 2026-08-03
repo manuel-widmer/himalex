@@ -40,8 +40,8 @@ export const languages = pgTable(
   {
     id: serial('id').primaryKey(),
     name: text('name').notNull(),
-    glottocode: text('glottocode').notNull().unique(),
-    iso6393: text('iso_639_3').unique(),
+    glottocode: text('glottocode'),
+    iso6393: text('iso_639_3'),
     abbreviation: text('abbreviation').notNull(),
     level: languageLevel('level').notNull(),
     clade: text('clade'),
@@ -108,7 +108,7 @@ export const lexicalItems = pgTable('lexical_items', {
     .references(() => languages.id, { onDelete: 'restrict' }),
   lemma: text('lemma').notNull(),
   partOfSpeech: partOfSpeech('part_of_speech'),
-  remarks: text('remarks'),
+etymologicalRemarks: text('etymological_remarks'),
   notes: text('notes'),
   sourceId: integer('source_id')
     .notNull()

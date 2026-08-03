@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SourcesIndexRouteImport } from './routes/sources/index'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
 import { Route as EtymaIndexRouteImport } from './routes/etyma/index'
 import { Route as ConceptsIndexRouteImport } from './routes/concepts/index'
 import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
+import { Route as SourcesSourceIdRouteImport } from './routes/sources/$sourceId'
 import { Route as EtymaLanguageIdRouteImport } from './routes/etyma/$languageId'
 import { Route as ConceptsConceptIdRouteImport } from './routes/concepts/$conceptId'
 import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
@@ -21,6 +23,11 @@ import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-se
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesIndexRoute = SourcesIndexRouteImport.update({
+  id: '/sources/',
+  path: '/sources/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LanguagesIndexRoute = LanguagesIndexRouteImport.update({
@@ -41,6 +48,11 @@ const ConceptsIndexRoute = ConceptsIndexRouteImport.update({
 const CognateSetsIndexRoute = CognateSetsIndexRouteImport.update({
   id: '/cognate-sets/',
   path: '/cognate-sets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesSourceIdRoute = SourcesSourceIdRouteImport.update({
+  id: '/sources/$sourceId',
+  path: '/sources/$sourceId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EtymaLanguageIdRoute = EtymaLanguageIdRouteImport.update({
@@ -64,20 +76,24 @@ export interface FileRoutesByFullPath {
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
   '/concepts': typeof ConceptsIndexRoute
   '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
+  '/sources': typeof SourcesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
   '/concepts': typeof ConceptsIndexRoute
   '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
+  '/sources': typeof SourcesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +101,12 @@ export interface FileRoutesById {
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets/': typeof CognateSetsIndexRoute
   '/concepts/': typeof ConceptsIndexRoute
   '/etyma/': typeof EtymaIndexRoute
   '/languages/': typeof LanguagesIndexRoute
+  '/sources/': typeof SourcesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,30 +115,36 @@ export interface FileRouteTypes {
     | '/cognate-sets/$cognateSetId'
     | '/concepts/$conceptId'
     | '/etyma/$languageId'
+    | '/sources/$sourceId'
     | '/cognate-sets'
     | '/concepts'
     | '/etyma'
     | '/languages'
+    | '/sources'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/cognate-sets/$cognateSetId'
     | '/concepts/$conceptId'
     | '/etyma/$languageId'
+    | '/sources/$sourceId'
     | '/cognate-sets'
     | '/concepts'
     | '/etyma'
     | '/languages'
+    | '/sources'
   id:
     | '__root__'
     | '/'
     | '/cognate-sets/$cognateSetId'
     | '/concepts/$conceptId'
     | '/etyma/$languageId'
+    | '/sources/$sourceId'
     | '/cognate-sets/'
     | '/concepts/'
     | '/etyma/'
     | '/languages/'
+    | '/sources/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,10 +152,12 @@ export interface RootRouteChildren {
   CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
   ConceptsConceptIdRoute: typeof ConceptsConceptIdRoute
   EtymaLanguageIdRoute: typeof EtymaLanguageIdRoute
+  SourcesSourceIdRoute: typeof SourcesSourceIdRoute
   CognateSetsIndexRoute: typeof CognateSetsIndexRoute
   ConceptsIndexRoute: typeof ConceptsIndexRoute
   EtymaIndexRoute: typeof EtymaIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
+  SourcesIndexRoute: typeof SourcesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources/': {
+      id: '/sources/'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/languages/': {
@@ -169,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/cognate-sets'
       fullPath: '/cognate-sets'
       preLoaderRoute: typeof CognateSetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources/$sourceId': {
+      id: '/sources/$sourceId'
+      path: '/sources/$sourceId'
+      fullPath: '/sources/$sourceId'
+      preLoaderRoute: typeof SourcesSourceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/etyma/$languageId': {
@@ -200,10 +240,12 @@ const rootRouteChildren: RootRouteChildren = {
   CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
   ConceptsConceptIdRoute: ConceptsConceptIdRoute,
   EtymaLanguageIdRoute: EtymaLanguageIdRoute,
+  SourcesSourceIdRoute: SourcesSourceIdRoute,
   CognateSetsIndexRoute: CognateSetsIndexRoute,
   ConceptsIndexRoute: ConceptsIndexRoute,
   EtymaIndexRoute: EtymaIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,
+  SourcesIndexRoute: SourcesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

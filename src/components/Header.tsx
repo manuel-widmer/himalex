@@ -99,6 +99,18 @@ export default function Header() {
           >
             <span className="font-medium">Semantic concepts</span>
           </Link>
+
+          <Link
+            to="/sources"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-lg hover:bg-sky-900 transition-colors mb-2"
+            activeProps={{
+              className:
+                'flex items-center gap-3 p-3 rounded-lg bg-sky-700 hover:bg-sky-800 transition-colors mb-2',
+            }}
+          >
+            <span className="font-medium">Sources</span>
+          </Link>
         </nav>
       </aside>
     </>

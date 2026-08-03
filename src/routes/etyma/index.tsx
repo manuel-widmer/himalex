@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { getLexicalItemsFn } from '@/server/get-lexical-items.function'
+import { getLexicalItemsFn } from '@/server/functions/get-lexical-items.function'
 
 type Row = {
   id: number

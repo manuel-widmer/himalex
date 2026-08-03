@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import type { LanguageInfo } from '@/db/queries/get-languages'
 import type { CognateSetMemberWithMeaning } from '@/db/helper/add-meaning-to-raw-cognate-set-members'
 import type { TreeNode } from '@/db/helper/build-tree-structure'
-import { getCognateSetMembersWithTreeFn } from '@/server/get-cognate-set-with-tree.function'
+import { getCognateSetMembersWithTreeFn } from '@/server/functions/get-cognate-set-with-tree.function'
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: async ({ params }) => {

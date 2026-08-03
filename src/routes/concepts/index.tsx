@@ -1,4 +1,4 @@
-import { getConceptsFn } from '@/server/get-concepts.function'
+import { getConceptsFn } from '@/server/functions/get-concepts.function'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/concepts/')({

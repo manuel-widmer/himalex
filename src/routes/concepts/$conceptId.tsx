@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { getLexicalItemsByConceptIdFn } from '@/server/get-lexical-items-by-concept-id.function'
+import { getLexicalItemsByConceptIdFn } from '@/server/functions/get-lexical-items-by-concept-id.function'
 
 export const Route = createFileRoute('/concepts/$conceptId')({
   loader: async ({ params }) => {

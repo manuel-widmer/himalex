@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCognateSetsFn } from '@/server/get-cognate-sets.function'
+import { getCognateSetsFn } from '@/server/functions/get-cognate-sets.function'
 import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/cognate-sets/')({

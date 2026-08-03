@@ -10,8 +10,7 @@ export async function getLanguages() {
       abbreviation: languages.abbreviation,
       isocode: languages.iso6393,
       glottocode: languages.glottocode,
-      level: languages.level,
-      parentId: languages.parentId,
+      clade: languages.clade,
     })
     .from(languages)
     .orderBy(asc(languages.id))

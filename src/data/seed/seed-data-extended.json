@@ -225,7 +225,7 @@
     {
       "id": 9,
       "name": "Lower Kinnauri",
-      "glottocode": "lower-kinnauri-local",
+      "glottocode": "kinn1248",
       "abbreviation": "LKin",
       "level": "dialect",
       "clade": "Western West Himalayish",
@@ -346,112 +346,13 @@
     {
       "id": 20,
       "name": "Zhangzhung",
-      "glottocode": "zhangzhung-local",
-      "abbreviation": "Zhangzhung",
+      "glottocode": "zhan1239",
+      "abbreviation": "Zhang",
       "level": "language",
       "clade": null,
       "subclade": null,
       "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 21,
-      "name": "Rangkas",
-      "glottocode": "rangkas-local",
-      "abbreviation": "Rangkas",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 22,
-      "name": "Darma",
-      "glottocode": "darma-local",
-      "abbreviation": "Darma",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 23,
-      "name": "Shumcho",
-      "glottocode": "shumcho-local",
-      "abbreviation": "Shumcho",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 24,
-      "name": "Byangsi",
-      "glottocode": "byangsi-local",
-      "abbreviation": "Byangsi",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 25,
-      "name": "Rongpo",
-      "glottocode": "rongpo-local",
-      "abbreviation": "Rongpo",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 26,
-      "name": "WT",
-      "glottocode": "wt-local",
-      "abbreviation": "WT",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 27,
-      "name": "Kham",
-      "glottocode": "kham-local",
-      "abbreviation": "Kham",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 28,
-      "name": "Bunan",
-      "glottocode": "bunan-local",
-      "abbreviation": "Bunan",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
-    },
-    {
-      "id": 29,
-      "name": "Tinan",
-      "glottocode": "tinan-local",
-      "abbreviation": "Tinan",
-      "level": "language",
-      "clade": null,
-      "subclade": null,
-      "parentId": null,
-      "iso6393": null
+      "iso6393": "xzh"
     }
   ],
   "concepts": [
@@ -20998,14 +20899,6 @@
       "form": "bro-"
     },
     {
-      "id": 2258,
-      "form": "sbru"
-    },
-    {
-      "id": 2259,
-      "form": "*z-bra-t"
-    },
-    {
       "id": 2260,
       "form": "*bu(-)"
     },
@@ -24026,10 +23919,6 @@
       "form": "oŋmo"
     },
     {
-      "id": 3015,
-      "form": "*s-tən"
-    },
-    {
       "id": 3016,
       "form": "*(m/s)-twaŋ"
     },
@@ -25259,7 +25148,7 @@
     },
     {
       "id": 35,
-      "languagesId": 21,
+      "languagesId": 16,
       "lemma": "bē",
       "partOfSpeech": null,
       "notes": "PWH*bat; reflex of PEWH *bat; raw: Rangkas bē 'skin' (grierson1909tibeto)",
@@ -25835,7 +25724,7 @@
     },
     {
       "id": 99,
-      "languagesId": 22,
+      "languagesId": 17,
       "lemma": "gɯro",
       "partOfSpeech": null,
       "notes": "PWH*gar; reflex of PEWH *gar; raw: Darma gɯro 'fang' (krishan2001darma)",
@@ -25934,7 +25823,7 @@
     },
     {
       "id": 110,
-      "languagesId": 23,
+      "languagesId": 13,
       "lemma": "gut",
       "partOfSpeech": null,
       "notes": "PWH*gut; reflex of PWWH *gut; raw: Shumcho gut 'hand, arm' parencite[]{huber2017shumcho}",
@@ -27275,7 +27164,7 @@
     },
     {
       "id": 259,
-      "languagesId": 24,
+      "languagesId": 19,
       "lemma": "tholi",
       "partOfSpeech": null,
       "notes": "PWH*li-penis; reflex of PEWH *li; raw: Byangsi tholi 'penis' (sharma2007byangsi)",
@@ -31028,7 +30917,7 @@
     },
     {
       "id": 676,
-      "languagesId": 24,
+      "languagesId": 19,
       "lemma": "tsiri",
       "partOfSpeech": null,
       "notes": "PWH*tsiri; reflex of PEWH *tsiri; raw: Byangsi tsiri 'intestine' (sharma2007byangsi)",
@@ -35348,7 +35237,7 @@
     },
     {
       "id": 1156,
-      "languagesId": 22,
+      "languagesId": 17,
       "lemma": "rijye",
       "partOfSpeech": null,
       "notes": "PWH*rwadzat; reflex of PEWH *rwadzat; raw: Darma rijye 'wheat' (willis2019darma)",
@@ -35564,7 +35453,7 @@
     },
     {
       "id": 1180,
-      "languagesId": 22,
+      "languagesId": 17,
       "lemma": "boŋ-ju",
       "partOfSpeech": null,
       "notes": "PWH*boŋ; reflex of PEWH *boŋ; raw: Darma boŋ-ju 'donkey' (krishan2001darma)",
@@ -39560,7 +39449,7 @@
     },
     {
       "id": 1624,
-      "languagesId": 22,
+      "languagesId": 17,
       "lemma": "hwa",
       "partOfSpeech": null,
       "notes": "PWH*was; reflex of PEWH *was; raw: Darma hwa 'honey' (willis2019darma)",
@@ -44645,7 +44534,7 @@
     },
     {
       "id": 2189,
-      "languagesId": 25,
+      "languagesId": 15,
       "lemma": "uṅ",
       "partOfSpeech": null,
       "notes": "PWH*uŋ; reflex of PEWH *uŋ; raw: Rongpo uṅ 'stone' (willis2019darma)",
@@ -45824,7 +45713,7 @@
     },
     {
       "id": 2320,
-      "languagesId": 24,
+      "languagesId": 19,
       "lemma": "dzir",
       "partOfSpeech": null,
       "notes": "PWH*dzir; reflex of PEWH *dzir; raw: Byangsi dzir 'corner, outside the house' (sharma2007byangsi)",
@@ -55030,24 +54919,6 @@
       "remarks": null
     },
     {
-      "id": 3343,
-      "languagesId": 26,
-      "lemma": "sbru",
-      "partOfSpeech": null,
-      "notes": "PWH*bro-; reflex of PEWH *bro-; raw: WT sbru 'to make dough, knead dought' (CDTD) % P-",
-      "sourceId": 30,
-      "remarks": null
-    },
-    {
-      "id": 3344,
-      "languagesId": 27,
-      "lemma": "*z-bra-t",
-      "partOfSpeech": null,
-      "notes": "PWH*bro-; reflex of PEWH *bro-; raw: Kham *z-bra-t '1. to mix, to combine, to fuse; 2. to interbreed' (watters2004dictionary)",
-      "sourceId": 31,
-      "remarks": null
-    },
-    {
       "id": 3345,
       "languagesId": 2,
       "lemma": "*bu(-)",
@@ -56453,7 +56324,7 @@
     },
     {
       "id": 3501,
-      "languagesId": 22,
+      "languagesId": 17,
       "lemma": "gwa-",
       "partOfSpeech": null,
       "notes": "PWH*(g)wat-; reflex of PEWH *gwat-; raw: Darma gwa- 'laugh' (willis2019darma)",
@@ -57038,7 +56909,7 @@
     },
     {
       "id": 3566,
-      "languagesId": 28,
+      "languagesId": 6,
       "lemma": "jen",
       "partOfSpeech": null,
       "notes": "PWH*jin-; reflex of PEWH *jin-; raw: Bunan jen 'equative copula' (willis2019darma)",
@@ -58901,7 +58772,7 @@
     },
     {
       "id": 3773,
-      "languagesId": 29,
+      "languagesId": 7,
       "lemma": "yagči",
       "partOfSpeech": null,
       "notes": "PWH*lak-; reflex of PWWH *ljak-; raw: Tinan yagči 'to lick' (sharma1989tribal)",
@@ -63739,15 +63610,6 @@
       "partOfSpeech": null,
       "notes": "PWH*taŋ-; reflex of PEWH *taŋ-; raw: ?Chaud oŋmo 'to see' (krishan2001chaudangsi) % P-",
       "sourceId": 12,
-      "remarks": null
-    },
-    {
-      "id": 4311,
-      "languagesId": 27,
-      "lemma": "*s-tən",
-      "partOfSpeech": null,
-      "notes": "PWH*taŋ-; reflex of PEWH *taŋ-; raw: Kham *s-tən 'show' (watters2004dictionary)",
-      "sourceId": 31,
       "remarks": null
     },
     {
@@ -72654,13 +72516,6 @@
       "formsId": 617,
       "meaningsId": 252,
       "lexicalItemsId": 876,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 877,
-      "formsId": 300,
-      "meaningsId": 250,
-      "lexicalItemsId": 874,
       "formStatus": "accepted"
     },
     {
@@ -89114,13 +88969,6 @@
       "formStatus": "tentative"
     },
     {
-      "id": 3228,
-      "formsId": 2175,
-      "meaningsId": 946,
-      "lexicalItemsId": 3226,
-      "formStatus": "tentative"
-    },
-    {
       "id": 3229,
       "formsId": 326,
       "meaningsId": 882,
@@ -89139,41 +88987,6 @@
       "formsId": 2176,
       "meaningsId": 942,
       "lexicalItemsId": 3229,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3232,
-      "formsId": 2170,
-      "meaningsId": 943,
-      "lexicalItemsId": 3221,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3233,
-      "formsId": 2171,
-      "meaningsId": 944,
-      "lexicalItemsId": 3222,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3234,
-      "formsId": 2172,
-      "meaningsId": 945,
-      "lexicalItemsId": 3223,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3235,
-      "formsId": 2173,
-      "meaningsId": 880,
-      "lexicalItemsId": 3224,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3236,
-      "formsId": 2174,
-      "meaningsId": 889,
-      "lexicalItemsId": 3225,
       "formStatus": "accepted"
     },
     {
@@ -89583,13 +89396,6 @@
       "formStatus": "tentative"
     },
     {
-      "id": 3295,
-      "formsId": 1065,
-      "meaningsId": 970,
-      "lexicalItemsId": 3287,
-      "formStatus": "tentative"
-    },
-    {
       "id": 3296,
       "formsId": 2224,
       "meaningsId": 971,
@@ -89972,20 +89778,6 @@
       "formsId": 2257,
       "meaningsId": 995,
       "lexicalItemsId": 3342,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3351,
-      "formsId": 2258,
-      "meaningsId": 997,
-      "lexicalItemsId": 3343,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 3352,
-      "formsId": 2259,
-      "meaningsId": 998,
-      "lexicalItemsId": 3344,
       "formStatus": "accepted"
     },
     {
@@ -96751,13 +96543,6 @@
       "formStatus": "tentative"
     },
     {
-      "id": 4319,
-      "formsId": 3015,
-      "meaningsId": 1508,
-      "lexicalItemsId": 4311,
-      "formStatus": "accepted"
-    },
-    {
       "id": 4320,
       "formsId": 3016,
       "meaningsId": 1509,
@@ -97700,13 +97485,6 @@
       "formsId": 3125,
       "meaningsId": 1571,
       "lexicalItemsId": 4446,
-      "formStatus": "accepted"
-    },
-    {
-      "id": 4455,
-      "formsId": 3121,
-      "meaningsId": 1571,
-      "lexicalItemsId": 4442,
       "formStatus": "accepted"
     },
     {
@@ -128284,22 +128062,6 @@
       "notes": "PWH*bro-; reflex of PEWH *bro-; CONCEPTICON: \"MIX\" #2017; raw: Bun bro- 'to mix' (widmer2017bunan) %"
     },
     {
-      "id": 3351,
-      "lexicalItemsId": 3343,
-      "cognateSetsId": 302,
-      "membershipStatus": "accepted",
-      "sourceId": 30,
-      "notes": "PWH*bro-; reflex of PEWH *bro-; CONCEPTICON: \"MIX\" #2017; raw: WT sbru 'to make dough, knead dought' (CDTD) % P-"
-    },
-    {
-      "id": 3352,
-      "lexicalItemsId": 3344,
-      "cognateSetsId": 302,
-      "membershipStatus": "accepted",
-      "sourceId": 31,
-      "notes": "PWH*bro-; reflex of PEWH *bro-; CONCEPTICON: \"MIX\" #2017; raw: Kham *z-bra-t '1. to mix, to combine, to fuse; 2. to interbreed' (watters2004dictionary)"
-    },
-    {
       "id": 3353,
       "lexicalItemsId": 3345,
       "cognateSetsId": 303,
@@ -136026,14 +135788,6 @@
       "membershipStatus": "tentative",
       "sourceId": 12,
       "notes": "PWH*taŋ-; reflex of PEWH *taŋ-; CONCEPTICON: \"SEE\" #1409; raw: ?Chaud oŋmo 'to see' (krishan2001chaudangsi) % P-"
-    },
-    {
-      "id": 4319,
-      "lexicalItemsId": 4311,
-      "cognateSetsId": 404,
-      "membershipStatus": "accepted",
-      "sourceId": 31,
-      "notes": "PWH*taŋ-; reflex of PEWH *taŋ-; CONCEPTICON: \"SHOW\" #1039; raw: Kham *s-tən 'show' (watters2004dictionary)"
     },
     {
       "id": 4320,

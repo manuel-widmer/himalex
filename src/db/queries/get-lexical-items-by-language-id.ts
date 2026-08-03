@@ -7,6 +7,7 @@ import {
   formMeaningPairings,
   forms,
   meanings,
+  sources,
 } from '@/db/schema'
 
 export async function getLexicalItemsByLanguageId(languageId: number) {
@@ -18,6 +19,7 @@ export async function getLexicalItemsByLanguageId(languageId: number) {
       cognateSetId: cognateSetMembers.cognateSetsId,
       languageAbbreviation: languages.abbreviation,
       languageName: languages.name,
+      bibkey: sources.bibkey,
     })
     .from(lexicalItems)
     .innerJoin(languages, eq(lexicalItems.languagesId, languages.id))
@@ -31,6 +33,7 @@ export async function getLexicalItemsByLanguageId(languageId: number) {
       cognateSetMembers,
       eq(cognateSetMembers.lexicalItemsId, lexicalItems.id),
     )
+    .innerJoin(sources, eq(lexicalItems.sourceId, sources.id))
     .where(eq(languages.id, languageId))
     .orderBy(desc(lexicalItems.lemma))
 }

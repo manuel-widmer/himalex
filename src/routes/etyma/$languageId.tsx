@@ -1,6 +1,6 @@
-import { getLexicalItemsByLanguageIdFn } from '@/server/get-lexical-items-by-language-id.function'
+import { LanguageEtymaTable } from '@/features/language-etyma-table'
+import { getLexicalItemsByLanguageIdFn } from '@/server/functions/get-lexical-items-by-language-id.function'
 import { createFileRoute } from '@tanstack/react-router'
-import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/etyma/$languageId')({
   component: RouteComponent,
@@ -21,37 +21,13 @@ export const Route = createFileRoute('/etyma/$languageId')({
 })
 
 function RouteComponent() {
-  const data = Route.useLoaderData()
+  const etyma = Route.useLoaderData()
 
   return (
-    <div className="p-6 space-y-4">
-      <h1 className="text-2xl font-bold">{data[0].languageName} Etyma</h1>
+    <main className="space-y-4 p-6">
+      <h1 className="text-2xl font-bold">{etyma[0].languageName} etyma</h1>
 
-      <ul className="space-y-2">
-        {data.map((etymon) => (
-          <Link
-            to="/cognate-sets/$cognateSetId"
-            params={{ cognateSetId: String(etymon.cognateSetsId) }}
-            className="
-                block rounded-lg border p-3
-                bg-white/5
-                transition
-                hover:bg-white/10
-                hover:shadow-md
-                hover:-translate-y-0.5
-              "
-          >
-            <li key={etymon.id} className="rounded-lg border p-3 bg-white/5">
-              <div className="font-mono text-lg">
-                {etymon.forms.join(
-                  etymon.languageAbbreviation === 'PST' ? ' ⪤ ' : ' ~ ',
-                )}
-              </div>
-              <div className="text-sm opacity-80">'{etymon.gloss}'</div>
-            </li>
-          </Link>
-        ))}
-      </ul>
-    </div>
+      <LanguageEtymaTable etyma={etyma} />
+    </main>
   )
 }
