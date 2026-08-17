@@ -14,7 +14,7 @@ export const Route = createFileRoute('/etyma/$languageId')({
       data: { languageId },
     })
 
-    if (!data) throw new Error('Now data found!')
+    if (!data) throw new Error('No data found!')
 
     return data
   },

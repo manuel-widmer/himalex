@@ -1,4 +1,4 @@
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import type {
   ColumnFiltersState,
   InitialTableState,
@@ -7,11 +7,11 @@ import type {
   SortingState,
   Updater,
   VisibilityState,
-} from "@tanstack/react-table";
-import { useState } from "react";
-import { z } from "zod";
+} from '@tanstack/react-table'
+import { useState } from 'react'
+import { z } from 'zod'
 
-import { defaultPageSize } from "./config";
+import { defaultPageSize } from './config'
 
 const searchStateSchema = z.object({
   filters: z.array(
@@ -29,9 +29,9 @@ const searchStateSchema = z.object({
     }),
   ),
   visibility: z.record(z.string(), z.boolean()),
-});
+})
 
-type SearchState = z.infer<typeof searchStateSchema>;
+type SearchState = z.infer<typeof searchStateSchema>
 
 const parseSearchFilterState = (
   search: unknown,
@@ -39,10 +39,10 @@ const parseSearchFilterState = (
 ) => {
   const searchSchema = searchStateSchema
     .pick({ filters: true })
-    .catch({ filters: initialState.columnFilters ?? [] });
+    .catch({ filters: initialState.columnFilters ?? [] })
 
-  return searchSchema.parse(search).filters as ColumnFiltersState;
-};
+  return searchSchema.parse(search).filters as ColumnFiltersState
+}
 
 const parseSearchSortingState = (
   search: unknown,
@@ -50,21 +50,21 @@ const parseSearchSortingState = (
 ) => {
   const searchSchema = searchStateSchema
     .pick({ sorting: true })
-    .catch({ sorting: initialState.sorting ?? [] });
+    .catch({ sorting: initialState.sorting ?? [] })
 
-  return searchSchema.parse(search).sorting;
-};
+  return searchSchema.parse(search).sorting
+}
 
 const parseGlobalFilterState = (
   search: unknown,
   initialState: InitialTableState,
 ) => {
   const searchSchema = searchStateSchema.pick({ globalFilter: true }).catch({
-    globalFilter: (initialState.globalFilter as string | undefined) ?? "",
-  });
+    globalFilter: (initialState.globalFilter as string | undefined) ?? '',
+  })
 
-  return searchSchema.parse(search).globalFilter;
-};
+  return searchSchema.parse(search).globalFilter
+}
 
 const parsePaginationState = (
   search: unknown,
@@ -75,10 +75,10 @@ const parsePaginationState = (
       pageIndex: initialState.pagination?.pageIndex ?? 0,
       pageSize: initialState.pagination?.pageSize ?? defaultPageSize,
     },
-  });
+  })
 
-  return searchSchema.parse(search).pagination;
-};
+  return searchSchema.parse(search).pagination
+}
 
 const parseVisibilityState = (
   search: unknown,
@@ -86,77 +86,77 @@ const parseVisibilityState = (
 ) => {
   const searchSchema = searchStateSchema.pick({ visibility: true }).catch({
     visibility: initialState.columnVisibility ?? {},
-  });
+  })
 
-  return searchSchema.parse(search).visibility;
-};
+  return searchSchema.parse(search).visibility
+}
 
 export function useRouterQueryState({
   initialState,
 }: {
-  initialState: InitialTableState;
+  initialState: InitialTableState
 }) {
-  const navigate = useNavigate();
-  const search: unknown = useSearch({ strict: false });
+  const navigate = useNavigate()
+  const search: unknown = useSearch({ strict: false })
 
   const [paginationState, setPaginationState] = useState(() =>
     parsePaginationState(search, initialState),
-  );
+  )
 
   const [globalFilterState, setGlobalFilterState] = useState(() =>
     parseGlobalFilterState(search, initialState),
-  );
+  )
   const [sortingState, setSortingState] = useState(() =>
     parseSearchSortingState(search, initialState),
-  );
+  )
   const [columnFiltersState, setColumnFilterState] = useState(() =>
     parseSearchFilterState(search, initialState),
-  );
+  )
 
   const [columnVisibilityState, setColumnVisibilityState] = useState(() =>
     parseVisibilityState(search, initialState),
-  );
+  )
 
   const saveStateToUrl = (state: Partial<SearchState>) => {
     void navigate({
       replace: true,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
       search: ((prev: Record<string, unknown>) => {
-        return { ...prev, ...state };
+        return { ...prev, ...state }
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       }) as any,
-    });
-  };
+    })
+  }
 
   const onPaginationChange: OnChangeFn<PaginationState> = (updater) => {
-    const nextState = getNextState(updater, paginationState);
-    saveStateToUrl({ pagination: nextState });
-    setPaginationState(nextState);
-  };
+    const nextState = getNextState(updater, paginationState)
+    saveStateToUrl({ pagination: nextState })
+    setPaginationState(nextState)
+  }
 
   const onGlobalFilterChange: OnChangeFn<string> = (updater) => {
-    const nextState = getNextState(updater, globalFilterState);
-    saveStateToUrl({ globalFilter: nextState });
-    setGlobalFilterState(nextState);
-  };
+    const nextState = getNextState(updater, globalFilterState)
+    saveStateToUrl({ globalFilter: nextState })
+    setGlobalFilterState(nextState)
+  }
 
   const onSortingChange: OnChangeFn<SortingState> = (updater) => {
-    const nextState = getNextState(updater, sortingState);
-    saveStateToUrl({ sorting: nextState });
-    setSortingState(nextState);
-  };
+    const nextState = getNextState(updater, sortingState)
+    saveStateToUrl({ sorting: nextState })
+    setSortingState(nextState)
+  }
 
   const onColumnFiltersChange: OnChangeFn<ColumnFiltersState> = (updater) => {
-    const nextState = getNextState(updater, columnFiltersState);
-    saveStateToUrl({ filters: nextState });
-    setColumnFilterState(nextState);
-  };
+    const nextState = getNextState(updater, columnFiltersState)
+    saveStateToUrl({ filters: nextState })
+    setColumnFilterState(nextState)
+  }
 
   const onColumnVisibilityChange: OnChangeFn<VisibilityState> = (updater) => {
-    const nextState = getNextState(updater, columnVisibilityState);
-    saveStateToUrl({ visibility: nextState });
-    setColumnVisibilityState(nextState);
-  };
+    const nextState = getNextState(updater, columnVisibilityState)
+    saveStateToUrl({ visibility: nextState })
+    setColumnVisibilityState(nextState)
+  }
 
   return {
     columnFiltersState,
@@ -169,9 +169,9 @@ export function useRouterQueryState({
     onSortingChange,
     paginationState,
     sortingState,
-  };
+  }
 }
 
 function getNextState<T>(updater: Updater<T>, prev: T) {
-  return updater instanceof Function ? updater(prev) : updater;
+  return updater instanceof Function ? updater(prev) : updater
 }

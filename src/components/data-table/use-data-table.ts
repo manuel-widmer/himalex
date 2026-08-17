@@ -8,10 +8,7 @@ import {
   type TableOptions,
 } from '@tanstack/react-table'
 
-import {
-  formatFilenameDate,
-  useDownloadCsv,
-} from '../../hooks/use-download-csv'
+import { useDownloadCsv } from '../../hooks/use-download-csv'
 import { defaultPageSize } from './config'
 import { ColumnConfigurationFeature } from './features/column-configuration'
 import { ExportFeature, type ExportData } from './features/export'
@@ -35,6 +32,7 @@ export function useDataTable<TData extends RowData>(
 
   return useReactTable({
     _features: [ExportFeature, ColumnConfigurationFeature],
+    autoResetPageIndex: false,
     enableGlobalFilter: true,
     enableSorting: true,
     filterFns: {},

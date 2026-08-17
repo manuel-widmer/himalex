@@ -27,14 +27,8 @@ function App() {
     {
       icon: <CaseSensitive className="w-12 h-12 text-sky-950" />,
       link: '/etyma',
-      title: 'Forms',
+      title: 'Etyma',
       description: 'Take me to an overview of all etyma.',
-    },
-    {
-      icon: <Quote className="w-12 h-12 text-sky-950" />,
-      link: '/concepts',
-      title: 'Concepts',
-      description: 'Take me to an overview of all semantic concepts.',
     },
     {
       icon: <BookOpen className="w-12 h-12 text-sky-950" />,

@@ -13,11 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SourcesIndexRouteImport } from './routes/sources/index'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
 import { Route as EtymaIndexRouteImport } from './routes/etyma/index'
-import { Route as ConceptsIndexRouteImport } from './routes/concepts/index'
 import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
 import { Route as SourcesSourceIdRouteImport } from './routes/sources/$sourceId'
 import { Route as EtymaLanguageIdRouteImport } from './routes/etyma/$languageId'
-import { Route as ConceptsConceptIdRouteImport } from './routes/concepts/$conceptId'
 import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -40,11 +38,6 @@ const EtymaIndexRoute = EtymaIndexRouteImport.update({
   path: '/etyma/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ConceptsIndexRoute = ConceptsIndexRouteImport.update({
-  id: '/concepts/',
-  path: '/concepts/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CognateSetsIndexRoute = CognateSetsIndexRouteImport.update({
   id: '/cognate-sets/',
   path: '/cognate-sets/',
@@ -60,11 +53,6 @@ const EtymaLanguageIdRoute = EtymaLanguageIdRouteImport.update({
   path: '/etyma/$languageId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ConceptsConceptIdRoute = ConceptsConceptIdRouteImport.update({
-  id: '/concepts/$conceptId',
-  path: '/concepts/$conceptId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CognateSetsCognateSetIdRoute = CognateSetsCognateSetIdRouteImport.update({
   id: '/cognate-sets/$cognateSetId',
   path: '/cognate-sets/$cognateSetId',
@@ -74,11 +62,9 @@ const CognateSetsCognateSetIdRoute = CognateSetsCognateSetIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
-  '/concepts': typeof ConceptsIndexRoute
   '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
   '/sources': typeof SourcesIndexRoute
@@ -86,11 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
-  '/concepts': typeof ConceptsIndexRoute
   '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
   '/sources': typeof SourcesIndexRoute
@@ -99,11 +83,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/etyma/$languageId': typeof EtymaLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets/': typeof CognateSetsIndexRoute
-  '/concepts/': typeof ConceptsIndexRoute
   '/etyma/': typeof EtymaIndexRoute
   '/languages/': typeof LanguagesIndexRoute
   '/sources/': typeof SourcesIndexRoute
@@ -113,11 +95,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/concepts/$conceptId'
     | '/etyma/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets'
-    | '/concepts'
     | '/etyma'
     | '/languages'
     | '/sources'
@@ -125,11 +105,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/concepts/$conceptId'
     | '/etyma/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets'
-    | '/concepts'
     | '/etyma'
     | '/languages'
     | '/sources'
@@ -137,11 +115,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/concepts/$conceptId'
     | '/etyma/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets/'
-    | '/concepts/'
     | '/etyma/'
     | '/languages/'
     | '/sources/'
@@ -150,11 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
-  ConceptsConceptIdRoute: typeof ConceptsConceptIdRoute
   EtymaLanguageIdRoute: typeof EtymaLanguageIdRoute
   SourcesSourceIdRoute: typeof SourcesSourceIdRoute
   CognateSetsIndexRoute: typeof CognateSetsIndexRoute
-  ConceptsIndexRoute: typeof ConceptsIndexRoute
   EtymaIndexRoute: typeof EtymaIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
   SourcesIndexRoute: typeof SourcesIndexRoute
@@ -190,13 +164,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EtymaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/concepts/': {
-      id: '/concepts/'
-      path: '/concepts'
-      fullPath: '/concepts'
-      preLoaderRoute: typeof ConceptsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/cognate-sets/': {
       id: '/cognate-sets/'
       path: '/cognate-sets'
@@ -218,13 +185,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EtymaLanguageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/concepts/$conceptId': {
-      id: '/concepts/$conceptId'
-      path: '/concepts/$conceptId'
-      fullPath: '/concepts/$conceptId'
-      preLoaderRoute: typeof ConceptsConceptIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/cognate-sets/$cognateSetId': {
       id: '/cognate-sets/$cognateSetId'
       path: '/cognate-sets/$cognateSetId'
@@ -238,11 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
-  ConceptsConceptIdRoute: ConceptsConceptIdRoute,
   EtymaLanguageIdRoute: EtymaLanguageIdRoute,
   SourcesSourceIdRoute: SourcesSourceIdRoute,
   CognateSetsIndexRoute: CognateSetsIndexRoute,
-  ConceptsIndexRoute: ConceptsIndexRoute,
   EtymaIndexRoute: EtymaIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,
   SourcesIndexRoute: SourcesIndexRoute,

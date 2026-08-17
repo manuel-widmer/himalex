@@ -10,6 +10,6 @@ export function string<T>(helper: ColumnHelper<T>) {
       id: idFromOptions(options) ?? 'string',
       sortUndefined: 'last',
       ...options,
-      meta: { filterVariant: 'combobox', ...options.meta },
+      meta: { filterVariant: 'combobox', wrap: 'nowrap', ...options.meta },
     })
 }

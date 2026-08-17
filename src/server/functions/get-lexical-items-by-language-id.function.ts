@@ -2,6 +2,11 @@ import { createServerFn } from '@tanstack/react-start'
 
 import { getLexicalItemsByLanguageId } from '@/db/queries/get-lexical-items-by-language-id'
 import { getCitationIndex } from '@/server/services/bibliography'
+import {
+  EtymologicalStatus,
+  PartOfSpeech,
+  ReconstructionStatus,
+} from '@/db/schema'
 
 export const getLexicalItemsByLanguageIdFn = createServerFn({
   method: 'GET',
@@ -18,11 +23,16 @@ export const getLexicalItemsByLanguageIdFn = createServerFn({
           id: number
           forms: string[]
           gloss: string
-          cognateSetsId: number
+          cognateSetIds: number[]
           languageAbbreviation: string
           languageName: string
           bibkey: string
           citation: string
+          etymologicalRemark: string | null
+          etymologicalStatus: EtymologicalStatus | null
+          etymologicalSource: string | null
+          reconstructionStatus: ReconstructionStatus | null
+          partOfSpeech: PartOfSpeech | null
         }
       >
     >((acc, row) => {
@@ -33,16 +43,28 @@ export const getLexicalItemsByLanguageIdFn = createServerFn({
           id: row.id,
           forms: [],
           gloss: row.gloss,
-          cognateSetsId: row.cognateSetId,
+          cognateSetIds: [],
           languageAbbreviation: row.languageAbbreviation,
           languageName: row.languageName,
           bibkey: row.bibkey,
           citation: citation?.shortCitation ?? row.bibkey,
+          etymologicalRemark: row.etymologicalRemark,
+          etymologicalStatus: row.etymologicalStatus,
+          etymologicalSource: row.etymologicalSource,
+          reconstructionStatus: row.reconstructionStatus,
+          partOfSpeech: row.partOfSpeech,
         }
       }
 
       if (row.form && !acc[row.id].forms.includes(row.form)) {
         acc[row.id].forms.push(row.form)
+      }
+
+      if (
+        row.cognateSetId &&
+        !acc[row.id].cognateSetIds.includes(row.cognateSetId)
+      ) {
+        acc[row.id].cognateSetIds.push(row.cognateSetId)
       }
 
       return acc

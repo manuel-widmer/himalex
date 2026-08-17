@@ -7,7 +7,6 @@ import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
 import type { Etymon } from '../server/functions/get-lexical-items-by-language-id.function'
-
 const columnHelpers = makeColumnHelper<Etymon>()
 
 type LanguageEtymaTableProps = {
@@ -40,19 +39,37 @@ const columns = [
       </Link>
     ),
   }),
-  columnHelpers.string('cognateSetsId', {
-    header: 'Cognate set',
+  columnHelpers.string('etymologicalRemark', {
+    header: 'Etymological remarks',
+  }),
+  columnHelpers.etymologicalStatus((row) => row.etymologicalStatus, {
+    header: 'Etymological status',
+  }),
+  columnHelpers.string('etymologicalSource', {
+    header: 'Etymological source',
+  }),
+  columnHelpers.reconstructionStatus((row) => row.reconstructionStatus, {
+    header: 'Reconstruction status',
+  }),
+  columnHelpers.array((row) => row.cognateSetIds, {
+    id: 'cognateSets',
+    header: 'Cognate sets',
     cell: ({ row }) => (
-      <Link
-        to="/cognate-sets/$cognateSetId"
-        params={{
-          cognateSetId: String(row.original.cognateSetsId),
-        }}
-        className="inline-flex items-center gap-2 truncate font-medium text-primary hover:underline"
-      >
-        #{row.original.cognateSetsId}
-        <ArrowRight className="size-4 shrink-0" />
-      </Link>
+      <div className="flex flex-wrap gap-2">
+        {row.original.cognateSetIds.map((cognateSetId) => (
+          <Link
+            key={cognateSetId}
+            to="/cognate-sets/$cognateSetId"
+            params={{
+              cognateSetId: String(cognateSetId),
+            }}
+            className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+          >
+            #{cognateSetId}
+            <ArrowRight className="size-4 shrink-0" />
+          </Link>
+        ))}
+      </div>
     ),
   }),
 ]

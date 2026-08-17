@@ -29,7 +29,11 @@ config({ path: ['.env.local', '.env'] })
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const seedFile =
-  process.env.SEED_JSON_PATH ?? path.join(__dirname, 'seed-data-extended-updated-tentative-etymological-remarks.json')
+  process.env.SEED_JSON_PATH ??
+  path.join(
+    __dirname,
+    'seed-data-extended-updated-tentative-etymological-remarks_v21.json',
+  )
 
 type SeedData = {
   sources: Array<typeof sources.$inferInsert>

@@ -177,11 +177,50 @@ function TableSort<T>({ header }: { header: Header<T, unknown> }) {
   )
 }
 
+type PaginationItem = number | 'ellipsis'
+
+function getPaginationItems(
+  pageIndex: number,
+  pageCount: number,
+): PaginationItem[] {
+  const currentPage = pageIndex + 1
+
+  if (pageCount <= 7) {
+    return Array.from({ length: pageCount }, (_, index) => index + 1)
+  }
+
+  if (currentPage <= 4) {
+    return [1, 2, 3, 4, 5, 'ellipsis', pageCount]
+  }
+
+  if (currentPage >= pageCount - 3) {
+    return [
+      1,
+      'ellipsis',
+      pageCount - 4,
+      pageCount - 3,
+      pageCount - 2,
+      pageCount - 1,
+      pageCount,
+    ]
+  }
+
+  return [
+    1,
+    'ellipsis',
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    'ellipsis',
+    pageCount,
+  ]
+}
+
 function TablePagination<TData>({ table }: { table: ReactTable<TData> }) {
   const pageIndex = table.getState().pagination.pageIndex
   const pageCount = table.getPageCount()
 
-  const pages = Array.from({ length: pageCount }, (_, index) => index)
+  const pages = getPaginationItems(pageIndex, pageCount)
 
   return (
     <div className="flex items-center justify-start gap-2 py-4">
@@ -197,19 +236,28 @@ function TablePagination<TData>({ table }: { table: ReactTable<TData> }) {
         Previous
       </Button>
 
-      {pages.map((page) => (
-        <Button
-          key={page}
-          size="default"
-          variant={page === pageIndex ? 'outline' : 'ghost'}
-          onClick={() => {
-            table.setPageIndex(page)
-          }}
-          className="size-11 rounded-xl"
-        >
-          {page + 1}
-        </Button>
-      ))}
+      {pages.map((page, index) =>
+        page === 'ellipsis' ? (
+          <span
+            key={`ellipsis-${index}`}
+            className="flex size-11 items-center justify-center"
+          >
+            …
+          </span>
+        ) : (
+          <Button
+            key={page}
+            size="default"
+            variant={page === pageIndex + 1 ? 'outline' : 'ghost'}
+            onClick={() => {
+              table.setPageIndex(page - 1)
+            }}
+            className="size-11 rounded-xl"
+          >
+            {page}
+          </Button>
+        ),
+      )}
 
       <Button
         variant="ghost"

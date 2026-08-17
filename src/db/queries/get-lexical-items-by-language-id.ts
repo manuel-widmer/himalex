@@ -14,6 +14,11 @@ export async function getLexicalItemsByLanguageId(languageId: number) {
   return db
     .select({
       id: lexicalItems.id,
+      partOfSpeech: lexicalItems.partOfSpeech,
+      reconstructionStatus: lexicalItems.reconstructionStatus,
+      etymologicalStatus: lexicalItems.etymologicalStatus,
+      etymologicalSource: lexicalItems.etymologicalSource,
+      etymologicalRemark: lexicalItems.etymologicalRemarks,
       form: forms.form,
       gloss: meanings.gloss,
       cognateSetId: cognateSetMembers.cognateSetsId,

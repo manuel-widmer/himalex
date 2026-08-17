@@ -15,24 +15,42 @@ export const languageLevel = pgEnum('language_level', [
   'language',
   'dialect',
 ])
+export type LanguageLevel = (typeof languageLevel.enumValues)[number]
 
-export const formStatus = pgEnum('form_status', [
-  'accepted',
+export const reconstructionStatus = pgEnum('reconstruction_status', [
+  'confident',
   'speculative',
   'tentative',
 ])
+export type ReconstructionStatus =
+  (typeof reconstructionStatus.enumValues)[number]
 
 export const partOfSpeech = pgEnum('part_of_speech', [
   'adjective',
   'noun',
   'verb',
 ])
+export type PartOfSpeech = (typeof partOfSpeech.enumValues)[number]
 
 export const membershipStatus = pgEnum('membership_status', [
-  'accepted',
+  'confident',
   'speculative',
   'tentative',
 ])
+export type MembershipStatus = (typeof membershipStatus.enumValues)[number]
+
+export const etymologicalStatus = pgEnum('etymological_status', [
+  'genuine',
+  'borrowed',
+  'possibly borrowed',
+])
+export type EtymologicalStatus = (typeof etymologicalStatus.enumValues)[number]
+
+export const languageStatus = pgEnum('language_status', [
+  'reconstructed',
+  'attested',
+])
+export type LanguageStatus = (typeof languageStatus.enumValues)[number]
 
 // records languages
 export const languages = pgTable(
@@ -44,6 +62,7 @@ export const languages = pgTable(
     iso6393: text('iso_639_3'),
     abbreviation: text('abbreviation').notNull(),
     level: languageLevel('level').notNull(),
+    languageStatus: languageStatus('language_status').notNull(),
     clade: text('clade'),
     subclade: text('subclade'),
     parentId: integer('parent_id'),
@@ -97,7 +116,6 @@ export const formMeaningPairings = pgTable('form_meaning_pairings', {
   lexicalItemsId: integer('lexical_items_id')
     .notNull()
     .references(() => lexicalItems.id, { onDelete: 'restrict' }),
-  formStatus: formStatus('form_status').notNull(),
 })
 
 // assembles form-meaning pairings into lexical items (because one lexical item can consist of several form-meaning pairings, e.g. PST *mik 'EYE' and PST *myak 'EYE)
@@ -108,7 +126,10 @@ export const lexicalItems = pgTable('lexical_items', {
     .references(() => languages.id, { onDelete: 'restrict' }),
   lemma: text('lemma').notNull(),
   partOfSpeech: partOfSpeech('part_of_speech'),
-etymologicalRemarks: text('etymological_remarks'),
+  etymologicalRemarks: text('etymological_remarks'),
+  reconstructionStatus: reconstructionStatus('reconstruction_status'),
+  etymologicalStatus: etymologicalStatus('etymologica_status'),
+  etymologicalSource: text('etymological_source'),
   notes: text('notes'),
   sourceId: integer('source_id')
     .notNull()
@@ -140,9 +161,8 @@ export const cognateSetMembers = pgTable(
     cognateSetsId: integer('cognate_sets_id')
       .notNull()
       .references(() => cognateSets.id, { onDelete: 'restrict' }),
-    membershipStatus: membershipStatus('membership_status')
-      .notNull()
-      .default('accepted'),
+    membershipStatus:
+      membershipStatus('membership_status').default('confident'),
     sourceId: integer('source_id').references(() => sources.id, {
       onDelete: 'restrict',
     }),

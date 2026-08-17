@@ -11,6 +11,7 @@ export async function getLanguages() {
       isocode: languages.iso6393,
       glottocode: languages.glottocode,
       clade: languages.clade,
+      languageStatus: languages.languageStatus,
     })
     .from(languages)
     .orderBy(asc(languages.id))
