@@ -6,7 +6,7 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { CognateSetListItem } from '../server/functions/get-cognate-set-list.function'
+import type { CognateSetListItem } from '../server/functions/cognate-sets/get-cognate-sets-list.function'
 const columnHelpers = makeColumnHelper<CognateSetListItem>()
 
 type CognateSetTableProps = {

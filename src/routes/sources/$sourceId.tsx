@@ -1,10 +1,10 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 
-import { getFullCitationFn } from '@/server/functions/get-full-citation.function'
+import { getFullCitationByBibkeyFn } from '@/server/functions/citations/get-full-citation-by-bibkey.function'
 
 export const Route = createFileRoute('/sources/$sourceId')({
   loader: async ({ params }) => {
-    const citation = await getFullCitationFn({
+    const citation = await getFullCitationByBibkeyFn({
       data: params.sourceId,
     })
 

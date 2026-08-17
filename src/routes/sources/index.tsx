@@ -1,10 +1,10 @@
-import { getAllCitationsFn } from '@/server/functions/get-all-citations.function'
+import { getCitationsListFn } from '@/server/functions/citations/get-citations-list.function'
 import { createFileRoute } from '@tanstack/react-router'
 import { SourceTable } from '@/features/source-table'
 
 export const Route = createFileRoute('/sources/')({
   component: RouteComponent,
-  loader: () => getAllCitationsFn(),
+  loader: () => getCitationsListFn(),
 })
 
 function RouteComponent() {

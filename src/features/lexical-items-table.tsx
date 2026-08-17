@@ -6,7 +6,7 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { LexicalItem } from '../server/functions/get-lexical-items.function'
+import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items.function'
 const columnHelpers = makeColumnHelper<LexicalItem>()
 
 type LexicalItemsTableProp = {
@@ -19,13 +19,13 @@ const columns = [
     header: 'Language',
   }),
   columnHelpers.string(
-    (row) => row.forms.join(row.languageAbbr === 'PST' ? ' ⪤ ' : ' ~ '),
+    (row) => row.forms.join(row.languageAbbreviation === 'PST' ? ' ⪤ ' : ' ~ '),
     {
       id: 'forms',
       header: 'Forms',
     },
   ),
-  columnHelpers.string((row) => row.meanings.join(', '), {
+  columnHelpers.string('gloss', {
     id: 'gloss',
     header: 'Gloss',
   }),
@@ -36,7 +36,7 @@ const columns = [
       <Link
         to="/sources/$sourceId"
         params={{
-          sourceId: String(row.original.sourceBibkey),
+          sourceId: String(row.original.bibkey),
         }}
         className="inline-flex items-center gap-2 truncate font-medium text-primary hover:underline"
       >

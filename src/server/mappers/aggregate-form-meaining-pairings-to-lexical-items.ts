@@ -1,7 +1,9 @@
-import type { EtymonRow } from '@/db/queries/get-pwh-and-pst-lexical-items-by-cognate-set-id'
+import type { FormMeainingPairingRow } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-base-query'
 import { getCitationIndex } from '@/server/services/bibliography'
 
-export async function rowsToEtyma(rows: EtymonRow[]) {
+export async function aggregateFormMeainingPairingsToLexicalItems(
+  rows: FormMeainingPairingRow[],
+) {
   const citationIndex = await getCitationIndex()
 
   const lexicalItems: Record<
@@ -14,14 +16,15 @@ export async function rowsToEtyma(rows: EtymonRow[]) {
       stedtId: string | null
       languageAbbreviation: string
       languageName: string
+      languageId: number
       bibkey: string
       citation: string
       notes: string | null
       etymologicalRemark: string | null
-      etymologicalStatus: EtymonRow['etymologicalStatus']
+      etymologicalStatus: FormMeainingPairingRow['etymologicalStatus']
       etymologicalSource: string | null
-      reconstructionStatus: EtymonRow['reconstructionStatus']
-      partOfSpeech: EtymonRow['partOfSpeech']
+      reconstructionStatus: FormMeainingPairingRow['reconstructionStatus']
+      partOfSpeech: FormMeainingPairingRow['partOfSpeech']
     }
   > = {}
 
@@ -37,6 +40,7 @@ export async function rowsToEtyma(rows: EtymonRow[]) {
         stedtId: row.stedtId ?? null,
         languageAbbreviation: row.languageAbbreviation,
         languageName: row.languageName,
+        languageId: row.languageId,
         bibkey: row.bibkey,
         citation: citation?.shortCitation ?? row.bibkey,
         notes: row.notes,
@@ -62,4 +66,6 @@ export async function rowsToEtyma(rows: EtymonRow[]) {
   return Object.values(lexicalItems).sort((a, b) => a.id - b.id)
 }
 
-export type Etymon = Awaited<ReturnType<typeof rowsToEtyma>>[number]
+export type Etymon = Awaited<
+  ReturnType<typeof aggregateFormMeainingPairingsToLexicalItems>
+>[number]

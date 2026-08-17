@@ -5,7 +5,7 @@ import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
 import { ArrowRight } from 'lucide-react'
-import { type Language } from '../server/functions/get-languages.function'
+import { type Language } from '../server/functions/languages/get-languages-list.function'
 
 const columnHelpers = makeColumnHelper<Language>()
 

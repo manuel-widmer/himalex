@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
-import { getCognateSets } from '@/db/queries/get-cognate-sets'
+import { getCognateSets } from '@/db/queries/cognate-sets/get-cognate-sets'
 
-export const getCognateSetListFn = createServerFn({ method: 'GET' }).handler(
+export const getCognateSetsListFn = createServerFn({ method: 'GET' }).handler(
   async () => {
     const cognateSets = await getCognateSets()
 
@@ -10,5 +10,5 @@ export const getCognateSetListFn = createServerFn({ method: 'GET' }).handler(
 )
 
 export type CognateSetListItem = Awaited<
-  ReturnType<typeof getCognateSetListFn>
+  ReturnType<typeof getCognateSetsListFn>
 >[number]

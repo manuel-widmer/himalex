@@ -16,5 +16,3 @@ export async function getLanguages() {
     .from(languages)
     .orderBy(asc(languages.id))
 }
-
-export type LanguageInfo = Awaited<ReturnType<typeof getLanguages>>[number]

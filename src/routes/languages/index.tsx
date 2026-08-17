@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { type Language } from '../../server/functions/get-languages.function'
+import { type Language } from '../../server/functions/languages/get-languages-list.function'
 import { LanguageTable } from '@/features/language-table'
-import { getLanguagesFn } from '@/server/functions/get-languages.function'
+import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
 
 export const Route = createFileRoute('/languages/')({
-  loader: () => getLanguagesFn(),
+  loader: () => getLanguagesListFn(),
   component: RouteComponent,
 })
 

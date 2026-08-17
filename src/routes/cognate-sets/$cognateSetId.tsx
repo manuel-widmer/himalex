@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getCognateSetDetailsFn } from '@/server/functions/get-cognate-set-details.function'
+import { getLexicalItemsByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-details-by-cognate-set-id.function'
 import { CognateSetEtymaTable } from '@/features/cognate-set-etyma-table'
 import { ArrowRight } from 'lucide-react'
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: ({ params }) =>
-    getCognateSetDetailsFn({
+    getLexicalItemsByCognateSetIdFn({
       data: {
         cognateSetId: Number(params.cognateSetId),
       },
@@ -22,13 +22,39 @@ function RouteComponent() {
     <main className="space-y-4 p-6">
       {data.pwh && (
         <h1 className="text-3xl font-bold">
-          PWH {data.pwh.forms} '{data.pwh.gloss}'
+          #{data.pwh[0].cognateSetIds} - PWH {data.pwh[0].forms} '
+          {data.pwh[0].gloss}'
         </h1>
       )}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold">PST reconstructions</h2>
+      {data.western.reconstruction && (
+        <section className="mb-8">
+          {data.pwh && (
+            <h2 className="text-2xl font-bold">
+              PWWH {data.western.reconstruction.forms} '
+              {data.western.reconstruction.gloss}'
+            </h2>
+          )}
 
-        {data.pst.length > 0 ? (
+          <CognateSetEtymaTable etyma={data.western.reflexes} />
+        </section>
+      )}
+      {data.eastern.reconstruction && (
+        <section className="mb-8">
+          <h2 className="text-2xl font-bold">
+            PEWH {data.eastern.reconstruction.forms} '
+            {data.eastern.reconstruction.gloss}'
+          </h2>
+
+          <CognateSetEtymaTable etyma={data.eastern.reflexes} />
+        </section>
+      )}
+      {data.pwh && data.pwh[0].notes && (
+        <section>Notes: {data.pwh[0].notes}</section>
+      )}
+      <section className="mb-8">
+        <h2 className="text-2xl font-bold">Related PST reconstructions</h2>
+
+        {data.pst && data.pst.length > 0 ? (
           data.pst.map((pst) => (
             <div key={pst.id} className="flex items-center gap-4">
               <span>
@@ -53,30 +79,7 @@ function RouteComponent() {
             There are not PST reconstructions available for this cognate set.
           </p>
         )}
-      </section>{' '}
-      {data.western.reconstruction && (
-        <section className="mb-8">
-          {data.pwh && (
-            <h2 className="text-2xl font-bold">
-              PWWH {data.western.reconstruction.forms} '
-              {data.western.reconstruction.gloss}'
-            </h2>
-          )}
-
-          <CognateSetEtymaTable etyma={data.western.reflexes} />
-        </section>
-      )}
-      {data.eastern.reconstruction && (
-        <section className="mb-8">
-          <h2 className="text-2xl font-bold">
-            PEWH {data.eastern.reconstruction.forms} '
-            {data.eastern.reconstruction.gloss}'
-          </h2>
-
-          <CognateSetEtymaTable etyma={data.eastern.reflexes} />
-        </section>
-      )}
-      {data.pwh && data.pwh.notes && <section>Notes: {data.pwh.notes}</section>}
+      </section>
     </main>
   )
 }

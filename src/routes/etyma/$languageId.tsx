@@ -1,5 +1,5 @@
 import { LanguageEtymaTable } from '@/features/language-etyma-table'
-import { getLexicalItemsByLanguageIdFn } from '@/server/functions/get-lexical-items-by-language-id.function'
+import { getLexicalItemsByLanguageIdFn } from '@/server/functions/lexical-items/get-lexical-items-by-language-id.function'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/etyma/$languageId')({

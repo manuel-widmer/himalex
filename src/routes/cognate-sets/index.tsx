@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCognateSetListFn } from '@/server/functions/get-cognate-set-list.function'
+import { getCognateSetsListFn } from '@/server/functions/cognate-sets/get-cognate-sets-list.function'
 import { CognateSetTable } from '@/features/cognate-set-table'
 
 export const Route = createFileRoute('/cognate-sets/')({
   component: RouteComponent,
   loader: async () => {
-    const data = await getCognateSetListFn()
+    const data = await getCognateSetsListFn()
 
     if (!data) throw new Error('No data found!')
 

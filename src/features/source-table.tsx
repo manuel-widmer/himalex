@@ -5,7 +5,7 @@ import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
 import { ArrowRight } from 'lucide-react'
-import { type Source } from '../server/functions/get-all-citations.function'
+import { type Source } from '../server/functions/citations/get-citations-list.function'
 
 const columnHelpers = makeColumnHelper<Source>()
 

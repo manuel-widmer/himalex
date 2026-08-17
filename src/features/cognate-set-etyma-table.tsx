@@ -6,7 +6,7 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { Etymon } from '../server/functions/get-lexical-items-by-language-id.function'
+import type { Etymon } from '../server/functions/lexical-items/get-lexical-items-by-language-id.function'
 const columnHelpers = makeColumnHelper<Etymon>()
 
 type CognateSetEtymaTableProps = {

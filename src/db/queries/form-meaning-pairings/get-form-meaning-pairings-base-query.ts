@@ -1,4 +1,4 @@
-import { and, eq, inArray } from 'drizzle-orm'
+import { eq } from 'drizzle-orm'
 
 import { db } from '@/db'
 import {
@@ -12,21 +12,20 @@ import {
   sources,
 } from '@/db/schema'
 
-export async function getPwhAndPstByCognateSetId(cognateSetId: number) {
+export function getFormMeaningPairingsBaseQuery() {
   return db
     .select({
-      id: lexicalItems.id,
-      form: forms.form,
-      gloss: meanings.gloss,
       cognateSetId: cognateSetMembers.cognateSetsId,
+      membershipStatus: cognateSetMembers.membershipStatus,
       stedtId: cognateSets.stedtId,
+
+      form: forms.form,
 
       languageId: languages.id,
       languageAbbreviation: languages.abbreviation,
       languageName: languages.name,
 
-      bibkey: sources.bibkey,
-
+      id: lexicalItems.id,
       notes: lexicalItems.notes,
       etymologicalRemark: lexicalItems.etymologicalRemarks,
       etymologicalStatus: lexicalItems.etymologicalStatus,
@@ -34,7 +33,9 @@ export async function getPwhAndPstByCognateSetId(cognateSetId: number) {
       reconstructionStatus: lexicalItems.reconstructionStatus,
       partOfSpeech: lexicalItems.partOfSpeech,
 
-      membershipStatus: cognateSetMembers.membershipStatus,
+      gloss: meanings.gloss,
+
+      bibkey: sources.bibkey,
     })
     .from(cognateSetMembers)
     .innerJoin(
@@ -50,14 +51,8 @@ export async function getPwhAndPstByCognateSetId(cognateSetId: number) {
     )
     .innerJoin(forms, eq(forms.id, formMeaningPairings.formsId))
     .innerJoin(meanings, eq(meanings.id, formMeaningPairings.meaningsId))
-    .where(
-      and(
-        eq(cognateSetMembers.cognateSetsId, cognateSetId),
-        inArray(languages.abbreviation, ['PWH', 'PST']),
-      ),
-    )
 }
 
-export type EtymonRow = Awaited<
-  ReturnType<typeof getPwhAndPstByCognateSetId>
+export type FormMeainingPairingRow = Awaited<
+  ReturnType<typeof getFormMeaningPairingsBaseQuery>
 >[number]

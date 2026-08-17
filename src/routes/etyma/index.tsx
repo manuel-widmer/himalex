@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getLexicalItemsFn } from '@/server/functions/get-lexical-items.function'
+import { getLexicalItemsFn } from '@/server/functions/lexical-items/get-lexical-items.function'
 import { LexicalItemsTable } from '@/features/lexical-items-table'
 
 export const Route = createFileRoute('/etyma/')({

@@ -128,7 +128,7 @@ export const lexicalItems = pgTable('lexical_items', {
   partOfSpeech: partOfSpeech('part_of_speech'),
   etymologicalRemarks: text('etymological_remarks'),
   reconstructionStatus: reconstructionStatus('reconstruction_status'),
-  etymologicalStatus: etymologicalStatus('etymologica_status'),
+  etymologicalStatus: etymologicalStatus('etymological_status'),
   etymologicalSource: text('etymological_source'),
   notes: text('notes'),
   sourceId: integer('source_id')

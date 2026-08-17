@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
-import { getLanguages } from '@/db/queries/get-languages'
+import { getLanguages } from '@/db/queries/languages/get-languages'
 
-export const getLanguagesFn = createServerFn({ method: 'GET' }).handler(
+export const getLanguagesListFn = createServerFn({ method: 'GET' }).handler(
   async () => {
     const languages = await getLanguages()
 
