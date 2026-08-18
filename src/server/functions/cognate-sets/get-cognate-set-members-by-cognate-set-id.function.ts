@@ -2,16 +2,16 @@
 
 import { createServerFn } from '@tanstack/react-start'
 
-import { getCognateSetDetails } from '@/server/services/get-cognate-set-details'
+import { getCognateSetMembers } from '@/server/services/get-cognate-set-members'
 
-export const getLexicalItemsByCognateSetIdFn = createServerFn({
+export const getCognateSetMembersByCognateSetIdFn = createServerFn({
   method: 'GET',
 })
   .inputValidator((data: { cognateSetId: number }) => data)
   .handler(async ({ data }) => {
-    return getCognateSetDetails(data.cognateSetId)
+    return getCognateSetMembers(data.cognateSetId)
   })
 
 export type GetCognateSetDetailsResult = Awaited<
-  ReturnType<typeof getLexicalItemsByCognateSetIdFn>
+  ReturnType<typeof getCognateSetMembersByCognateSetIdFn>
 >

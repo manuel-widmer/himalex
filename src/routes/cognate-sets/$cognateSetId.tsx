@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { getLexicalItemsByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-details-by-cognate-set-id.function'
+import { getCognateSetMembersByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-members-by-cognate-set-id.function'
 import { CognateSetEtymaTable } from '@/features/cognate-set-etyma-table'
 import { ArrowRight } from 'lucide-react'
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: ({ params }) =>
-    getLexicalItemsByCognateSetIdFn({
+    getCognateSetMembersByCognateSetIdFn({
       data: {
         cognateSetId: Number(params.cognateSetId),
       },
@@ -22,7 +22,7 @@ function RouteComponent() {
     <main className="space-y-4 p-6">
       {data.pwh && (
         <h1 className="text-3xl font-bold">
-          #{data.pwh[0].cognateSetIds} - PWH {data.pwh[0].forms} '
+          Cognate set #{data.pwh[0].cognateSetIds} - PWH {data.pwh[0].forms} '
           {data.pwh[0].gloss}'
         </h1>
       )}

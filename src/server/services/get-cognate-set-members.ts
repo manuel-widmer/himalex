@@ -8,7 +8,7 @@ import { aggregateFormMeainingPairingsToLexicalItems } from '../mappers/aggregat
 const PWWH_LANGUAGE_ID = 3 // Proto-Western West Himalayish
 const PEWH_LANGUAGE_ID = 4 // Proto-Eastern West Himalayish
 
-export async function getCognateSetDetails(cognateSetId: number) {
+export async function getCognateSetMembers(cognateSetId: number) {
   const [pwhRows, westernRows, easternRows] = await Promise.all([
     getPwhFormMeaningPairingsByCognateSetId(cognateSetId),
 
@@ -54,4 +54,4 @@ export async function getCognateSetDetails(cognateSetId: number) {
   }
 }
 
-export type CognateSetDetails = Awaited<ReturnType<typeof getCognateSetDetails>>
+export type CognateSetDetails = Awaited<ReturnType<typeof getCognateSetMembers>>
