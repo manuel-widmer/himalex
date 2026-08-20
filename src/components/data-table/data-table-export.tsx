@@ -1,6 +1,7 @@
+import { Download } from 'lucide-react'
+
 import { Button } from '../ui/button'
 import type { Table } from '@tanstack/react-table'
-import { Download } from 'lucide-react'
 
 export function Export<T>({ table }: { table: Table<T> }) {
   if (!table.options.enableExport) return null

@@ -1,7 +1,12 @@
-import { EtymologicalStatus } from '@/db/schema'
-import { Badge } from './badge'
 import React from 'react'
+
+import { Badge } from './badge'
+import type { EtymologicalStatus } from '@/db/schema'
 import { cn } from '@/lib/utils'
+
+
+
+
 
 const config: Record<EtymologicalStatus, { color: string }> = {
   genuine: {

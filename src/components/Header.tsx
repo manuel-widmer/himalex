@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
-
-import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { useState } from 'react'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -77,7 +76,7 @@ export default function Header() {
           </Link>
 
           <Link
-            to="/etyma"
+            to="/lexical-items"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3 p-3 rounded-lg hover:bg-sky-900 transition-colors mb-2"
             activeProps={{
@@ -85,7 +84,7 @@ export default function Header() {
                 'flex items-center gap-3 p-3 rounded-lg bg-sky-700 hover:bg-sky-800 transition-colors mb-2',
             }}
           >
-            <span className="font-medium">Etyma</span>
+            <span className="font-medium">Lexical items</span>
           </Link>
 
           <Link

@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/consistent-type-definitions */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-empty-object-type */
+ 
+ 
+ 
 import type { RowData } from "@tanstack/react-table";
 
 import type { ColumnConfigurationOptions } from "./features/column-configuration";

@@ -25,7 +25,3 @@ export const getLexicalItemsByLanguageIdFn = createServerFn({
       }
     })
   })
-
-export type Etymon = Awaited<
-  ReturnType<typeof getLexicalItemsByLanguageIdFn>
->[number]

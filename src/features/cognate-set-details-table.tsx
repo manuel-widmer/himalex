@@ -6,11 +6,12 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { Etymon } from '../server/functions/lexical-items/get-lexical-items-by-language-id.function'
-const columnHelpers = makeColumnHelper<Etymon>()
+import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items.function'
 
-type CognateSetEtymaTableProps = {
-  etyma: Etymon[]
+const columnHelpers = makeColumnHelper<LexicalItem>()
+
+type CognateSetDetailsTableProps = {
+  lexicalItems: Array<LexicalItem>
 }
 
 const columns = [
@@ -21,7 +22,9 @@ const columns = [
     id: 'forms',
     header: 'Forms',
     filterFn: 'includesString',
-    cell: ({ row }) => row.original.forms.join(', '),
+    cell: ({ row }) => (
+      <span className="font-linguistic">{row.original.forms.join(', ')}</span>
+    ),
   }),
   columnHelpers.string('gloss', {
     header: 'Gloss',
@@ -53,11 +56,13 @@ const columns = [
   }),
 ]
 
-export function CognateSetEtymaTable({ etyma }: CognateSetEtymaTableProps) {
-  const table = useDataTable<Etymon>({
-    data: etyma,
+export function CognateSetDetailsTable({
+  lexicalItems,
+}: CognateSetDetailsTableProps) {
+  const table = useDataTable<LexicalItem>({
+    data: lexicalItems,
     columns,
-    tableName: 'language-etyma',
+    tableName: 'cognate-set-details',
     enableGlobalFilter: false,
     enableColumnConfiguration: false,
     enableExport: false,

@@ -1,5 +1,16 @@
 'use no memo'
 
+import { flexRender } from '@tanstack/react-table'
+import cn from 'clsx'
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+} from 'lucide-react'
+import { useLayoutEffect, useState } from 'react'
+
 import { Button } from '../ui/button'
 import {
   Table,
@@ -9,24 +20,14 @@ import {
   TableHeader,
   TableRow,
 } from '../ui/table'
-import {
-  type ColumnDef,
-  flexRender,
-  type Header,
-  type Table as ReactTable,
-} from '@tanstack/react-table'
-import cn from 'clsx'
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsUpDown,
-  ChevronUp,
-} from 'lucide-react'
-import { useLayoutEffect, useState } from 'react'
 import { TableConfiguration } from './data-table-configuration'
 import { Export } from './data-table-export'
 import { GlobalFilter } from './data-table-global-filter'
+import type {
+  ColumnDef,
+  Header,
+  Table as ReactTable,
+} from '@tanstack/react-table'
 
 export function DataTable<T>({
   hidePagination,
@@ -37,12 +38,6 @@ export function DataTable<T>({
   nonSticky?: boolean
   table: ReactTable<T>
 }) {
-  console.log('DataTable received table:', table)
-
-  if (!table) {
-    throw new Error('DataTable was rendered without a table prop')
-  }
-
   const [headerHeight, setHeaderHeight] = useState(0)
 
   const hasFilteredData = table.getFilteredRowModel().rows.length > 0
@@ -182,7 +177,7 @@ type PaginationItem = number | 'ellipsis'
 function getPaginationItems(
   pageIndex: number,
   pageCount: number,
-): PaginationItem[] {
+): Array<PaginationItem> {
   const currentPage = pageIndex + 1
 
   if (pageCount <= 7) {

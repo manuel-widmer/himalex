@@ -8,11 +8,13 @@ type ParsedBibEntry = {
 }
 
 type BibtexParser = {
-  toJSON(input: string): ParsedBibEntry[]
+  toJSON: (input: string) => Array<ParsedBibEntry>
 }
 
 const require = createRequire(import.meta.url)
 
+// This dependency is CommonJS-only, so it must be loaded through Node's interop API.
+// eslint-disable-next-line import/no-commonjs
 const bibtexParser = require('@orcid/bibtex-parse-js') as BibtexParser
 
 type Person = {
@@ -24,8 +26,8 @@ type Person = {
 type BibEntry = {
   id: string
   type: string
-  author?: Person[]
-  editor?: Person[]
+  author?: Array<Person>
+  editor?: Array<Person>
   year?: string
   title?: string
   containerTitle?: string
@@ -41,7 +43,10 @@ export type FormattedCitation = {
   fullCitation: string
 }
 
-const bibliographyPath = new URL('../../data/bibliography/wh.bib', import.meta.url)
+const bibliographyPath = new URL(
+  '../../data/bibliography/wh.bib',
+  import.meta.url,
+)
 
 let citationIndexPromise:
   | Promise<ReadonlyMap<string, FormattedCitation>>
@@ -58,7 +63,7 @@ function getTag(
   return tags[name.toUpperCase()] ?? tags[name.toLowerCase()]
 }
 
-function splitPeople(value: string | undefined): Person[] | undefined {
+function splitPeople(value: string | undefined): Array<Person> | undefined {
   if (!value) {
     return undefined
   }
@@ -202,7 +207,7 @@ function formatAdditionalPerson(person: Person): string {
 }
 
 function formatPeople(
-  people: Person[] | undefined,
+  people: Array<Person> | undefined,
   style: 'author' | 'editor',
 ): string {
   if (!people?.length) {
@@ -233,7 +238,7 @@ function getShortPersonName(person: Person): string {
   return person.family ?? person.literal ?? 'Anonymous'
 }
 
-function formatShortAuthors(authors: Person[] | undefined): string {
+function formatShortAuthors(authors: Array<Person> | undefined): string {
   if (!authors?.length) {
     return 'Anonymous'
   }
@@ -307,10 +312,7 @@ function formatArticle(entry: BibEntry): string {
   const authors = formatPeople(entry.author, 'author')
   const pages = normalizePages(entry.pages)
 
-  const volumeAndPages = [
-    entry.volume,
-    pages ? `: ${pages}` : undefined,
-  ]
+  const volumeAndPages = [entry.volume, pages ? `: ${pages}` : undefined]
     .filter(Boolean)
     .join('')
 
@@ -389,7 +391,7 @@ export async function getCitation(
   return citationIndex.get(bibkey) ?? citationIndex.get(bibkey.toUpperCase())
 }
 
-export async function getAllCitations(): Promise<FormattedCitation[]> {
+export async function getAllCitations(): Promise<Array<FormattedCitation>> {
   const citationIndex = await getCitationIndex()
 
   return Array.from(citationIndex.values()).sort((a, b) =>

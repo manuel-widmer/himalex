@@ -11,11 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SourcesIndexRouteImport } from './routes/sources/index'
+import { Route as LexicalItemsIndexRouteImport } from './routes/lexical-items/index'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
-import { Route as EtymaIndexRouteImport } from './routes/etyma/index'
 import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
 import { Route as SourcesSourceIdRouteImport } from './routes/sources/$sourceId'
-import { Route as EtymaLanguageIdRouteImport } from './routes/etyma/$languageId'
+import { Route as LexicalItemsLanguageIdRouteImport } from './routes/lexical-items/$languageId'
 import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,14 +28,14 @@ const SourcesIndexRoute = SourcesIndexRouteImport.update({
   path: '/sources/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LexicalItemsIndexRoute = LexicalItemsIndexRouteImport.update({
+  id: '/lexical-items/',
+  path: '/lexical-items/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LanguagesIndexRoute = LanguagesIndexRouteImport.update({
   id: '/languages/',
   path: '/languages/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EtymaIndexRoute = EtymaIndexRouteImport.update({
-  id: '/etyma/',
-  path: '/etyma/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CognateSetsIndexRoute = CognateSetsIndexRouteImport.update({
@@ -48,9 +48,9 @@ const SourcesSourceIdRoute = SourcesSourceIdRouteImport.update({
   path: '/sources/$sourceId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EtymaLanguageIdRoute = EtymaLanguageIdRouteImport.update({
-  id: '/etyma/$languageId',
-  path: '/etyma/$languageId',
+const LexicalItemsLanguageIdRoute = LexicalItemsLanguageIdRouteImport.update({
+  id: '/lexical-items/$languageId',
+  path: '/lexical-items/$languageId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CognateSetsCognateSetIdRoute = CognateSetsCognateSetIdRouteImport.update({
@@ -62,32 +62,32 @@ const CognateSetsCognateSetIdRoute = CognateSetsCognateSetIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
-  '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
+  '/lexical-items': typeof LexicalItemsIndexRoute
   '/sources': typeof SourcesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
-  '/etyma': typeof EtymaIndexRoute
   '/languages': typeof LanguagesIndexRoute
+  '/lexical-items': typeof LexicalItemsIndexRoute
   '/sources': typeof SourcesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
-  '/etyma/$languageId': typeof EtymaLanguageIdRoute
+  '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
   '/cognate-sets/': typeof CognateSetsIndexRoute
-  '/etyma/': typeof EtymaIndexRoute
   '/languages/': typeof LanguagesIndexRoute
+  '/lexical-items/': typeof LexicalItemsIndexRoute
   '/sources/': typeof SourcesIndexRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +95,42 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/etyma/$languageId'
+    | '/lexical-items/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets'
-    | '/etyma'
     | '/languages'
+    | '/lexical-items'
     | '/sources'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/etyma/$languageId'
+    | '/lexical-items/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets'
-    | '/etyma'
     | '/languages'
+    | '/lexical-items'
     | '/sources'
   id:
     | '__root__'
     | '/'
     | '/cognate-sets/$cognateSetId'
-    | '/etyma/$languageId'
+    | '/lexical-items/$languageId'
     | '/sources/$sourceId'
     | '/cognate-sets/'
-    | '/etyma/'
     | '/languages/'
+    | '/lexical-items/'
     | '/sources/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
-  EtymaLanguageIdRoute: typeof EtymaLanguageIdRoute
+  LexicalItemsLanguageIdRoute: typeof LexicalItemsLanguageIdRoute
   SourcesSourceIdRoute: typeof SourcesSourceIdRoute
   CognateSetsIndexRoute: typeof CognateSetsIndexRoute
-  EtymaIndexRoute: typeof EtymaIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
+  LexicalItemsIndexRoute: typeof LexicalItemsIndexRoute
   SourcesIndexRoute: typeof SourcesIndexRoute
 }
 
@@ -150,18 +150,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lexical-items/': {
+      id: '/lexical-items/'
+      path: '/lexical-items'
+      fullPath: '/lexical-items'
+      preLoaderRoute: typeof LexicalItemsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/languages/': {
       id: '/languages/'
       path: '/languages'
       fullPath: '/languages'
       preLoaderRoute: typeof LanguagesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/etyma/': {
-      id: '/etyma/'
-      path: '/etyma'
-      fullPath: '/etyma'
-      preLoaderRoute: typeof EtymaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cognate-sets/': {
@@ -178,11 +178,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcesSourceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/etyma/$languageId': {
-      id: '/etyma/$languageId'
-      path: '/etyma/$languageId'
-      fullPath: '/etyma/$languageId'
-      preLoaderRoute: typeof EtymaLanguageIdRouteImport
+    '/lexical-items/$languageId': {
+      id: '/lexical-items/$languageId'
+      path: '/lexical-items/$languageId'
+      fullPath: '/lexical-items/$languageId'
+      preLoaderRoute: typeof LexicalItemsLanguageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cognate-sets/$cognateSetId': {
@@ -198,11 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
-  EtymaLanguageIdRoute: EtymaLanguageIdRoute,
+  LexicalItemsLanguageIdRoute: LexicalItemsLanguageIdRoute,
   SourcesSourceIdRoute: SourcesSourceIdRoute,
   CognateSetsIndexRoute: CognateSetsIndexRoute,
-  EtymaIndexRoute: EtymaIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,
+  LexicalItemsIndexRoute: LexicalItemsIndexRoute,
   SourcesIndexRoute: SourcesIndexRoute,
 }
 export const routeTree = rootRouteImport

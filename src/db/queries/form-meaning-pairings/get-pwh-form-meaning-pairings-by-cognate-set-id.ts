@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 
-import { languages, cognateSetMembers } from '@/db/schema'
 import { getFormMeaningPairingsBaseQuery } from './get-form-meaning-pairings-base-query'
+import { cognateSetMembers,languages } from '@/db/schema'
 
 export async function getPwhFormMeaningPairingsByCognateSetId(
   cognateSetId: number,

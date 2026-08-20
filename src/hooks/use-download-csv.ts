@@ -15,8 +15,8 @@ export function useDownloadCsv() {
   const { enqueueSnackbar } = useSnackbar()
 
   return function download(props: {
-    columns: { header: string; key: string }[]
-    data: Record<string, null | number | string | undefined>[]
+    columns: Array<{ header: string; key: string }>
+    data: Array<Record<string, null | number | string | undefined>>
     filename: string
   }) {
     const headerRow = props.columns

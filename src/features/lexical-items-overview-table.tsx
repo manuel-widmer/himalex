@@ -7,10 +7,11 @@ import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
 import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items.function'
+
 const columnHelpers = makeColumnHelper<LexicalItem>()
 
-type LexicalItemsTableProp = {
-  lexicalItems: LexicalItem[]
+type LexicalItemsOverviewTableProp = {
+  lexicalItems: Array<LexicalItem>
 }
 
 const columns = [
@@ -23,6 +24,13 @@ const columns = [
     {
       id: 'forms',
       header: 'Forms',
+      cell: ({ row }) => (
+        <span className="font-linguistic">
+          {row.original.forms.join(
+            row.original.languageAbbreviation === 'PST' ? ' ⪤ ' : ' ~ ',
+          )}
+        </span>
+      ),
     },
   ),
   columnHelpers.string('gloss', {
@@ -47,7 +55,9 @@ const columns = [
   }),
 ]
 
-export function LexicalItemsTable({ lexicalItems }: LexicalItemsTableProp) {
+export function LexicalItemsOverviewTable({
+  lexicalItems,
+}: LexicalItemsOverviewTableProp) {
   const table = useDataTable<LexicalItem>({
     data: lexicalItems,
     columns,

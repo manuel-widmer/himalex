@@ -6,39 +6,18 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { CognateSetListItem } from '../server/functions/cognate-sets/get-cognate-sets-list.function'
+import type { CognateSetListItem } from '../server/functions/cognate-sets/get-cognate-set-list.function'
+
 const columnHelpers = makeColumnHelper<CognateSetListItem>()
 
-type CognateSetTableProps = {
-  etyma: CognateSetListItem[]
+type CognateSetOverviewTableProps = {
+  cognateSets: Array<CognateSetListItem>
 }
 
 const columns = [
-  columnHelpers.string((row) => row.pwhForms?.join(' ~ ') ?? '', {
-    id: 'pwhForms',
-    header: 'PWH form',
-  }),
-  columnHelpers.string(
-    (row) => row.pwhMeanings?.filter(Boolean).join(' ⪤ ') ?? '',
-    {
-      id: 'pwhGloss',
-      header: 'PWH gloss',
-    },
-  ),
-  columnHelpers.string((row) => row.pstForms?.join(' ') ?? '', {
-    id: 'pstForms',
-    header: 'PST form',
-  }),
-  columnHelpers.string(
-    (row) => row.pstMeanings?.filter(Boolean).join(' ') ?? '',
-    {
-      id: 'pstGloss',
-      header: 'PST gloss',
-    },
-  ),
   columnHelpers.array((row) => [row.cognateSetId], {
     id: 'cognateSets',
-    header: 'Cognate sets',
+    header: 'Cognate set',
     cell: ({ row }) => (
       <div className="flex flex-wrap gap-2">
         <Link
@@ -54,11 +33,39 @@ const columns = [
       </div>
     ),
   }),
+  columnHelpers.string((row) => row.pwhForms.join(' ~ '), {
+    id: 'pwhForms',
+    header: 'PWH form',
+    cell: ({ row }) => (
+      <span className="font-linguistic">
+        {row.original.pwhForms.join(' ~ ')}
+      </span>
+    ),
+  }),
+  columnHelpers.string((row) => row.pwhMeanings.filter(Boolean).join(' ⪤ '), {
+    id: 'pwhGloss',
+    header: 'PWH gloss',
+  }),
+  columnHelpers.string((row) => row.pstForms.join(' ~ '), {
+    id: 'pstForms',
+    header: 'PST form',
+    cell: ({ row }) => (
+      <span className="font-linguistic">
+        {row.original.pstForms.join(' ~ ')}
+      </span>
+    ),
+  }),
+  columnHelpers.string((row) => row.pstMeanings.filter(Boolean).join(' ⪤ '), {
+    id: 'pstGloss',
+    header: 'PST gloss',
+  }),
 ]
 
-export function CognateSetTable({ etyma }: CognateSetTableProps) {
+export function CognateSetOverviewTable({
+  cognateSets,
+}: CognateSetOverviewTableProps) {
   const table = useDataTable<CognateSetListItem>({
-    data: etyma,
+    data: cognateSets,
     columns,
     tableName: 'cognate-sets',
     enableGlobalFilter: true,

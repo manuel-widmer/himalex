@@ -1,7 +1,7 @@
 import { desc, eq } from 'drizzle-orm'
 
-import { languages, lexicalItems } from '@/db/schema'
 import { getFormMeaningPairingsBaseQuery } from './get-form-meaning-pairings-base-query'
+import { languages, lexicalItems } from '@/db/schema'
 
 export function getFormMeainingPairingsByLanguageId(languageId: number) {
   return getFormMeaningPairingsBaseQuery()

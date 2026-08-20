@@ -1,26 +1,30 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { getCognateSetsListFn } from '@/server/functions/cognate-sets/get-cognate-sets-list.function'
-import { CognateSetTable } from '@/features/cognate-set-table'
+
+import { CognateSetOverviewTable } from '@/features/cognate-set-overview-table'
+import { getCognateSetsListFn } from '@/server/functions/cognate-sets/get-cognate-set-list.function'
 
 export const Route = createFileRoute('/cognate-sets/')({
   component: RouteComponent,
   loader: async () => {
     const data = await getCognateSetsListFn()
 
-    if (!data) throw new Error('No data found!')
-
     return data
   },
 })
 
 function RouteComponent() {
-  const etyma = Route.useLoaderData()
+  const cognateSets = Route.useLoaderData()
 
   return (
     <main className="space-y-4 p-6">
       <h1 className="text-2xl font-bold">Cognate sets</h1>
-
-      <CognateSetTable etyma={etyma} />
+      <p>
+        This table offers an overview of all cognate sets stored in the
+        database. They are represented here as a PWH reconstruction together
+        with its (potential) ancestral form in PST. Click on a cognate set ID to
+        be taken to the a detail view of the relevant cognate set.
+      </p>
+      <CognateSetOverviewTable cognateSets={cognateSets} />
     </main>
   )
 }

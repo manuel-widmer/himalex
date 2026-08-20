@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 
 import { getFormMeaningPairingsBaseQuery } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-base-query'
-import { getCitationIndex } from '@/server/services/bibliography'
 import { aggregateFormMeainingPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaining-pairings-to-lexical-items'
+import { getCitationIndex } from '@/server/services/bibliography'
 
 export const getLexicalItemsFn = createServerFn({ method: 'GET' }).handler(
   async () => {

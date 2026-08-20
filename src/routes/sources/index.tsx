@@ -1,6 +1,7 @@
-import { getCitationsListFn } from '@/server/functions/citations/get-citations-list.function'
 import { createFileRoute } from '@tanstack/react-router'
-import { SourceTable } from '@/features/source-table'
+
+import { SourceOverviewTable } from '@/features/source-overview-table'
+import { getCitationsListFn } from '@/server/functions/citations/get-citations-list.function'
 
 export const Route = createFileRoute('/sources/')({
   component: RouteComponent,
@@ -14,7 +15,7 @@ function RouteComponent() {
     <main className="space-y-4 p-6">
       <h1 className="text-2xl font-bold">Languages</h1>
 
-      <SourceTable sources={sources} />
+      <SourceOverviewTable sources={sources} />
     </main>
   )
 }

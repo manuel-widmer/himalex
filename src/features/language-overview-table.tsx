@@ -1,16 +1,17 @@
 'use no memo'
 
+import { ArrowRight } from 'lucide-react'
+
 import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import { ArrowRight } from 'lucide-react'
-import { type Language } from '../server/functions/languages/get-languages-list.function'
+import type {Language} from '../server/functions/languages/get-languages-list.function';
 
 const columnHelpers = makeColumnHelper<Language>()
 
 type LanguageTableProps = {
-  languages: Language[]
+  languages: Array<Language>
 }
 
 export function LanguageTable({ languages }: LanguageTableProps) {
@@ -23,7 +24,7 @@ export function LanguageTable({ languages }: LanguageTableProps) {
       header: 'Name',
       cell: ({ row }) => (
         <Link
-          to="/etyma/$languageId"
+          to="/lexical-items/$languageId"
           params={{
             languageId: String(row.original.id),
           }}

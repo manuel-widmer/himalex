@@ -1,4 +1,5 @@
 import { asc } from 'drizzle-orm'
+
 import { db } from '@/db/index'
 import { languages } from '@/db/schema'
 

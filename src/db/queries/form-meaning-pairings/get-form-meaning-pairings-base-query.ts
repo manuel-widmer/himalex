@@ -24,6 +24,7 @@ export function getFormMeaningPairingsBaseQuery() {
       languageId: languages.id,
       languageAbbreviation: languages.abbreviation,
       languageName: languages.name,
+      languageStatus: languages.languageStatus,
 
       id: lexicalItems.id,
       notes: lexicalItems.notes,

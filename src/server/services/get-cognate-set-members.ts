@@ -1,9 +1,8 @@
-import { getFormMeainingPairingsByCognateSetIdAndAncestry } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-ancestry'
+import { aggregateFormMeainingPairingsToLexicalItems } from '../mappers/aggregate-form-meaining-pairings-to-lexical-items'
 import { getCognateSetIdsByLexicalItemId } from '@/db/queries/cognate-sets/get-cognate-set-ids-by-lexical-item-id'
+import { getFormMeainingPairingsByCognateSetIdAndAncestry } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-ancestry'
 import { getPstFormMeainingPairingsByCognateSetIds } from '@/db/queries/form-meaning-pairings/get-pst-form-meaning-pairings-by-cognate-set-id'
 import { getPwhFormMeaningPairingsByCognateSetId } from '@/db/queries/form-meaning-pairings/get-pwh-form-meaning-pairings-by-cognate-set-id'
-
-import { aggregateFormMeainingPairingsToLexicalItems } from '../mappers/aggregate-form-meaining-pairings-to-lexical-items'
 
 const PWWH_LANGUAGE_ID = 3 // Proto-Western West Himalayish
 const PEWH_LANGUAGE_ID = 4 // Proto-Eastern West Himalayish
@@ -29,14 +28,10 @@ export async function getCognateSetMembers(cognateSetId: number) {
     aggregateFormMeainingPairingsToLexicalItems(easternRows),
   ])
 
-  let pst
-  if (pwh) {
-    const cognateSetRows = await getCognateSetIdsByLexicalItemId(pwh[0].id)
-    const cognateSetIds = cognateSetRows.map((row) => row.cognateSetId)
-    const pstRows =
-      await getPstFormMeainingPairingsByCognateSetIds(cognateSetIds)
-    pst = await aggregateFormMeainingPairingsToLexicalItems(pstRows)
-  }
+  const cognateSetRows = await getCognateSetIdsByLexicalItemId(pwh[0].id)
+  const cognateSetIds = cognateSetRows.map((row) => row.cognateSetId)
+  const pstRows = await getPstFormMeainingPairingsByCognateSetIds(cognateSetIds)
+  const pst = await aggregateFormMeainingPairingsToLexicalItems(pstRows)
 
   return {
     pwh,

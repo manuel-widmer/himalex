@@ -21,7 +21,7 @@ export function accessorNullishToUndefined<T>(accessor: Accessor<T>) {
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export function idFromOptions(options?: ColumnOptions<any>) {
   if (!options) return;
 

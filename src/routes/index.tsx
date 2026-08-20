@@ -1,12 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link,createFileRoute  } from '@tanstack/react-router'
 import {
   Asterisk,
+  BookOpen,
   CaseSensitive,
   Languages,
   Quote,
-  BookOpen,
 } from 'lucide-react'
-import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -26,9 +25,9 @@ function App() {
     },
     {
       icon: <CaseSensitive className="w-12 h-12 text-sky-950" />,
-      link: '/etyma',
-      title: 'Etyma',
-      description: 'Take me to an overview of all etyma.',
+      link: '/lexical-items',
+      title: 'Lexical items',
+      description: 'Take me to an overview of all lexical items.',
     },
     {
       icon: <BookOpen className="w-12 h-12 text-sky-950" />,

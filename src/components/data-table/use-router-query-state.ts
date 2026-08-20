@@ -1,4 +1,8 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
+import { useState } from 'react'
+import { z } from 'zod'
+
+import { defaultPageSize } from './config'
 import type {
   ColumnFiltersState,
   InitialTableState,
@@ -8,10 +12,6 @@ import type {
   Updater,
   VisibilityState,
 } from '@tanstack/react-table'
-import { useState } from 'react'
-import { z } from 'zod'
-
-import { defaultPageSize } from './config'
 
 const searchStateSchema = z.object({
   filters: z.array(
@@ -120,10 +120,10 @@ export function useRouterQueryState({
   const saveStateToUrl = (state: Partial<SearchState>) => {
     void navigate({
       replace: true,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+       
       search: ((prev: Record<string, unknown>) => {
         return { ...prev, ...state }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
       }) as any,
     })
   }

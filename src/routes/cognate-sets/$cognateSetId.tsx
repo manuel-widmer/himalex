@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-
-import { getCognateSetMembersByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-members-by-cognate-set-id.function'
-import { CognateSetEtymaTable } from '@/features/cognate-set-etyma-table'
 import { ArrowRight } from 'lucide-react'
+
+import { CognateSetDetailsTable } from '@/features/cognate-set-details-table'
+import { getCognateSetMembersByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-members-by-cognate-set-id.function'
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: ({ params }) =>
@@ -20,24 +20,25 @@ function RouteComponent() {
 
   return (
     <main className="space-y-4 p-6">
-      {data.pwh && (
-        <h1 className="text-3xl font-bold">
-          Cognate set #{data.pwh[0].cognateSetIds} - PWH {data.pwh[0].forms} '
-          {data.pwh[0].gloss}'
-        </h1>
-      )}
-      {data.western.reconstruction && (
-        <section className="mb-8">
-          {data.pwh && (
-            <h2 className="text-2xl font-bold">
-              PWWH {data.western.reconstruction.forms} '
-              {data.western.reconstruction.gloss}'
-            </h2>
-          )}
+      <h1 className="text-3xl font-bold">
+        Cognate set #{data.pwh[0].cognateSetIds} - PWH {data.pwh[0].forms} '
+        {data.pwh[0].gloss}'
+      </h1>
+      <p>
+        This view offers an overview of all attested reflexes of PWH{' '}
+        {data.pwh[0].forms} '{data.pwh[0].gloss}' in WWH and EWH languages and –
+        if present – its (potential) ancenstral form in PST.
+      </p>
+      <section className="mb-8">
+        {data.western.reconstruction && (
+          <h2 className="text-2xl font-bold">
+            PWWH {data.western.reconstruction.forms} '
+            {data.western.reconstruction.gloss}'
+          </h2>
+        )}
 
-          <CognateSetEtymaTable etyma={data.western.reflexes} />
-        </section>
-      )}
+        <CognateSetDetailsTable lexicalItems={data.western.reflexes} />
+      </section>
       {data.eastern.reconstruction && (
         <section className="mb-8">
           <h2 className="text-2xl font-bold">
@@ -45,16 +46,14 @@ function RouteComponent() {
             {data.eastern.reconstruction.gloss}'
           </h2>
 
-          <CognateSetEtymaTable etyma={data.eastern.reflexes} />
+          <CognateSetDetailsTable lexicalItems={data.eastern.reflexes} />
         </section>
       )}
-      {data.pwh && data.pwh[0].notes && (
-        <section>Notes: {data.pwh[0].notes}</section>
-      )}
+      {data.pwh[0].notes && <section>Notes: {data.pwh[0].notes}</section>}{' '}
       <section className="mb-8">
         <h2 className="text-2xl font-bold">Related PST reconstructions</h2>
 
-        {data.pst && data.pst.length > 0 ? (
+        {data.pst.length > 0 ? (
           data.pst.map((pst) => (
             <div key={pst.id} className="flex items-center gap-4">
               <span>

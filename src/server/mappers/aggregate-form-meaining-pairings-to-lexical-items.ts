@@ -2,7 +2,7 @@ import type { FormMeainingPairingRow } from '@/db/queries/form-meaning-pairings/
 import { getCitationIndex } from '@/server/services/bibliography'
 
 export async function aggregateFormMeainingPairingsToLexicalItems(
-  rows: FormMeainingPairingRow[],
+  rows: Array<FormMeainingPairingRow>,
 ) {
   const citationIndex = await getCitationIndex()
 
@@ -10,13 +10,14 @@ export async function aggregateFormMeainingPairingsToLexicalItems(
     number,
     {
       id: number
-      forms: string[]
+      forms: Array<string>
       gloss: string
-      cognateSetIds: number[]
+      cognateSetIds: Array<number>
       stedtId: string | null
       languageAbbreviation: string
       languageName: string
       languageId: number
+      languageStatus: FormMeainingPairingRow['languageStatus']
       bibkey: string
       citation: string
       notes: string | null
@@ -29,27 +30,26 @@ export async function aggregateFormMeainingPairingsToLexicalItems(
   > = {}
 
   for (const row of rows) {
-    if (!lexicalItems[row.id]) {
-      const citation = citationIndex.get(row.bibkey)
+    const citation = citationIndex.get(row.bibkey)
 
-      lexicalItems[row.id] = {
-        id: row.id,
-        forms: [],
-        gloss: row.gloss,
-        cognateSetIds: [],
-        stedtId: row.stedtId ?? null,
-        languageAbbreviation: row.languageAbbreviation,
-        languageName: row.languageName,
-        languageId: row.languageId,
-        bibkey: row.bibkey,
-        citation: citation?.shortCitation ?? row.bibkey,
-        notes: row.notes,
-        etymologicalRemark: row.etymologicalRemark,
-        etymologicalStatus: row.etymologicalStatus,
-        etymologicalSource: row.etymologicalSource,
-        reconstructionStatus: row.reconstructionStatus,
-        partOfSpeech: row.partOfSpeech,
-      }
+    lexicalItems[row.id] = {
+      id: row.id,
+      forms: [],
+      gloss: row.gloss,
+      cognateSetIds: [],
+      stedtId: row.stedtId ?? null,
+      languageAbbreviation: row.languageAbbreviation,
+      languageName: row.languageName,
+      languageId: row.languageId,
+      languageStatus: row.languageStatus,
+      bibkey: row.bibkey,
+      citation: citation?.shortCitation ?? row.bibkey,
+      notes: row.notes,
+      etymologicalRemark: row.etymologicalRemark,
+      etymologicalStatus: row.etymologicalStatus,
+      etymologicalSource: row.etymologicalSource,
+      reconstructionStatus: row.reconstructionStatus,
+      partOfSpeech: row.partOfSpeech,
     }
 
     const lexicalItem = lexicalItems[row.id]
@@ -65,7 +65,3 @@ export async function aggregateFormMeainingPairingsToLexicalItems(
 
   return Object.values(lexicalItems).sort((a, b) => a.id - b.id)
 }
-
-export type Etymon = Awaited<
-  ReturnType<typeof aggregateFormMeainingPairingsToLexicalItems>
->[number]

@@ -1,3 +1,6 @@
+import { Settings } from 'lucide-react'
+import { useState } from 'react'
+
 import { Button } from '../ui/button'
 import { Checkbox } from '../ui/checkbox'
 import {
@@ -7,11 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../ui/dialog'
-import type { Column, Table } from '@tanstack/react-table'
-import { Settings } from 'lucide-react'
-import { useState } from 'react'
-
 import { columnLabel } from './utils/column-label'
+import type { Column, Table } from '@tanstack/react-table'
 
 export function TableConfiguration<T>({ table }: { table: Table<T> }) {
   const [open, setOpen] = useState(false)
@@ -71,8 +71,7 @@ export function TableConfiguration<T>({ table }: { table: Table<T> }) {
         <div className="space-y-3">
           <label className="mb-4 flex items-center gap-2">
             <Checkbox
-              checked={isAllChecked}
-              indeterminate={isIndeterminate}
+              checked={isIndeterminate ? 'indeterminate' : isAllChecked}
               onCheckedChange={toggleAll}
             />
             <span>Select all</span>
@@ -85,10 +84,10 @@ export function TableConfiguration<T>({ table }: { table: Table<T> }) {
                 onCheckedChange={(checked) => {
                   setVisibility((prev) => ({
                     ...prev,
-                    [column.id]: checked,
+                    [column.id]: checked === true,
                   }))
                 }}
-              />
+              />{' '}
               <span>{columnLabel(column, table)}</span>
             </label>
           ))}

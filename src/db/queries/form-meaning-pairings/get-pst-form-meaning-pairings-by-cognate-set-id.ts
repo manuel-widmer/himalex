@@ -1,10 +1,10 @@
 import { and, eq, inArray } from 'drizzle-orm'
 
-import { cognateSetMembers, languages } from '@/db/schema'
 import { getFormMeaningPairingsBaseQuery } from './get-form-meaning-pairings-base-query'
+import { cognateSetMembers, languages } from '@/db/schema'
 
 export function getPstFormMeainingPairingsByCognateSetIds(
-  cognateSetIds: number[],
+  cognateSetIds: Array<number>,
 ) {
   return getFormMeaningPairingsBaseQuery().where(
     and(

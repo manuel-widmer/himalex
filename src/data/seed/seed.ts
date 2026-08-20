@@ -4,11 +4,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { config } from 'dotenv'
 import { sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/node-postgres'
-import { config } from 'dotenv'
 import pg from 'pg'
-
 import {
   cognateSetMembers,
   cognateSets,
@@ -32,7 +31,7 @@ const seedFile =
   process.env.SEED_JSON_PATH ??
   path.join(
     __dirname,
-    'seed-data-extended-updated-tentative-etymological-remarks_v23.json',
+    'seed-data-extended-updated-tentative-etymological-remarks_v25.json',
   )
 
 type SeedData = {

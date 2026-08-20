@@ -10,8 +10,8 @@ import type {
 import type { ReactNode } from "react";
 
 export type ExportData = {
-  columns: { header: string; key: string }[];
-  data: ExportRow[];
+  columns: Array<{ header: string; key: string }>;
+  data: Array<ExportRow>;
 };
 
 export type ExportInstance = {

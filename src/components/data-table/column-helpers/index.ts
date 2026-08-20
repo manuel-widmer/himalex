@@ -1,7 +1,8 @@
 import { createColumnHelper } from '@tanstack/react-table'
-import { makeColumnHelperPrimitives } from './primitives'
+
 import { etymologicalStatus } from './domain/etymological-status'
 import { reconstructionStatus } from './domain/reconstruction-status'
+import { makeColumnHelperPrimitives } from './primitives'
 
 export function makeColumnHelper<T>() {
   const tanstackHelper = createColumnHelper<T>()

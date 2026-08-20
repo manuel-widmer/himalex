@@ -1,7 +1,12 @@
-import { ReconstructionStatus } from '@/db/schema'
-import { Badge } from './badge'
 import React from 'react'
+
+import { Badge } from './badge'
+import type { ReconstructionStatus } from '@/db/schema'
 import { cn } from '@/lib/utils'
+
+
+
+
 
 const config: Record<ReconstructionStatus, { color: string }> = {
   confident: {
