@@ -17,7 +17,6 @@ export function getFormMeaningPairingsBaseQuery() {
     .select({
       cognateSetId: cognateSetMembers.cognateSetsId,
       membershipStatus: cognateSetMembers.membershipStatus,
-      stedtId: cognateSets.stedtId,
 
       form: forms.form,
 
@@ -33,6 +32,7 @@ export function getFormMeaningPairingsBaseQuery() {
       etymologicalSource: lexicalItems.etymologicalSource,
       reconstructionStatus: lexicalItems.reconstructionStatus,
       partOfSpeech: lexicalItems.partOfSpeech,
+      stedtId: lexicalItems.stedtId,
 
       gloss: meanings.gloss,
 
@@ -54,6 +54,6 @@ export function getFormMeaningPairingsBaseQuery() {
     .innerJoin(meanings, eq(meanings.id, formMeaningPairings.meaningsId))
 }
 
-export type FormMeainingPairingRow = Awaited<
+export type FormMeaningPairingRow = Awaited<
   ReturnType<typeof getFormMeaningPairingsBaseQuery>
 >[number]

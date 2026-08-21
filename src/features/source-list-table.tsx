@@ -6,15 +6,15 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type {Source} from '../server/functions/citations/get-citations-list.function';
+import type { Source } from '../server/functions/citations/get-citations-list.function'
 
 const columnHelpers = makeColumnHelper<Source>()
 
-type SourceOverviewTableProps = {
+type SourceListTableProps = {
   sources: Array<Source>
 }
 
-export function SourceOverviewTable({ sources }: SourceOverviewTableProps) {
+export function SourceListTable({ sources }: SourceListTableProps) {
   const columns = [
     columnHelpers.string((row) => row.shortCitation, {
       header: 'Source',

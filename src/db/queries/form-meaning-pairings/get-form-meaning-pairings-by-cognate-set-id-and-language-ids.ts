@@ -1,7 +1,5 @@
 import { and, eq, inArray } from 'drizzle-orm'
 
-
-import { getDescendantLanguageIds } from '../languages/get-descandant-language-ids-by-language-id'
 import { getFormMeaningPairingsBaseQuery } from './get-form-meaning-pairings-base-query'
 import {
   cognateSetMembers,
@@ -10,12 +8,10 @@ import {
   lexicalItems,
 } from '@/db/schema'
 
-export async function getFormMeainingPairingsByCognateSetIdAndAncestry(
+export async function getFormMeaningPairingsByCognateSetIdAndLanguageIds(
   cognateSetId: number,
-  languageId: number,
+  languageIds: Array<number>,
 ) {
-  const languageIds = await getDescendantLanguageIds(languageId)
-
   return getFormMeaningPairingsBaseQuery()
     .where(
       and(

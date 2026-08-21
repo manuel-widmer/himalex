@@ -6,11 +6,11 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items.function'
+import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items-list.function'
 
 const columnHelpers = makeColumnHelper<LexicalItem>()
 
-type LexicalItemsOverviewTableProp = {
+type LexicalItemsListTableProp = {
   lexicalItems: Array<LexicalItem>
 }
 
@@ -55,9 +55,9 @@ const columns = [
   }),
 ]
 
-export function LexicalItemsOverviewTable({
+export function LexicalItemsListTable({
   lexicalItems,
-}: LexicalItemsOverviewTableProp) {
+}: LexicalItemsListTableProp) {
   const table = useDataTable<LexicalItem>({
     data: lexicalItems,
     columns,

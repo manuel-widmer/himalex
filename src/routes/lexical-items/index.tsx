@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { LexicalItemsOverviewTable } from '@/features/lexical-items-overview-table'
-import { getLexicalItemsFn } from '@/server/functions/lexical-items/get-lexical-items.function'
+import { LexicalItemsListTable } from '@/features/lexical-items-list-table'
+import { getLexicalItemsListFn } from '@/server/functions/lexical-items/get-lexical-items-list.function'
 
 export const Route = createFileRoute('/lexical-items/')({
   loader: async () => {
-    const result = await getLexicalItemsFn()
+    const result = await getLexicalItemsListFn()
     return result
   },
   component: RouteComponent,
@@ -21,7 +21,7 @@ export function RouteComponent() {
         This table offers an overview of all lexical items stored in the
         database – both attested and reconstructed.
       </p>
-      <LexicalItemsOverviewTable lexicalItems={data} />
+      <LexicalItemsListTable lexicalItems={data} />
     </main>
   )
 }

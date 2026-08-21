@@ -1,37 +1,51 @@
-import { aggregateFormMeainingPairingsToLexicalItems } from '../mappers/aggregate-form-meaining-pairings-to-lexical-items'
-import { getCognateSetIdsByLexicalItemId } from '@/db/queries/cognate-sets/get-cognate-set-ids-by-lexical-item-id'
-import { getFormMeainingPairingsByCognateSetIdAndAncestry } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-ancestry'
-import { getPstFormMeainingPairingsByCognateSetIds } from '@/db/queries/form-meaning-pairings/get-pst-form-meaning-pairings-by-cognate-set-id'
-import { getPwhFormMeaningPairingsByCognateSetId } from '@/db/queries/form-meaning-pairings/get-pwh-form-meaning-pairings-by-cognate-set-id'
+import { aggregateFormMeaningPairingsToLexicalItems } from '../mappers/aggregate-form-meaning-pairings-to-lexical-items'
+import { getFormMeaningPairingsByCognateSetIdAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-language-ids'
+import { getFormMeaningPairingsByCognateSetIdsAndLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-id'
+import { getFormMeaningPairingsByCognateSetIdAndLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-language-id'
+import { getParentLanguageIdWithDescendantLanguageIds } from '@/db/queries/languages/get-descandant-language-ids-by-language-id'
 
+const PST_LANGUAGE_ID = 1 // Proto-Sino-Tibetan
+const PWH_LANGUAGE_ID = 2 // Proto-West Himalayish
 const PWWH_LANGUAGE_ID = 3 // Proto-Western West Himalayish
 const PEWH_LANGUAGE_ID = 4 // Proto-Eastern West Himalayish
 
 export async function getCognateSetMembers(cognateSetId: number) {
-  const [pwhRows, westernRows, easternRows] = await Promise.all([
-    getPwhFormMeaningPairingsByCognateSetId(cognateSetId),
+  const [wwhLanguageIds, ewhLanguageIds] = await Promise.all([
+    getParentLanguageIdWithDescendantLanguageIds(PWWH_LANGUAGE_ID),
+    getParentLanguageIdWithDescendantLanguageIds(PEWH_LANGUAGE_ID),
+  ])
 
-    getFormMeainingPairingsByCognateSetIdAndAncestry(
+  const [pwhRows, westernRows, easternRows] = await Promise.all([
+    getFormMeaningPairingsByCognateSetIdAndLanguageId(
       cognateSetId,
-      PWWH_LANGUAGE_ID,
+      PWH_LANGUAGE_ID,
     ),
 
-    getFormMeainingPairingsByCognateSetIdAndAncestry(
+    getFormMeaningPairingsByCognateSetIdAndLanguageIds(
       cognateSetId,
-      PEWH_LANGUAGE_ID,
+      wwhLanguageIds,
+    ),
+
+    getFormMeaningPairingsByCognateSetIdAndLanguageIds(
+      cognateSetId,
+      ewhLanguageIds,
     ),
   ])
 
   const [pwh, western, eastern] = await Promise.all([
-    aggregateFormMeainingPairingsToLexicalItems(pwhRows),
-    aggregateFormMeainingPairingsToLexicalItems(westernRows),
-    aggregateFormMeainingPairingsToLexicalItems(easternRows),
+    aggregateFormMeaningPairingsToLexicalItems(pwhRows),
+    aggregateFormMeaningPairingsToLexicalItems(westernRows),
+    aggregateFormMeaningPairingsToLexicalItems(easternRows),
   ])
 
-  const cognateSetRows = await getCognateSetIdsByLexicalItemId(pwh[0].id)
-  const cognateSetIds = cognateSetRows.map((row) => row.cognateSetId)
-  const pstRows = await getPstFormMeainingPairingsByCognateSetIds(cognateSetIds)
-  const pst = await aggregateFormMeainingPairingsToLexicalItems(pstRows)
+  const pwhLexicalItem = pwh[0]
+
+  const pstRows = await getFormMeaningPairingsByCognateSetIdsAndLanguageId(
+    pwhLexicalItem.cognateSetIds,
+    PST_LANGUAGE_ID,
+  )
+
+  const pst = await aggregateFormMeaningPairingsToLexicalItems(pstRows)
 
   return {
     pwh,
@@ -48,5 +62,4 @@ export async function getCognateSetMembers(cognateSetId: number) {
     },
   }
 }
-
 export type CognateSetDetails = Awaited<ReturnType<typeof getCognateSetMembers>>

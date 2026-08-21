@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { CognateSetOverviewTable } from '@/features/cognate-set-overview-table'
+import { CognateSetListTable } from '@/features/cognate-set-list-table'
 import { getCognateSetsListFn } from '@/server/functions/cognate-sets/get-cognate-set-list.function'
 
 export const Route = createFileRoute('/cognate-sets/')({
@@ -24,7 +24,7 @@ function RouteComponent() {
         with its (potential) ancestral form in PST. Click on a cognate set ID to
         be taken to the a detail view of the relevant cognate set.
       </p>
-      <CognateSetOverviewTable cognateSets={cognateSets} />
+      <CognateSetListTable cognateSets={cognateSets} />
     </main>
   )
 }

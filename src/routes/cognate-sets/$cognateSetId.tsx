@@ -2,11 +2,11 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 
 import { CognateSetDetailsTable } from '@/features/cognate-set-details-table'
-import { getCognateSetMembersByCognateSetIdFn } from '@/server/functions/cognate-sets/get-cognate-set-members-by-cognate-set-id.function'
+import { getCognateSetDetailsFn } from '@/server/functions/cognate-sets/get-cognate-set-details.function'
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: ({ params }) =>
-    getCognateSetMembersByCognateSetIdFn({
+    getCognateSetDetailsFn({
       data: {
         cognateSetId: Number(params.cognateSetId),
       },

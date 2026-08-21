@@ -130,6 +130,7 @@ export const lexicalItems = pgTable('lexical_items', {
   reconstructionStatus: reconstructionStatus('reconstruction_status'),
   etymologicalStatus: etymologicalStatus('etymological_status'),
   etymologicalSource: text('etymological_source'),
+  stedtId: text('stedt_id'),
   notes: text('notes'),
   sourceId: integer('source_id')
     .notNull()
@@ -185,7 +186,6 @@ export const cognateSets = pgTable('cognate_sets', {
   id: serial('id').primaryKey(),
   himalexId: text('himalex_id'),
   notes: text('notes'),
-  stedtId: text('stedt_id'),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

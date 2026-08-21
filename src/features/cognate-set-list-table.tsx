@@ -10,7 +10,7 @@ import type { CognateSetListItem } from '../server/functions/cognate-sets/get-co
 
 const columnHelpers = makeColumnHelper<CognateSetListItem>()
 
-type CognateSetOverviewTableProps = {
+type CognateSetListTableProps = {
   cognateSets: Array<CognateSetListItem>
 }
 
@@ -33,37 +33,62 @@ const columns = [
       </div>
     ),
   }),
-  columnHelpers.string((row) => row.pwhForms.join(' ~ '), {
+
+  columnHelpers.string((row) => row.pwh?.forms.join(' ~ ') ?? '', {
     id: 'pwhForms',
     header: 'PWH form',
     cell: ({ row }) => (
       <span className="font-linguistic">
-        {row.original.pwhForms.join(' ~ ')}
+        {row.original.pwh?.forms.join(' ~ ') ?? ''}
       </span>
     ),
   }),
-  columnHelpers.string((row) => row.pwhMeanings.filter(Boolean).join(' ⪤ '), {
+
+  columnHelpers.string((row) => row.pwh?.gloss ?? '', {
     id: 'pwhGloss',
     header: 'PWH gloss',
   }),
-  columnHelpers.string((row) => row.pstForms.join(' ~ '), {
-    id: 'pstForms',
-    header: 'PST form',
-    cell: ({ row }) => (
-      <span className="font-linguistic">
-        {row.original.pstForms.join(' ~ ')}
-      </span>
-    ),
-  }),
-  columnHelpers.string((row) => row.pstMeanings.filter(Boolean).join(' ⪤ '), {
-    id: 'pstGloss',
-    header: 'PST gloss',
-  }),
+
+  columnHelpers.string(
+    (row) =>
+      row.pst.map((lexicalItem) => lexicalItem.forms.join(' ⪤ ')).join(' '),
+    {
+      id: 'pstForms',
+      header: 'PST form',
+      cell: ({ row }) => (
+        <div className="flex flex-col">
+          {row.original.pst.map((lexicalItem) => (
+            <div
+              key={lexicalItem.id}
+              className="font-linguistic mb-2 last:mb-0"
+            >
+              {lexicalItem.forms.join(' ⪤ ')}
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ),
+
+  columnHelpers.string(
+    (row) => row.pst.map((lexicalItem) => lexicalItem.gloss).join(' '),
+    {
+      id: 'pstGloss',
+      header: 'PST gloss',
+      cell: ({ row }) => (
+        <div className="flex flex-col">
+          {row.original.pst.map((lexicalItem) => (
+            <div className="mb-2 last:mb-0" key={lexicalItem.id}>
+              {lexicalItem.gloss}
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ),
 ]
 
-export function CognateSetOverviewTable({
-  cognateSets,
-}: CognateSetOverviewTableProps) {
+export function CognateSetListTable({ cognateSets }: CognateSetListTableProps) {
   const table = useDataTable<CognateSetListItem>({
     data: cognateSets,
     columns,

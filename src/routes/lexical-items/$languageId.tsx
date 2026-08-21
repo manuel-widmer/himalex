@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { LexicalItemsLanguageOverviewTable } from '@/features/lexical-items-language-overview-table'
-import { getLexicalItemsByLanguageIdFn } from '@/server/functions/lexical-items/get-lexical-items-by-language-id.function'
+import { LexicalItemsListByLanguageListTable } from '@/features/lexical-items-list-by-language-table'
+import { getLexicalItemsListByLanguageFn } from '@/server/functions/lexical-items/get-lexical-items-list-by-language.function'
 
 export const Route = createFileRoute('/lexical-items/$languageId')({
   component: RouteComponent,
@@ -11,7 +11,7 @@ export const Route = createFileRoute('/lexical-items/$languageId')({
       throw new Error('Invalid languageId')
     }
 
-    const data = await getLexicalItemsByLanguageIdFn({
+    const data = await getLexicalItemsListByLanguageFn({
       data: { languageId },
     })
 
@@ -33,7 +33,7 @@ function RouteComponent() {
         get the full citation for a given lexical item or a cognate set to get
         the relevant PWH reconstruction with its reflexes.
       </p>
-      <LexicalItemsLanguageOverviewTable lexicalItems={lexicalItems} />
+      <LexicalItemsListByLanguageListTable lexicalItems={lexicalItems} />
     </main>
   )
 }

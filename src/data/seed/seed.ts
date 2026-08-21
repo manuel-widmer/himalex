@@ -31,7 +31,7 @@ const seedFile =
   process.env.SEED_JSON_PATH ??
   path.join(
     __dirname,
-    'seed-data-extended-updated-tentative-etymological-remarks_v25.json',
+    'seed-data-extended-updated-stedt-on-lexical-items_v26.json',
   )
 
 type SeedData = {

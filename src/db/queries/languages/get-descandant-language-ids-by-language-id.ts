@@ -2,7 +2,9 @@ import { sql } from 'drizzle-orm'
 
 import { db } from '@/db'
 
-export async function getDescendantLanguageIds(languageId: number) {
+export async function getParentLanguageIdWithDescendantLanguageIds(
+  languageId: number,
+) {
   const result = await db.execute<{ id: number }>(sql`
     WITH RECURSIVE descendants AS (
       SELECT id

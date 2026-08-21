@@ -6,15 +6,15 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type {Language} from '../server/functions/languages/get-languages-list.function';
+import type { Language } from '../server/functions/languages/get-languages-list.function'
 
 const columnHelpers = makeColumnHelper<Language>()
 
-type LanguageTableProps = {
+type LanguageListTableProps = {
   languages: Array<Language>
 }
 
-export function LanguageTable({ languages }: LanguageTableProps) {
+export function LanguageListTable({ languages }: LanguageListTableProps) {
   const columns = [
     columnHelpers.string('id', {
       header: 'ID',

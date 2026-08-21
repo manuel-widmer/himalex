@@ -1,64 +1,50 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { getFormMeainingPairingsByLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-language-id'
-import { aggregateFormMeainingPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaining-pairings-to-lexical-items'
+import { getFormMeaningPairingsByLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-language-id'
+import { aggregateFormMeaningPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 
 export const getCognateSetsListFn = createServerFn({ method: 'GET' }).handler(
   async () => {
-    const PST_LANGUAGE_ID = 1 // Proto-Sino-Tibetan
-    const PWH_LANGUAGE_ID = 2 // Proto-West Himalayish
+    const PST_LANGUAGE_ID = 1
+    const PWH_LANGUAGE_ID = 2
 
-    const pstFormMeaningPairings =
-      await getFormMeainingPairingsByLanguageId(PST_LANGUAGE_ID)
-    const pwhFormMeaningPairings =
-      await getFormMeainingPairingsByLanguageId(PWH_LANGUAGE_ID)
-
-    const formMeaningPairings = [
-      ...pstFormMeaningPairings,
-      ...pwhFormMeaningPairings,
-    ]
+    const formMeaningPairings = (
+      await Promise.all([
+        getFormMeaningPairingsByLanguageId(PST_LANGUAGE_ID),
+        getFormMeaningPairingsByLanguageId(PWH_LANGUAGE_ID),
+      ])
+    ).flat()
 
     const lexicalItems =
-      await aggregateFormMeainingPairingsToLexicalItems(formMeaningPairings)
+      await aggregateFormMeaningPairingsToLexicalItems(formMeaningPairings)
 
-    const cognateSets = new Map<
-      number,
-      {
-        cognateSetId: number
-        pwhForms: Array<string>
-        pwhMeanings: Array<string>
-        pstForms: Array<string>
-        pstMeanings: Array<string>
-      }
-    >()
+    const cognateSetIds = [
+      ...new Set(
+        lexicalItems.flatMap((lexicalItem) => lexicalItem.cognateSetIds),
+      ),
+    ]
 
-    for (const lexicalItem of lexicalItems) {
-      for (const cognateSetId of lexicalItem.cognateSetIds) {
-        const cognateSet = cognateSets.get(cognateSetId) ?? {
+    return cognateSetIds
+      .map((cognateSetId) => {
+        const members = lexicalItems.filter((lexicalItem) =>
+          lexicalItem.cognateSetIds.includes(cognateSetId),
+        )
+
+        const pwh = members.find(
+          (lexicalItem) => lexicalItem.languageAbbreviation === 'PWH',
+        )
+
+        const pst = members.filter(
+          (lexicalItem) => lexicalItem.languageAbbreviation === 'PST',
+        )
+
+        return {
           cognateSetId,
-          pwhForms: [],
-          pwhMeanings: [],
-          pstForms: [],
-          pstMeanings: [],
+          pwh,
+          pst,
         }
-
-        if (lexicalItem.languageAbbreviation === 'PWH') {
-          cognateSet.pwhForms.push(...lexicalItem.forms)
-          cognateSet.pwhMeanings.push(lexicalItem.gloss)
-        }
-
-        if (lexicalItem.languageAbbreviation === 'PST') {
-          cognateSet.pstForms.push(...lexicalItem.forms)
-          cognateSet.pstMeanings.push(lexicalItem.gloss)
-        }
-
-        cognateSets.set(cognateSetId, cognateSet)
-      }
-    }
-
-    return Array.from(cognateSets.values()).sort(
-      (a, b) => a.cognateSetId - b.cognateSetId,
-    )
+      })
+      .sort((a, b) => a.cognateSetId - b.cognateSetId)
   },
 )
 

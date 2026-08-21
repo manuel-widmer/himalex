@@ -6,7 +6,7 @@ import { makeColumnHelper } from '../components/data-table/column-helpers/index'
 import { DataTable } from '../components/data-table/data-table'
 import { useDataTable } from '../components/data-table/use-data-table'
 import { Link } from '../components/ui/link'
-import type { LexicalItem } from '../server/functions/lexical-items/get-lexical-items.function'
+import type { LexicalItem } from '../server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 
 const columnHelpers = makeColumnHelper<LexicalItem>()
 
