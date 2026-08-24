@@ -4,10 +4,6 @@ import { Badge } from './badge'
 import type { EtymologicalStatus } from '@/db/schema'
 import { cn } from '@/lib/utils'
 
-
-
-
-
 const config: Record<EtymologicalStatus, { color: string }> = {
   genuine: {
     color: 'bg-slate-100 text-slate-700',

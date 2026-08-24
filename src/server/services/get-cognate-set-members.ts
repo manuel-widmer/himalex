@@ -1,7 +1,5 @@
 import { aggregateFormMeaningPairingsToLexicalItems } from '../mappers/aggregate-form-meaning-pairings-to-lexical-items'
-import { getFormMeaningPairingsByCognateSetIdAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-language-ids'
-import { getFormMeaningPairingsByCognateSetIdsAndLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-id'
-import { getFormMeaningPairingsByCognateSetIdAndLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-id-and-language-id'
+import { getFormMeaningPairingsByCognateSetIdsAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-ids'
 import { getParentLanguageIdWithDescendantLanguageIds } from '@/db/queries/languages/get-descandant-language-ids-by-language-id'
 
 const PST_LANGUAGE_ID = 1 // Proto-Sino-Tibetan
@@ -16,20 +14,20 @@ export async function getCognateSetMembers(cognateSetId: number) {
   ])
 
   const [pwhRows, westernRows, easternRows] = await Promise.all([
-    getFormMeaningPairingsByCognateSetIdAndLanguageId(
-      cognateSetId,
-      PWH_LANGUAGE_ID,
-    ),
+    getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+      cognateSetIds: cognateSetId,
+      languageIds: PWH_LANGUAGE_ID,
+    }),
 
-    getFormMeaningPairingsByCognateSetIdAndLanguageIds(
-      cognateSetId,
-      wwhLanguageIds,
-    ),
+    getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+      cognateSetIds: cognateSetId,
+      languageIds: wwhLanguageIds,
+    }),
 
-    getFormMeaningPairingsByCognateSetIdAndLanguageIds(
-      cognateSetId,
-      ewhLanguageIds,
-    ),
+    getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+      cognateSetIds: cognateSetId,
+      languageIds: ewhLanguageIds,
+    }),
   ])
 
   const [pwh, western, eastern] = await Promise.all([
@@ -40,10 +38,10 @@ export async function getCognateSetMembers(cognateSetId: number) {
 
   const pwhLexicalItem = pwh[0]
 
-  const pstRows = await getFormMeaningPairingsByCognateSetIdsAndLanguageId(
-    pwhLexicalItem.cognateSetIds,
-    PST_LANGUAGE_ID,
-  )
+  const pstRows = await getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+    cognateSetIds: pwhLexicalItem.cognateSetIds,
+    languageIds: PST_LANGUAGE_ID,
+  })
 
   const pst = await aggregateFormMeaningPairingsToLexicalItems(pstRows)
 

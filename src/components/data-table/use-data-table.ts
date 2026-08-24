@@ -1,11 +1,9 @@
 import {
-  
-  
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  useReactTable
+  useReactTable,
 } from '@tanstack/react-table'
 
 import { useDownloadCsv } from '../../hooks/use-download-csv'
@@ -13,8 +11,8 @@ import { defaultPageSize } from './config'
 import { ColumnConfigurationFeature } from './features/column-configuration'
 import { ExportFeature } from './features/export'
 import { useRouterQueryState } from './use-router-query-state'
-import type {RowData, TableOptions} from '@tanstack/react-table';
-import type {ExportData} from './features/export';
+import type { RowData, TableOptions } from '@tanstack/react-table'
+import type { ExportData } from './features/export'
 
 export function useDataTable<TData extends RowData>(
   options: {

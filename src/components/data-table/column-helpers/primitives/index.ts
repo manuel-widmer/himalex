@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { action } from './action'
 import { array } from './array'
 import { boolean } from './boolean'

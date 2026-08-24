@@ -4,10 +4,6 @@ import { Badge } from './badge'
 import type { ReconstructionStatus } from '@/db/schema'
 import { cn } from '@/lib/utils'
 
-
-
-
-
 const config: Record<ReconstructionStatus, { color: string }> = {
   confident: {
     color: 'bg-green-100 text-green-700',

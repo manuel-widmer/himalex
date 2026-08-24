@@ -1,4 +1,4 @@
-import { getFormMeaningPairingsByCognateSetIdsAndLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-id'
+import { getFormMeaningPairingsByCognateSetIdsAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-ids'
 import { aggregateFormMeaningPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 
 const PWH_LANGUAGE_ID = 2
@@ -20,10 +20,10 @@ export async function getCognateSetSummaries(
     return new Map()
   }
 
-  const pwhRows = await getFormMeaningPairingsByCognateSetIdsAndLanguageId(
-    uniqueCognateSetIds,
-    PWH_LANGUAGE_ID,
-  )
+  const pwhRows = await getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+    cognateSetIds: uniqueCognateSetIds,
+    languageIds: PWH_LANGUAGE_ID,
+  })
 
   const pwhLexicalItems =
     await aggregateFormMeaningPairingsToLexicalItems(pwhRows)

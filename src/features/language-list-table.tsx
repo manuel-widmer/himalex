@@ -55,9 +55,10 @@ export function LanguageListTable({ languages }: LanguageListTableProps) {
     data: languages,
     columns,
     tableName: 'languages',
-    enableColumnConfiguration: true,
-    enableExport: true,
-    enableSorting: true,
+    enableColumnConfiguration: false,
+    enableExport: false,
+    enableGlobalFilter: false,
+    enableSorting: false,
   })
 
   return <DataTable table={table} />

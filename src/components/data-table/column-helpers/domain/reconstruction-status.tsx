@@ -2,8 +2,8 @@ import type { AccessorFn } from '@tanstack/react-table'
 
 import type { ReconstructionStatus } from '@/db/schema'
 
-import type {ColumnHelperPrimitives} from '../primitives';
-import type {ColumnOptions} from '../types';
+import type { ColumnHelperPrimitives } from '../primitives'
+import type { ColumnOptions } from '../types'
 import { ReconstructionStatusBadge } from '@/components/ui/reconstruction-status-badge'
 
 export function reconstructionStatus<T>(primitives: ColumnHelperPrimitives<T>) {

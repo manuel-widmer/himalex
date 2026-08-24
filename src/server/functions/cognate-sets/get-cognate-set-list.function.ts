@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { getFormMeaningPairingsByLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-language-id'
+import { getFormMeaningPairingsByCognateSetIdsAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-ids'
 import { aggregateFormMeaningPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 
 export const getCognateSetsListFn = createServerFn({ method: 'GET' }).handler(
@@ -10,8 +10,12 @@ export const getCognateSetsListFn = createServerFn({ method: 'GET' }).handler(
 
     const formMeaningPairings = (
       await Promise.all([
-        getFormMeaningPairingsByLanguageId(PST_LANGUAGE_ID),
-        getFormMeaningPairingsByLanguageId(PWH_LANGUAGE_ID),
+        getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+          languageIds: PST_LANGUAGE_ID,
+        }),
+        getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+          languageIds: PWH_LANGUAGE_ID,
+        }),
       ])
     ).flat()
 

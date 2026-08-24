@@ -3,7 +3,6 @@ import { Input } from '../ui/input'
 import type { Table } from '@tanstack/react-table'
 import type * as React from 'react'
 
-
 export function GlobalFilter<T>({
   table,
   ...props

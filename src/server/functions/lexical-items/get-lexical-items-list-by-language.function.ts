@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 
-import { getFormMeaningPairingsByLanguageId } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-language-id'
+import { getFormMeaningPairingsByCognateSetIdsAndLanguageIds } from '@/db/queries/form-meaning-pairings/get-form-meaning-pairings-by-cognate-set-ids-and-language-ids'
 import { aggregateFormMeaningPairingsToLexicalItems } from '@/server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 import { getCognateSetSummaries } from '@/server/services/get-cognate-set-summaries'
 
@@ -9,9 +9,10 @@ export const getLexicalItemsListByLanguageFn = createServerFn({
 })
   .inputValidator((data: { languageId: number }) => data)
   .handler(async ({ data }) => {
-    const formMeaningPairings = await getFormMeaningPairingsByLanguageId(
-      data.languageId,
-    )
+    const formMeaningPairings =
+      await getFormMeaningPairingsByCognateSetIdsAndLanguageIds({
+        languageIds: data.languageId,
+      })
 
     const lexicalItems =
       await aggregateFormMeaningPairingsToLexicalItems(formMeaningPairings)

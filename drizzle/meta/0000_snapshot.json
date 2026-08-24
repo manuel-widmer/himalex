@@ -53,12 +53,8 @@
           "name": "cognate_set_members_lexical_items_id_lexical_items_id_fk",
           "tableFrom": "cognate_set_members",
           "tableTo": "lexical_items",
-          "columnsFrom": [
-            "lexical_items_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["lexical_items_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -66,12 +62,8 @@
           "name": "cognate_set_members_cognate_sets_id_cognate_sets_id_fk",
           "tableFrom": "cognate_set_members",
           "tableTo": "cognate_sets",
-          "columnsFrom": [
-            "cognate_sets_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["cognate_sets_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -79,12 +71,8 @@
           "name": "cognate_set_members_source_id_sources_id_fk",
           "tableFrom": "cognate_set_members",
           "tableTo": "sources",
-          "columnsFrom": [
-            "source_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -94,10 +82,7 @@
         "csm_item_set_unique": {
           "name": "csm_item_set_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "lexical_items_id",
-            "cognate_sets_id"
-          ]
+          "columns": ["lexical_items_id", "cognate_sets_id"]
         }
       },
       "policies": {},
@@ -228,12 +213,8 @@
           "name": "form_meaning_pairings_forms_id_forms_id_fk",
           "tableFrom": "form_meaning_pairings",
           "tableTo": "forms",
-          "columnsFrom": [
-            "forms_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["forms_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -241,12 +222,8 @@
           "name": "form_meaning_pairings_meanings_id_meanings_id_fk",
           "tableFrom": "form_meaning_pairings",
           "tableTo": "meanings",
-          "columnsFrom": [
-            "meanings_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["meanings_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -254,12 +231,8 @@
           "name": "form_meaning_pairings_lexical_items_id_lexical_items_id_fk",
           "tableFrom": "form_meaning_pairings",
           "tableTo": "lexical_items",
-          "columnsFrom": [
-            "lexical_items_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["lexical_items_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -375,12 +348,8 @@
           "name": "languages_parent_id_fk",
           "tableFrom": "languages",
           "tableTo": "languages",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -390,16 +359,12 @@
         "languages_glottocode_unique": {
           "name": "languages_glottocode_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "glottocode"
-          ]
+          "columns": ["glottocode"]
         },
         "languages_iso_639_3_unique": {
           "name": "languages_iso_639_3_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "iso_639_3"
-          ]
+          "columns": ["iso_639_3"]
         }
       },
       "policies": {},
@@ -460,12 +425,8 @@
           "name": "lexical_items_languages_id_languages_id_fk",
           "tableFrom": "lexical_items",
           "tableTo": "languages",
-          "columnsFrom": [
-            "languages_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["languages_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -473,12 +434,8 @@
           "name": "lexical_items_source_id_sources_id_fk",
           "tableFrom": "lexical_items",
           "tableTo": "sources",
-          "columnsFrom": [
-            "source_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -530,12 +487,8 @@
           "name": "lexical_items_segments_compound_lexical_items_id_lexical_items_id_fk",
           "tableFrom": "lexical_items_segments",
           "tableTo": "lexical_items",
-          "columnsFrom": [
-            "compound_lexical_items_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["compound_lexical_items_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -543,12 +496,8 @@
           "name": "lexical_items_segments_component_lexical_items_id_lexical_items_id_fk",
           "tableFrom": "lexical_items_segments",
           "tableTo": "lexical_items",
-          "columnsFrom": [
-            "component_lexical_items_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["component_lexical_items_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -588,12 +537,8 @@
           "name": "meanings_concepts_id_concepts_id_fk",
           "tableFrom": "meanings",
           "tableTo": "concepts",
-          "columnsFrom": [
-            "concepts_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["concepts_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -634,39 +579,22 @@
     "public.form_status": {
       "name": "form_status",
       "schema": "public",
-      "values": [
-        "accepted",
-        "speculative",
-        "tentative"
-      ]
+      "values": ["accepted", "speculative", "tentative"]
     },
     "public.language_level": {
       "name": "language_level",
       "schema": "public",
-      "values": [
-        "family",
-        "meso",
-        "language",
-        "dialect"
-      ]
+      "values": ["family", "meso", "language", "dialect"]
     },
     "public.membership_status": {
       "name": "membership_status",
       "schema": "public",
-      "values": [
-        "accepted",
-        "speculative",
-        "tentative"
-      ]
+      "values": ["accepted", "speculative", "tentative"]
     },
     "public.part_of_speech": {
       "name": "part_of_speech",
       "schema": "public",
-      "values": [
-        "adjective",
-        "noun",
-        "verb"
-      ]
+      "values": ["adjective", "noun", "verb"]
     }
   },
   "schemas": {},

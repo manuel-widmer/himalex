@@ -1,34 +1,31 @@
- 
- 
- 
-import type { RowData } from "@tanstack/react-table";
+import type { RowData } from '@tanstack/react-table'
 
-import type { ColumnConfigurationOptions } from "./features/column-configuration";
-import type { ExportInstance, ExportOptions } from "./features/export";
+import type { ColumnConfigurationOptions } from './features/column-configuration'
+import type { ExportInstance, ExportOptions } from './features/export'
 
-export * from "./data-table";
-export * from "./use-data-table";
+export * from './data-table'
+export * from './use-data-table'
 
 export type FilterVariant =
-  | "combobox"
-  | "dateRange"
-  | "multiSelect"
-  | "numberRange";
+  | 'combobox'
+  | 'dateRange'
+  | 'multiSelect'
+  | 'numberRange'
 
-export type GlobalFilterType = "dateString";
+export type GlobalFilterType = 'dateString'
 
-declare module "@tanstack/react-table" {
+declare module '@tanstack/react-table' {
   interface ColumnMeta<TData extends RowData, TValue> {
-    align?: "center" | "left" | "right";
-    enableExport?: boolean;
+    align?: 'center' | 'left' | 'right'
+    enableExport?: boolean
     exportFn?: (
       item: TData,
       index: number,
-    ) => null | number | string | undefined;
-    filterVariant?: FilterVariant;
+    ) => null | number | string | undefined
+    filterVariant?: FilterVariant
     /** how to treat column value in global filter */
-    globalFilterType?: GlobalFilterType;
-    wrap?: "nowrap" | "wrap";
+    globalFilterType?: GlobalFilterType
+    wrap?: 'nowrap' | 'wrap'
   }
 
   // interface FilterFns {

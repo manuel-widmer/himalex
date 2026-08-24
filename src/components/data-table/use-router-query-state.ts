@@ -120,10 +120,9 @@ export function useRouterQueryState({
   const saveStateToUrl = (state: Partial<SearchState>) => {
     void navigate({
       replace: true,
-       
+
       search: ((prev: Record<string, unknown>) => {
         return { ...prev, ...state }
-         
       }) as any,
     })
   }

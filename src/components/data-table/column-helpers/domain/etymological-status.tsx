@@ -2,8 +2,8 @@ import type { AccessorFn } from '@tanstack/react-table'
 
 import type { EtymologicalStatus } from '@/db/schema'
 
-import type {ColumnHelperPrimitives} from '../primitives';
-import type {ColumnOptions} from '../types';
+import type { ColumnHelperPrimitives } from '../primitives'
+import type { ColumnOptions } from '../types'
 import { EtymologicalStatusBadge } from '@/components/ui/etymological-status-badge'
 
 export function etymologicalStatus<T>(primitives: ColumnHelperPrimitives<T>) {
