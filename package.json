@@ -1,6 +1,10 @@
 {
-  "name": "whdb",
+  "name": "himalex",
   "private": true,
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
