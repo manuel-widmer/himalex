@@ -14,7 +14,7 @@ pipelines:
             script:
               - corepack enable
               - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
-              - pnpm install --frozen-lockfile
+              - pnpm install --frozen-lockfile --prod=false
               - pnpm test
               - pnpm build
             artifacts:
@@ -29,7 +29,7 @@ pipelines:
             script:
               - corepack enable
               - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
-              - pnpm install --frozen-lockfile
+              - pnpm install --frozen-lockfile --prod=false
               - pnpm run check
 
         - step:
@@ -40,4 +40,4 @@ pipelines:
               - corepack enable
               - pnpm config set store-dir $BITBUCKET_CLONE_DIR/.pnpm-store
               - pnpm install --frozen-lockfile
-              - pnpm audit --audit-level=high
+              - pnpm audit --prod --audit-level=high

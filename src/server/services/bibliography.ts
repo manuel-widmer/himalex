@@ -49,8 +49,7 @@ const bibliographyPath = new URL(
 )
 
 let citationIndexPromise:
-  | Promise<ReadonlyMap<string, FormattedCitation>>
-  | undefined
+  Promise<ReadonlyMap<string, FormattedCitation>> | undefined
 
 function getTag(
   tags: Record<string, string | undefined>,

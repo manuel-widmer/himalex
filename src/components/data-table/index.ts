@@ -7,10 +7,7 @@ export * from './data-table'
 export * from './use-data-table'
 
 export type FilterVariant =
-  | 'combobox'
-  | 'dateRange'
-  | 'multiSelect'
-  | 'numberRange'
+  'combobox' | 'dateRange' | 'multiSelect' | 'numberRange'
 
 export type GlobalFilterType = 'dateString'
 

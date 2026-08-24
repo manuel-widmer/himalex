@@ -6,6 +6,6 @@ export type ColumnConfigurationOptions = {
 
 export const ColumnConfigurationFeature: TableFeature = {
   getDefaultOptions: (): ColumnConfigurationOptions => {
-    return { enableColumnConfiguration: false } as ColumnConfigurationOptions
+    return { enableColumnConfiguration: false }
   },
 }

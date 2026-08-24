@@ -93,6 +93,6 @@ export const ExportFeature: TableFeature = {
   },
 
   getDefaultOptions: (): ExportOptions => {
-    return { enableExport: false } as ExportOptions
+    return { enableExport: false }
   },
 }
