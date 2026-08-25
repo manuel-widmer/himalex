@@ -6,7 +6,10 @@ To run this application:
 
 ```bash
 pnpm install
-pnpm start
+docker compose up -d
+pnpm db:push
+pnpm db:seed
+pnpm dev
 ```
 
 # Building For Production
