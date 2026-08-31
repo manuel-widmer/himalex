@@ -1,8 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { ClientOnly, createFileRoute } from '@tanstack/react-router'
+import { lazy } from 'react'
 
 import type { Language } from '../../server/functions/languages/get-languages-list.function'
 import { LanguageListTable } from '@/features/language-list-table'
 import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
+
+const LanguageMap = lazy(() =>
+  import('@/features/language-map').then((module) => ({
+    default: module.LanguageMap,
+  })),
+)
 
 export const Route = createFileRoute('/languages/')({
   loader: () => getLanguagesListFn(),
@@ -15,12 +22,18 @@ function RouteComponent() {
   return (
     <main className="space-y-4 p-6">
       <h1 className="text-2xl font-bold">Languages</h1>
+
       <p>
         This table offers an overview of all languages used for this database.
         Click on a language name to view all lexical items of the relevant
         language.
       </p>
+
       <LanguageListTable languages={languages satisfies Array<Language>} />
+
+      <ClientOnly fallback={<div className="h-125 w-full" />}>
+        <LanguageMap />
+      </ClientOnly>
     </main>
   )
 }

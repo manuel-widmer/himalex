@@ -61,5 +61,5 @@ export function LanguageListTable({ languages }: LanguageListTableProps) {
     enableSorting: false,
   })
 
-  return <DataTable table={table} />
+  return <DataTable table={table} hidePagination />
 }
