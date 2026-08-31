@@ -1,5 +1,5 @@
 import { ClientOnly, createFileRoute } from '@tanstack/react-router'
-import { lazy } from 'react'
+import { Suspense, lazy } from 'react'
 
 import type { Language } from '../../server/functions/languages/get-languages-list.function'
 import { LanguageListTable } from '@/features/language-list-table'
@@ -32,7 +32,9 @@ function RouteComponent() {
       <LanguageListTable languages={languages satisfies Array<Language>} />
 
       <ClientOnly fallback={<div className="h-125 w-full" />}>
-        <LanguageMap />
+        <Suspense fallback={<div>Loading map…</div>}>
+          <LanguageMap languages={languages} />
+        </Suspense>
       </ClientOnly>
     </main>
   )

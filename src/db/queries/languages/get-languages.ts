@@ -13,6 +13,8 @@ export async function getLanguages() {
       glottocode: languages.glottocode,
       clade: languages.clade,
       languageStatus: languages.languageStatus,
+      latitude: languages.latitude,
+      longitude: languages.longitude,
     })
     .from(languages)
     .orderBy(asc(languages.id))

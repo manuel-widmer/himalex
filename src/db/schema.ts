@@ -1,4 +1,5 @@
 import {
+  doublePrecision,
   foreignKey,
   integer,
   pgEnum,
@@ -72,6 +73,8 @@ export const languages = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
+    latitude: doublePrecision('latitude'),
+    longitude: doublePrecision('longitude'),
   },
   (table) => [
     foreignKey({

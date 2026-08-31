@@ -236,7 +236,9 @@
       "clade": null,
       "subclade": null,
       "parentId": null,
-      "iso6393": null
+      "iso6393": null,
+      "latitude": null,
+      "longitude": null
     },
     {
       "id": 2,
@@ -248,7 +250,9 @@
       "clade": null,
       "subclade": null,
       "parentId": 1,
-      "iso6393": null
+      "iso6393": null,
+      "latitude": null,
+      "longitude": null
     },
     {
       "id": 3,
@@ -260,7 +264,9 @@
       "clade": "West Himalayish",
       "subclade": null,
       "parentId": 2,
-      "iso6393": null
+      "iso6393": null,
+      "latitude": null,
+      "longitude": null
     },
     {
       "id": 4,
@@ -272,7 +278,9 @@
       "clade": "West Himalayish",
       "subclade": null,
       "parentId": 2,
-      "iso6393": null
+      "iso6393": null,
+      "latitude": null,
+      "longitude": null
     },
     {
       "id": 5,
@@ -284,7 +292,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Lahaul",
       "parentId": 3,
-      "iso6393": "lae"
+      "iso6393": "lae",
+      "latitude": 32.684346,
+      "longitude": 76.695787
     },
     {
       "id": 6,
@@ -296,7 +306,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Central",
       "parentId": 4,
-      "iso6393": "bfu"
+      "iso6393": "bfu",
+      "latitude": 32.571604,
+      "longitude": 77.030732
     },
     {
       "id": 7,
@@ -308,7 +320,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Lahaul",
       "parentId": 3,
-      "iso6393": "lbf"
+      "iso6393": "lbf",
+      "latitude": 32.50922,
+      "longitude": 77.020706
     },
     {
       "id": 8,
@@ -320,7 +334,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "xns"
+      "iso6393": "xns",
+      "latitude": 32.062619,
+      "longitude": 77.260459
     },
     {
       "id": 9,
@@ -332,7 +348,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "kfz"
+      "iso6393": "kfz",
+      "latitude": 31.590234,
+      "longitude": 77.851868
     },
     {
       "id": 10,
@@ -344,7 +362,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "kfz"
+      "iso6393": "kfz",
+      "latitude": 31.536767,
+      "longitude": 78.270198
     },
     {
       "id": 11,
@@ -356,7 +376,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "cik"
+      "iso6393": "cik",
+      "latitude": 31.351619,
+      "longitude": 78.436167
     },
     {
       "id": 12,
@@ -368,7 +390,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "jna"
+      "iso6393": "jna",
+      "latitude": 31.673837,
+      "longitude": 78.31192
     },
     {
       "id": 13,
@@ -380,7 +404,9 @@
       "clade": "Western West Himalayish",
       "subclade": "Kinnaur",
       "parentId": 3,
-      "iso6393": "scu"
+      "iso6393": "scu",
+      "latitude": 31.675773,
+      "longitude": 78.452656
     },
     {
       "id": 14,
@@ -392,7 +418,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Central",
       "parentId": 4,
-      "iso6393": "ssk"
+      "iso6393": "ssk",
+      "latitude": 31.75678,
+      "longitude": 78.466415
     },
     {
       "id": 15,
@@ -404,7 +432,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Central",
       "parentId": 4,
-      "iso6393": "rnp"
+      "iso6393": "rnp",
+      "latitude": 30.69225,
+      "longitude": 79.503937
     },
     {
       "id": 16,
@@ -416,7 +446,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Pithauragarh",
       "parentId": 4,
-      "iso6393": "rgk"
+      "iso6393": "rgk",
+      "latitude": 30.366299,
+      "longitude": 80.183023
     },
     {
       "id": 17,
@@ -428,7 +460,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Pithauragarh",
       "parentId": 4,
-      "iso6393": "drd"
+      "iso6393": "drd",
+      "latitude": 30.241866,
+      "longitude": 80.544891
     },
     {
       "id": 18,
@@ -440,7 +474,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Pithauragarh",
       "parentId": 4,
-      "iso6393": "cdn"
+      "iso6393": "cdn",
+      "latitude": 29.99172,
+      "longitude": 80.661879
     },
     {
       "id": 19,
@@ -452,7 +488,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Pithauragarh",
       "parentId": 4,
-      "iso6393": "bee"
+      "iso6393": "bee",
+      "latitude": 30.204413,
+      "longitude": 80.836887
     },
     {
       "id": 20,
@@ -464,7 +502,9 @@
       "clade": "Eastern West Himalayish",
       "subclade": "Central",
       "parentId": 4,
-      "iso6393": "xzh"
+      "iso6393": "xzh",
+      "latitude": 31.070699,
+      "longitude": 80.558837
     }
   ],
   "concepts": [
