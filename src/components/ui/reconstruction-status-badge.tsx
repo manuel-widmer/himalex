@@ -6,13 +6,13 @@ import { cn } from '@/lib/utils'
 
 const config: Record<ReconstructionStatus, { color: string }> = {
   confident: {
-    color: 'bg-green-100 text-green-700',
+    color: 'bg-teal-500 text-teal-100',
   },
   tentative: {
-    color: 'bg-yellow-50 text-yellow-700',
+    color: 'bg-teal-100 text-teal-500',
   },
   speculative: {
-    color: 'bg-red-50 text-red-700',
+    color: 'bg-slate-50 text-slate-500',
   },
 }
 

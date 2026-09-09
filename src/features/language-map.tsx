@@ -1,4 +1,5 @@
 import { divIcon } from 'leaflet'
+import { useId } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { GeoJSON, MapContainer, Marker, Popup, TileLayer } from 'react-leaflet'
 import type { ReactNode } from 'react'
@@ -12,7 +13,7 @@ const geoJsonBorders = stateBorders as GeoJsonObject
 
 type LanguageMapProps = {
   languages: Array<Language>
-  getMarkerColor?: (language: Language) => string
+  getMarkerColor?: (language: Language) => string | ReadonlyArray<string>
   renderPopupContent?: (language: Language) => ReactNode
 }
 
@@ -21,6 +22,7 @@ export function LanguageMap({
   getMarkerColor,
   renderPopupContent,
 }: LanguageMapProps) {
+  const mapId = useId()
   const locatedLanguages = languages.filter(
     (
       language,
@@ -54,6 +56,8 @@ export function LanguageMap({
         />
         {locatedLanguages.map((language) => {
           const color = getMarkerColor?.(language) ?? 'red'
+          const colors = typeof color === 'string' ? [color] : color
+          const gradientId = `${mapId}-marker-${language.id}`
           const icon = divIcon({
             className: '',
             iconSize: [16, 16],
@@ -64,12 +68,40 @@ export function LanguageMap({
                 width="16"
                 height="16"
                 viewBox="0 0 16 16"
-                fill={color}
+                fill={
+                  colors.length > 1
+                    ? `url(#${gradientId})`
+                    : (colors[0] ?? 'red')
+                }
                 fillOpacity={0.8}
                 stroke="white"
                 strokeWidth="2"
                 aria-hidden="true"
               >
+                {colors.length > 1 && (
+                  <defs>
+                    <linearGradient
+                      id={gradientId}
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      {colors.flatMap((fill, index) => [
+                        <stop
+                          key={`${index}-start`}
+                          offset={index / colors.length}
+                          stopColor={fill}
+                        />,
+                        <stop
+                          key={`${index}-end`}
+                          offset={(index + 1) / colors.length}
+                          stopColor={fill}
+                        />,
+                      ])}
+                    </linearGradient>
+                  </defs>
+                )}
                 {language.clade === 'Eastern West Himalayish' ? (
                   <rect x="1" y="1" width="14" height="14" />
                 ) : (

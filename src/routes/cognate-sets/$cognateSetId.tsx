@@ -9,13 +9,12 @@ import { getCognateSetDetailsFn } from '@/server/functions/cognate-sets/get-cogn
 import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
 
 const statusColors = {
-  genuine: '#334155',
-  'possibly borrowed': '#6d28d9',
-  borrowed: '#be185d',
+  genuine: 'var(--color-blue-600)',
+  'possibly borrowed': 'var(--color-amber-600)',
+  borrowed: 'var(--color-rose-600)',
 } satisfies Record<EtymologicalStatus, string>
 
-const unspecifiedColor = '#9ca3af'
-const mixedColor = '#f97316'
+const noReflexColor = 'white'
 
 const LanguageMap = lazy(() =>
   import('@/features/language-map').then((module) => ({
@@ -56,13 +55,12 @@ function RouteComponent() {
 
   function getReflexColor(languageId: number) {
     const reflexes = reflexesByLanguage.get(languageId)
-    if (!reflexes) return 'white'
+    if (!reflexes) return noReflexColor
 
     const statuses = new Set(reflexes.map((item) => item.etymologicalStatus))
-    if (statuses.size > 1) return mixedColor
-
-    const status = reflexes[0].etymologicalStatus
-    return status === null ? unspecifiedColor : statusColors[status]
+    return [...statuses]
+      .sort()
+      .map((status) => (status === null ? noReflexColor : statusColors[status]))
   }
 
   return (
@@ -101,9 +99,7 @@ function RouteComponent() {
         <ul className="flex flex-wrap gap-4 text-sm">
           {[
             ...Object.entries(statusColors),
-            ['Unspecified status', unspecifiedColor],
-            ['Mixed statuses', mixedColor],
-            ['No attested reflex', 'white'],
+            ['No attested reflex', noReflexColor],
           ].map(([label, color]) => (
             <li key={label} className="flex items-center gap-2">
               <span
@@ -115,6 +111,9 @@ function RouteComponent() {
             </li>
           ))}
         </ul>
+        <p className="text-sm">
+          Split markers show the colors of both etymological statuses.
+        </p>
         <ClientOnly fallback={<div className="h-125 w-full" />}>
           <Suspense fallback={<div>Loading map…</div>}>
             <LanguageMap
@@ -125,13 +124,14 @@ function RouteComponent() {
                   <ul>
                     {reflexes.map((item) => (
                       <li key={item.id}>
-                        {item.forms.join(', ')}:{' '}
-                        {item.etymologicalStatus ?? 'Unspecified status'}
+                        <span className="italic">{item.forms.join(', ')}</span>
+                        {'  '}'{item.gloss}' (
+                        {item.etymologicalStatus ?? 'Unspecified status'})
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p>No attested reflex in this database.</p>
+                  <ul>No attested reflexes for this cognate set.</ul>
                 )
               }}
               getMarkerColor={(language) => getReflexColor(language.id)}

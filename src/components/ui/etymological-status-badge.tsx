@@ -6,13 +6,13 @@ import { cn } from '@/lib/utils'
 
 const config: Record<EtymologicalStatus, { color: string }> = {
   genuine: {
-    color: 'bg-slate-100 text-slate-700',
+    color: 'bg-blue-50 text-blue-700',
   },
   'possibly borrowed': {
-    color: 'bg-violet-50 text-violet-700',
+    color: 'bg-amber-50 text-amber-700',
   },
   borrowed: {
-    color: 'bg-pink-50 text-pink-700',
+    color: 'bg-rose-50 text-rose-700',
   },
 }
 
