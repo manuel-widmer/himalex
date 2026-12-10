@@ -18,6 +18,7 @@ const columns = [
   columnHelpers.string('languageName', {
     id: 'languageName',
     header: 'Language',
+    size: 150,
   }),
   columnHelpers.string(
     (row) => row.forms.join(row.languageAbbreviation === 'PST' ? ' ⪤ ' : ' ~ '),

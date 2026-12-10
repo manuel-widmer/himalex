@@ -5,16 +5,19 @@ import { Suspense, lazy } from 'react'
 import type { EtymologicalStatus } from '@/db/schema'
 import type { LexicalItem } from '@/server/mappers/aggregate-form-meaning-pairings-to-lexical-items'
 import { CognateSetDetailsTable } from '@/features/cognate-set-details-table'
+import { LanguageMapLegend } from '@/features/language-map-legend'
+// import { FormattedNote } from '@/features/formatted-note'
+import { getCitationsListFn } from '@/server/functions/citations/get-citations-list.function'
 import { getCognateSetDetailsFn } from '@/server/functions/cognate-sets/get-cognate-set-details.function'
 import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
 
 const statusColors = {
-  genuine: 'var(--color-blue-600)',
-  'possibly borrowed': 'var(--color-amber-600)',
-  borrowed: 'var(--color-rose-600)',
+  genuine: '#0072B2',
+  'possibly borrowed': '#E69F00',
+  borrowed: '#D55E00',
 } satisfies Record<EtymologicalStatus, string>
 
-const noReflexColor = 'white'
+const noReflexColor = 'var(--color-gray-300)'
 
 const LanguageMap = lazy(() =>
   import('@/features/language-map').then((module) => ({
@@ -24,16 +27,17 @@ const LanguageMap = lazy(() =>
 
 export const Route = createFileRoute('/cognate-sets/$cognateSetId')({
   loader: async ({ params }) => {
-    const [data, languages] = await Promise.all([
+    const [data, languages, citations] = await Promise.all([
       getCognateSetDetailsFn({
         data: {
           cognateSetId: Number(params.cognateSetId),
         },
       }),
       getLanguagesListFn(),
+      getCitationsListFn(),
     ])
 
-    return { data, languages }
+    return { data, languages, citations }
   },
 
   component: RouteComponent,
@@ -96,24 +100,12 @@ function RouteComponent() {
       )}
       <section className="mb-8 space-y-2">
         <h2 className="text-2xl font-bold">Reflex distribution</h2>
-        <ul className="flex flex-wrap gap-4 text-sm">
-          {[
+        <LanguageMapLegend
+          statusColors={[
             ...Object.entries(statusColors),
             ['No attested reflex', noReflexColor],
-          ].map(([label, color]) => (
-            <li key={label} className="flex items-center gap-2">
-              <span
-                className="inline-block size-3 border border-slate-400"
-                style={{ backgroundColor: color }}
-                aria-hidden="true"
-              />
-              {label}
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm">
-          Split markers show the colors of both etymological statuses.
-        </p>
+          ]}
+        />
         <ClientOnly fallback={<div className="h-125 w-full" />}>
           <Suspense fallback={<div>Loading map…</div>}>
             <LanguageMap
@@ -139,7 +131,16 @@ function RouteComponent() {
           </Suspense>
         </ClientOnly>
       </section>
-      {data.pwh[0].notes && <section>Notes: {data.pwh[0].notes}</section>}{' '}
+      {/* {data.pwh[0].notes && (
+        <section className="space-y-2">
+          <h2 className="text-2xl font-bold">Notes</h2>
+          <p className="whitespace-pre-line">
+            <FormattedNote citations={citations}>
+              {data.pwh[0].notes}
+            </FormattedNote>
+          </p>
+        </section>
+      )} */}
       <section className="mb-8">
         <h2 className="text-2xl font-bold">Related PST reconstructions</h2>
 

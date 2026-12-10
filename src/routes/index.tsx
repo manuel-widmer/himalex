@@ -39,7 +39,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative py-20 px-6 text-center overflow-hidden">
+      <section className="relative pt-20 pb-10 px-6 text-center overflow-hidden">
         <div className="relative max-w-5xl mx-auto">
           <div className="flex items-center justify-center gap-6 mb-6">
             <h1 className="text-6xl md:text-7xl font-semibold">
@@ -57,7 +57,7 @@ function App() {
         </div>
       </section>
 
-      <section className="py-16 px-6 max-w-5xl mx-auto">
+      <section className="pb-16 px-6 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {features.map((feature, index) => (
             <Link to={feature.link}>

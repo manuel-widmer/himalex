@@ -40,6 +40,7 @@ type BibEntry = {
 export type FormattedCitation = {
   bibkey: string
   shortCitation: string
+  inlineCitation: string
   fullCitation: string
 }
 
@@ -364,6 +365,7 @@ async function createCitationIndex(): Promise<
       {
         bibkey: entry.id,
         shortCitation: formatShortEntry(entry),
+        inlineCitation: `${formatShortAuthors(entry.author)} (${entry.year ?? 'n.d.'})`,
         fullCitation: formatFullEntry(entry),
       },
     ]),

@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react'
 
 import type { Language } from '../../server/functions/languages/get-languages-list.function'
 import { LanguageListTable } from '@/features/language-list-table'
+import { LanguageMapLegend } from '@/features/language-map-legend'
 import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
 
 const LanguageMap = lazy(() =>
@@ -31,11 +32,14 @@ function RouteComponent() {
 
       <LanguageListTable languages={languages satisfies Array<Language>} />
 
-      <ClientOnly fallback={<div className="h-125 w-full" />}>
-        <Suspense fallback={<div>Loading map…</div>}>
-          <LanguageMap languages={languages} />
-        </Suspense>
-      </ClientOnly>
+      <div className="space-y-2">
+        <LanguageMapLegend />
+        <ClientOnly fallback={<div className="h-125 w-full" />}>
+          <Suspense fallback={<div>Loading map…</div>}>
+            <LanguageMap languages={languages} />
+          </Suspense>
+        </ClientOnly>
+      </div>
     </main>
   )
 }

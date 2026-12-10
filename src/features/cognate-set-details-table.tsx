@@ -17,6 +17,7 @@ type CognateSetDetailsTableProps = {
 const columns = [
   columnHelpers.string('languageName', {
     header: 'Language',
+    size: 150,
   }),
   columnHelpers.string((row) => row.forms.join(' '), {
     id: 'forms',
@@ -25,9 +26,11 @@ const columns = [
     cell: ({ row }) => (
       <span className="font-linguistic">{row.original.forms.join(', ')}</span>
     ),
+    size: 150,
   }),
   columnHelpers.string('gloss', {
     header: 'Gloss',
+    size: 150,
   }),
   columnHelpers.string('citation', {
     id: 'source',
@@ -44,15 +47,19 @@ const columns = [
         <ArrowRight className="size-4 shrink-0" />
       </Link>
     ),
+    size: 150,
   }),
   columnHelpers.string('etymologicalRemark', {
     header: 'Etymological remarks',
+    size: 150,
   }),
   columnHelpers.etymologicalStatus((row) => row.etymologicalStatus, {
     header: 'Etymological status',
+    size: 100,
   }),
   columnHelpers.string('etymologicalSource', {
     header: 'Etymological source',
+    size: 150,
   }),
 ]
 
