@@ -103,7 +103,7 @@ function RouteComponent() {
         <LanguageMapLegend
           statusColors={[
             ...Object.entries(statusColors),
-            ['No attested reflex', noReflexColor],
+            ['no attested reflex', noReflexColor],
           ]}
         />
         <ClientOnly fallback={<div className="h-125 w-full" />}>
