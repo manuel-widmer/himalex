@@ -1,5 +1,6 @@
-import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+
+import bibtex from '@/data/bibliography/wh.bib?raw'
 
 type ParsedBibEntry = {
   citationKey: string
@@ -43,11 +44,6 @@ export type FormattedCitation = {
   inlineCitation: string
   fullCitation: string
 }
-
-const bibliographyPath = new URL(
-  '../../data/bibliography/wh.bib',
-  import.meta.url,
-)
 
 let citationIndexPromise:
   Promise<ReadonlyMap<string, FormattedCitation>> | undefined
@@ -355,7 +351,6 @@ function formatFullEntry(entry: BibEntry): string {
 async function createCitationIndex(): Promise<
   ReadonlyMap<string, FormattedCitation>
 > {
-  const bibtex = await readFile(bibliographyPath, 'utf8')
   const parsedEntries = bibtexParser.toJSON(bibtex)
   const entries = parsedEntries.map(convertEntry)
 
