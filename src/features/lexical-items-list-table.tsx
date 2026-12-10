@@ -25,6 +25,7 @@ const columns = [
     {
       id: 'forms',
       header: 'Forms',
+      size: 200,
       cell: ({ row }) => (
         <span className="font-linguistic">
           {row.original.forms.join(
@@ -34,27 +35,32 @@ const columns = [
       ),
     },
   ),
-  columnHelpers.string('gloss', {
+  columnHelpers.gloss('gloss', {
     id: 'gloss',
     header: 'Gloss',
+    size: 250,
   }),
   columnHelpers.string('citation', {
     id: 'source',
     header: 'Source',
+    size: 220,
     cell: ({ row }) => (
       <Link
         to="/sources/$sourceId"
         params={{
           sourceId: String(row.original.bibkey),
         }}
-        className="inline-flex items-center gap-2 truncate font-medium text-primary hover:underline"
+        className="inline-flex max-w-full items-center gap-2 font-medium text-primary hover:underline"
       >
-        {row.original.citation}
+        <span className="min-w-0">{row.original.citation}</span>
         <ArrowRight className="size-4 shrink-0" />
       </Link>
     ),
   }),
-]
+].map((column) => ({
+  ...column,
+  meta: { ...column.meta, wrap: 'wrap' as const },
+}))
 
 export function LexicalItemsListTable({
   lexicalItems,
@@ -69,5 +75,10 @@ export function LexicalItemsListTable({
     autoResetPageIndex: false,
   })
 
-  return <DataTable table={table} />
+  return (
+    <DataTable
+      table={table}
+      tableClassName="table-fixed min-w-[820px] [&_td]:whitespace-normal [&_td]:wrap-anywhere [&_th]:whitespace-normal"
+    />
+  )
 }

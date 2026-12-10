@@ -25,9 +25,10 @@ function RouteComponent() {
       <h1 className="text-2xl font-bold">Languages</h1>
 
       <p>
-        This table offers an overview of all languages used for this database.
-        Click on a language name to view all lexical items of the relevant
-        language.
+        This table gives an overview of all languages included in the database.
+        Click on a language name to view all lexical items recorded for that
+        language. Clicking on a Glottocode or an ISO 639-3 code takes you to the
+        corresponding entry in Glottolog or the ISO 639-3 registry.
       </p>
 
       <LanguageListTable languages={languages satisfies Array<Language>} />

@@ -12,9 +12,9 @@ import { getCognateSetDetailsFn } from '@/server/functions/cognate-sets/get-cogn
 import { getLanguagesListFn } from '@/server/functions/languages/get-languages-list.function'
 
 const statusColors = {
-  genuine: '#0072B2',
-  'possibly borrowed': '#E69F00',
-  borrowed: '#D55E00',
+  genuine: 'var(--color-blue-500)',
+  'possibly borrowed': 'var(--color-amber-500)',
+  borrowed: 'var(--color-rose-500)',
 } satisfies Record<EtymologicalStatus, string>
 
 const noReflexColor = 'var(--color-gray-300)'

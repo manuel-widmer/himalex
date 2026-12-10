@@ -40,10 +40,36 @@ export function LanguageListTable({ languages }: LanguageListTableProps) {
     }),
     columnHelpers.string('glottocode', {
       header: 'Glottocode',
+      cell: ({ row }) => {
+        const { glottocode } = row.original
+
+        return glottocode ? (
+          <a
+            href={`https://glottolog.org/resource/languoid/id/${glottocode}`}
+            className="inline-flex items-center gap-2"
+          >
+            {glottocode}
+            <ArrowRight className="size-4 shrink-0" />
+          </a>
+        ) : null
+      },
     }),
     columnHelpers.string((row) => row.isocode ?? '—', {
       id: 'isocode',
-      header: 'ISO code',
+      header: 'ISO 639-3 code',
+      cell: ({ row }) => {
+        const { isocode } = row.original
+
+        return isocode ? (
+          <a
+            href={`https://iso639-3.sil.org/code/${isocode}`}
+            className="inline-flex items-center gap-2"
+          >
+            {isocode}
+            <ArrowRight className="size-4 shrink-0" />
+          </a>
+        ) : null
+      },
     }),
     columnHelpers.string((row) => (row.clade === null ? '—' : row.clade), {
       id: 'clade',

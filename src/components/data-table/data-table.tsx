@@ -33,10 +33,12 @@ export function DataTable<T>({
   hidePagination,
   nonSticky,
   table,
+  tableClassName,
 }: {
   hidePagination?: boolean
   nonSticky?: boolean
   table: ReactTable<T>
+  tableClassName?: string
 }) {
   const [headerHeight, setHeaderHeight] = useState(0)
 
@@ -85,7 +87,7 @@ export function DataTable<T>({
         </div>
       </div>
       <div className="overflow-x-auto border-border border rounded-xl">
-        <Table>
+        <Table className={tableClassName}>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>

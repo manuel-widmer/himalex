@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
 import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
@@ -21,6 +22,11 @@ import { Route as SourcesSourceIdRouteImport } from './routes/sources/$sourceId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CognateSetsIndexRoute = CognateSetsIndexRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
+  '/about/': typeof AboutIndexRoute
   '/cognate-sets/': typeof CognateSetsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
   '/lexical-items/': typeof LexicalItemsIndexRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
+  '/about': typeof AboutIndexRoute
   '/cognate-sets': typeof CognateSetsIndexRoute
   '/languages': typeof LanguagesIndexRoute
   '/lexical-items': typeof LexicalItemsIndexRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
+  '/about/': typeof AboutIndexRoute
   '/cognate-sets/': typeof CognateSetsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
   '/lexical-items/': typeof LexicalItemsIndexRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
+    | '/about/'
     | '/cognate-sets/'
     | '/languages/'
     | '/lexical-items/'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
+    | '/about'
     | '/cognate-sets'
     | '/languages'
     | '/lexical-items'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
+    | '/about/'
     | '/cognate-sets/'
     | '/languages/'
     | '/lexical-items/'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
   LexicalItemsLanguageIdRoute: typeof LexicalItemsLanguageIdRoute
   SourcesSourceIdRoute: typeof SourcesSourceIdRoute
+  AboutIndexRoute: typeof AboutIndexRoute
   CognateSetsIndexRoute: typeof CognateSetsIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
   LexicalItemsIndexRoute: typeof LexicalItemsIndexRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/about'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cognate-sets/': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
   LexicalItemsLanguageIdRoute: LexicalItemsLanguageIdRoute,
   SourcesSourceIdRoute: SourcesSourceIdRoute,
+  AboutIndexRoute: AboutIndexRoute,
   CognateSetsIndexRoute: CognateSetsIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,
   LexicalItemsIndexRoute: LexicalItemsIndexRoute,

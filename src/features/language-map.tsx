@@ -37,7 +37,7 @@ export function LanguageMap({
       center={[31.55, 78.41]}
       zoom={7}
       scrollWheelZoom={false}
-      className="h-125 w-full"
+      className="isolate h-125 w-full"
     >
       <TileLayer
         url={`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${ESRI_API_KEY}`}
@@ -53,7 +53,7 @@ export function LanguageMap({
         }}
       />
       {locatedLanguages.map((language) => {
-        const color = getMarkerColor?.(language) ?? 'red'
+        const color = getMarkerColor?.(language) ?? 'var(--color-blue-500)'
         const colors = typeof color === 'string' ? [color] : color
         const gradientId = `${mapId}-marker-${language.id}`
         const icon = divIcon({

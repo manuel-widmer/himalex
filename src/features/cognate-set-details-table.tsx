@@ -28,7 +28,7 @@ const columns = [
     ),
     size: 150,
   }),
-  columnHelpers.string('gloss', {
+  columnHelpers.gloss('gloss', {
     header: 'Gloss',
     size: 150,
   }),
@@ -41,9 +41,9 @@ const columns = [
         params={{
           sourceId: String(row.original.bibkey),
         }}
-        className="inline-flex items-center gap-2 truncate font-medium text-primary hover:underline"
+        className="inline-flex max-w-full items-center gap-2 font-medium text-primary hover:underline"
       >
-        {row.original.citation}
+        <span className="min-w-0">{row.original.citation}</span>
         <ArrowRight className="size-4 shrink-0" />
       </Link>
     ),
@@ -61,7 +61,10 @@ const columns = [
     header: 'Etymological source',
     size: 150,
   }),
-]
+].map((column) => ({
+  ...column,
+  meta: { ...column.meta, wrap: 'wrap' as const },
+}))
 
 export function CognateSetDetailsTable({
   lexicalItems,
@@ -77,5 +80,11 @@ export function CognateSetDetailsTable({
     autoResetPageIndex: false,
   })
 
-  return <DataTable table={table} hidePagination />
+  return (
+    <DataTable
+      table={table}
+      hidePagination
+      tableClassName="table-fixed min-w-[1000px] [&_td]:whitespace-normal [&_td]:wrap-anywhere [&_th]:whitespace-normal"
+    />
+  )
 }

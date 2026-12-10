@@ -44,7 +44,7 @@ const columns = [
     ),
   }),
 
-  columnHelpers.string((row) => row.pwh?.gloss ?? '', {
+  columnHelpers.gloss((row) => row.pwh?.gloss ?? '', {
     id: 'pwhGloss',
     header: 'PWH gloss',
   }),
@@ -79,7 +79,7 @@ const columns = [
         <div className="flex flex-col">
           {row.original.pst.map((lexicalItem) => (
             <div className="mb-2 last:mb-0" key={lexicalItem.id}>
-              {lexicalItem.gloss}
+              '{lexicalItem.gloss}'
             </div>
           ))}
         </div>

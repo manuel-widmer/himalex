@@ -3,8 +3,8 @@ import {
   Asterisk,
   BookOpen,
   CaseSensitive,
+  CircleHelp,
   Languages,
-  Quote,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/')({ component: App })
@@ -35,6 +35,14 @@ function App() {
       title: 'Sources',
       description: 'Take me to an overview of all sources.',
     },
+    {
+      icon: (
+        <CircleHelp className="w-12 h-12 text-sky-950" aria-hidden="true" />
+      ),
+      link: '/about',
+      title: 'About',
+      description: 'Learn about Himalex and browse the glossary.',
+    },
   ]
 
   return (
@@ -59,12 +67,9 @@ function App() {
 
       <section className="pb-16 px-6 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {features.map((feature, index) => (
-            <Link to={feature.link}>
-              <div
-                key={index}
-                className="rounded-xl p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 hover:shadow-md hover:shadow-gray-400"
-              >
+          {features.map((feature) => (
+            <Link key={feature.link} to={feature.link}>
+              <div className="rounded-xl p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 hover:shadow-md hover:shadow-gray-400">
                 <div className="mb-4">{feature.icon}</div>
                 <h3 className="text-xl font-semibold text-sky-950 mb-3">
                   {feature.title}

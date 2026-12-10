@@ -24,7 +24,7 @@ const columns = [
     ),
   }),
 
-  columnHelpers.string('gloss', {
+  columnHelpers.gloss('gloss', {
     header: 'Gloss',
   }),
 
