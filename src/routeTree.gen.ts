@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as CognateSetsIndexRouteImport } from './routes/cognate-sets/index'
 import { Route as CognateSetsCognateSetIdRouteImport } from './routes/cognate-sets/$cognateSetId'
@@ -22,6 +24,16 @@ import { Route as SourcesSourceIdRouteImport } from './routes/sources/$sourceId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpressumRoute = ImpressumRouteImport.update({
+  id: '/impressum',
+  path: '/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutIndexRoute = AboutIndexRouteImport.update({
@@ -67,6 +79,8 @@ const SourcesSourceIdRoute = SourcesSourceIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
+  '/privacy': typeof PrivacyRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
@@ -78,6 +92,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
+  '/privacy': typeof PrivacyRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
@@ -90,6 +106,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/impressum': typeof ImpressumRoute
+  '/privacy': typeof PrivacyRoute
   '/cognate-sets/$cognateSetId': typeof CognateSetsCognateSetIdRoute
   '/lexical-items/$languageId': typeof LexicalItemsLanguageIdRoute
   '/sources/$sourceId': typeof SourcesSourceIdRoute
@@ -103,6 +121,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/impressum'
+    | '/privacy'
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
@@ -114,6 +134,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/impressum'
+    | '/privacy'
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
@@ -125,6 +147,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/impressum'
+    | '/privacy'
     | '/cognate-sets/$cognateSetId'
     | '/lexical-items/$languageId'
     | '/sources/$sourceId'
@@ -137,6 +161,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ImpressumRoute: typeof ImpressumRoute
+  PrivacyRoute: typeof PrivacyRoute
   CognateSetsCognateSetIdRoute: typeof CognateSetsCognateSetIdRoute
   LexicalItemsLanguageIdRoute: typeof LexicalItemsLanguageIdRoute
   SourcesSourceIdRoute: typeof SourcesSourceIdRoute
@@ -154,6 +180,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impressum': {
+      id: '/impressum'
+      path: '/impressum'
+      fullPath: '/impressum'
+      preLoaderRoute: typeof ImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about/': {
@@ -217,6 +257,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ImpressumRoute: ImpressumRoute,
+  PrivacyRoute: PrivacyRoute,
   CognateSetsCognateSetIdRoute: CognateSetsCognateSetIdRoute,
   LexicalItemsLanguageIdRoute: LexicalItemsLanguageIdRoute,
   SourcesSourceIdRoute: SourcesSourceIdRoute,
