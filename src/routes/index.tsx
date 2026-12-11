@@ -15,25 +15,25 @@ function App() {
       icon: <Languages className="w-12 h-12 text-sky-950" />,
       link: '/languages',
       title: 'Languages',
-      description: 'Take me to an overview of all West Himalayish languages.',
+      description: 'Get an overview of the West Himalayish languages.',
     },
     {
       icon: <Asterisk className="w-12 h-12 text-sky-950" />,
       link: '/cognate-sets',
       title: 'Cognate sets',
-      description: 'Take me to an overview of all cognate sets.',
+      description: 'Explore related words across languages.',
     },
     {
       icon: <CaseSensitive className="w-12 h-12 text-sky-950" />,
       link: '/lexical-items',
       title: 'Lexical items',
-      description: 'Take me to an overview of all lexical items.',
+      description: 'Search and browse words by form, meaning or language.',
     },
     {
       icon: <BookOpen className="w-12 h-12 text-sky-950" />,
       link: '/sources',
       title: 'Sources',
-      description: 'Take me to an overview of all sources.',
+      description: 'See the sources and fieldwork data behind Himalex.',
     },
     {
       icon: (
@@ -41,7 +41,8 @@ function App() {
       ),
       link: '/about',
       title: 'About',
-      description: 'Learn about Himalex and browse the glossary.',
+      description:
+        'Learn about the project and key concepts underlying this project.',
     },
   ]
 
