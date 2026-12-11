@@ -3,6 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { latexToPlainText } from './latex-to-plain-text'
 
 describe('latexToPlainText', () => {
+  it('decodes German umlauts in grouped, braced, and bare LaTeX accents', () => {
+    expect(
+      latexToPlainText(
+        String.raw`J{\"a}schke, Sch\"{o}n, M\"uller, {\"A}{\"O}{\"U}`,
+      ),
+    ).toBe('Jäschke, Schön, Müller, ÄÖÜ')
+  })
+
   it('unwraps formatting commands and removes references', () => {
     expect(
       latexToPlainText(

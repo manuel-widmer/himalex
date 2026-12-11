@@ -111,10 +111,7 @@ export default function Header() {
             <span className="font-medium">About</span>
           </Link>
         </nav>
-        <nav
-          aria-label="Legal"
-          className="flex flex-wrap gap-4 border-t border-sky-800 p-4 text-sm"
-        >
+        <nav aria-label="Legal" className="flex flex-wrap gap-4 p-4 text-sm">
           <Link
             to="/impressum"
             onClick={() => setIsOpen(false)}

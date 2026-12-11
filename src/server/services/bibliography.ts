@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module'
 
 import bibtex from '@/data/bibliography/wh.bib?raw'
+import { decodeLatexUmlauts } from '@/lib/latex-to-plain-text'
 
 type ParsedBibEntry = {
   citationKey: string
@@ -78,7 +79,7 @@ function parsePerson(name: string): Person {
    */
   if (name.startsWith('{') && name.endsWith('}')) {
     return {
-      literal: removeOuterBraces(name),
+      literal: decodeLatexUmlauts(removeOuterBraces(name)),
     }
   }
 
@@ -156,7 +157,7 @@ function cleanBibtexValue(value: string | undefined): string | undefined {
     return undefined
   }
 
-  return removeOuterBraces(value)
+  return decodeLatexUmlauts(removeOuterBraces(value))
     .replace(/[{}]/g, '')
     .replace(/---/g, '—')
     .replace(/--/g, '–')

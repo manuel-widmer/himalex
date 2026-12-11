@@ -22,9 +22,19 @@ const latexCharacters: Record<string, string> = {
   '\\': '\n',
 }
 
+export function decodeLatexUmlauts(value: string): string {
+  return value.replace(
+    /\{\\"\s*([aouAOU])\}|\\"\s*(?:\{([aouAOU])\}|([aouAOU]))/g,
+    (_, grouped, braced, bare) =>
+      ((grouped ?? braced ?? bare) + '\u0308').normalize('NFC'),
+  )
+}
+
 /** Convert the small LaTeX fragments found in imported notes to readable text. */
 export function latexToPlainText(value: string): string {
-  let result = removeLatexCommands(value.replace(/(^|[^\\])%.*$/gm, '$1'))
+  let result = removeLatexCommands(
+    decodeLatexUmlauts(value).replace(/(^|[^\\])%.*$/gm, '$1'),
+  )
 
   // Some import sources have already discarded every slash and brace. Clean up
   // the command names that can still be identified without changing their text.
