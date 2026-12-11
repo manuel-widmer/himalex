@@ -37,7 +37,8 @@ export function LanguageMap({
       center={[31.55, 78.41]}
       zoom={7}
       scrollWheelZoom={false}
-      className="isolate h-125 w-full"
+      // Overlap adjacent imagery tiles by one pixel to hide browser rendering seams.
+      className="isolate h-125 w-full [&_.leaflet-tile]:h-[257px]! [&_.leaflet-tile]:w-[257px]!"
     >
       <TileLayer
         url={`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${ESRI_API_KEY}`}
