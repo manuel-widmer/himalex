@@ -41,8 +41,7 @@ function App() {
       ),
       link: '/about',
       title: 'About',
-      description:
-        'Learn about the project and key concepts underlying this project.',
+      description: 'Learn about the project and underlying key concepts.',
     },
   ]
 
